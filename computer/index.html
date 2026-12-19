@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer fundamentals</title>
+<meta name="claude:search" content="Eight computer fundamentals lessons for an IT class: input-process-output, hardware parts, input and output devices, operating systems and apps, binary and bytes, files and folders, networks and the internet, and online safety. Each lesson has a short explanation in English or Khmer, a labelled diagram and a quick multiple-choice check. Like an illustrated computer basics textbook.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#0b1019;--bg:light-dark(#f6f7f9,#0e131d);--card:light-dark(#ffffff,#151b27);--ink:light-dark(#0f1422,#eef1f6);--muted:light-dark(#5d6576,#98a2b3);--line:light-dark(#e3e6ec,#232b3a);--em:#00a86b;--em2:#2fd39a;--em-ink:light-dark(#007a4d,#3fd69a);--code:#0b1019;--pink:light-dark(#eef1f5,#1c2433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Geist","Kantumruy Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+:lang(km) body{font-family:"Kantumruy Pro","Geist",sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--em2);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:light-dark(#c9cfd9,#38445a);box-shadow:0 10px 24px -14px rgba(15,20,34,.35)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;background:radial-gradient(55% 90% at 85% 0%,rgba(0,168,107,.28),transparent 70%),radial-gradient(40% 80% at 0% 100%,rgba(90,110,160,.2),transparent 70%),var(--night);color:#eef1f6;overflow:hidden}
+.top .in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top a.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#aab3c2;text-decoration:none;font-size:15px;transition:color .2s}
+.top a.back:hover{color:#fff}
+.top a.back i{width:24px;height:24px;border-radius:7px;background:linear-gradient(180deg,#2fd39a,#00a86b);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #00744a}
+.top .sp{flex:1}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.lang button{min-height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#aab3c2;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b1019}
+.hero{max-width:1240px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end}
+.hero h1{margin:0;font-size:clamp(36px,5vw,60px);line-height:1.02;font-weight:600;letter-spacing:-.04em;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+:lang(km) .hero h1{letter-spacing:0;line-height:1.3}
+.hero p{margin:0;max-width:52ch;font-size:16.5px;color:#a3adbd;animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.bar{flex-basis:100%;display:flex;align-items:center;gap:14px;font-size:14px;color:#aab3c2}
+.bar div{flex:1;max-width:360px;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00a86b,#2fd39a);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(47,211,154,.6)}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="back" href="../" ><i></i><span data-t="back">IT class dashboard</span></a>
+    <span class="sp"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="en" aria-pressed="true">English</button>
+      <button type="button" data-l="km" aria-pressed="false" lang="km">ខ្មែរ</button>
+    </div>
+  </div>
+  <div class="hero">
+    <h1 id="h1">Computer fundamentals</h1>
+    <p id="intro"></p>
+    <div class="bar"><span id="prog"></span><div><i id="progBar"></i></div></div>
+  </div>
+</header>
+
+<style>
+.layout{max-width:1240px;margin:0 auto;padding:36px 24px 72px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start}
+nav.list{position:sticky;top:20px;display:flex;flex-direction:column;gap:2px}
+nav.list a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border-radius:12px;text-decoration:none;font-weight:500;font-size:14.5px;line-height:1.3;color:var(--muted);transition:background .2s,color .2s}
+nav.list a:hover{background:var(--card);color:var(--ink)}
+nav.list a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(15,20,34,.06),0 0 0 1px var(--line)}
+nav.list b{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:500 12.5px "Geist Mono",monospace;color:#dfe5ee;background:linear-gradient(155deg,#2a3346,#151b27);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #090c13}
+nav.list a.done b{background:linear-gradient(155deg,#3be3a7,#00945d);color:#04130d;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #004d30}
+@media(max-width:860px){.layout{grid-template-columns:1fr;gap:20px;padding-top:20px}nav.list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}nav.list a{flex:none}nav.list span{display:none}}
+</style>
+<div class="layout">
+  <nav class="list" id="nav" aria-label="Lessons"></nav>
+
+<style>
+article.in{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+article h2{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 16px;font-weight:600;letter-spacing:-.035em}
+:lang(km) article h2{letter-spacing:0;line-height:1.35}
+.num{font-size:14px;font-weight:500;color:var(--em-ink)}
+.idea{font-size:17px;max-width:72ch;margin:0 0 8px;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,20,34,.04);position:relative}
+.idea::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(#2fd39a,#00a86b)}
+.idea p{margin:0 0 8px}.idea p:last-child{margin:0}
+.idea ul{margin:4px 0 8px;padding-left:22px}
+.idea code,.task code{font:500 .92em "Geist Mono",monospace;background:var(--pink);padding:1px 6px;border-radius:6px}
+h3{font-size:18px;font-weight:600;margin:36px 0 12px;letter-spacing:-.01em}
+.ex{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid light-dark(#dfe3ea,#232b3a);box-shadow:0 24px 48px -28px rgba(15,20,34,.35);background:var(--card)}
+.pane{display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;font:500 13px "Geist Mono",monospace;min-height:48px}
+.ph span{flex:1}
+.code .ph span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fd39a;margin-right:10px;box-shadow:0 0 8px #2fd39a;vertical-align:1px}
+.ph button{min-height:32px;padding:0 12px;border-radius:999px;font:500 13px "Geist","Kantumruy Pro",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.code .ph{background:#0b1019;color:#aab3c2;border-bottom:1px solid #1c2433}
+.code .ph button{background:rgba(255,255,255,.06);color:#dfe5ee;border:1px solid rgba(255,255,255,.12)}
+.code .ph button:hover{background:rgba(255,255,255,.14)}
+.code .ph button.run{background:#fff;border-color:#fff;color:#0b1019}
+.code .sub{padding:6px 16px;background:#0e1420;color:#7f8a9c;font:500 12px "Geist Mono",monospace;border-top:1px solid #1c2433}
+.out .ph{background:var(--card);color:var(--muted);border-bottom:1px solid var(--line)}
+pre,textarea.ed{margin:0;padding:16px;font:14px/1.7 "Geist Mono",monospace;overflow-x:auto;tab-size:4;white-space:pre}
+.code pre,textarea.ed{background:var(--code);color:#dfe5ee}.code>pre:last-child,.code>textarea:last-child{flex:1}
+textarea.ed{width:100%;border:0;resize:vertical;min-height:120px;outline-offset:-3px}
+.out pre{background:var(--card);color:var(--ink);flex:1}
+.out .typed{color:var(--em-ink);font-weight:500}
+.out .err{color:#e0335e}
+.prev{flex:1;background:#fff;color:#000;padding:0;min-height:140px;overflow:auto}
+.inbox{padding:10px 16px;background:var(--card);color:var(--muted);border-bottom:1px solid var(--line);font-size:13px}
+.inbox textarea{width:100%;min-height:56px;font:14px "Geist Mono",monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);margin-top:6px}
+.k{color:#ff8fb3}.s{color:#f6d38a}.n{color:#8ec9ff}.c{color:#5f6c80;font-style:italic}.f{color:#7ee6bd}.tg{color:#ff8fb3}.at{color:#f6d38a}.sl{color:#c6b6ff;font-weight:500}.pr{color:#8ec9ff}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;background:var(--card);box-shadow:0 20px 40px -28px rgba(15,20,34,.35)}
+.cmp figcaption{padding:12px 16px;font-weight:600;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.cmp .bad figcaption{color:#e0335e}
+.cmp .good figcaption{color:var(--em-ink)}
+.cmp figcaption small{font-weight:400;color:var(--muted)}
+.cmp details{grid-column:1/-1}
+.fig{border-radius:18px;border:1px solid var(--line);background:#fff;padding:18px;color:#0b0b0b;box-shadow:0 20px 40px -30px rgba(15,20,34,.3)}
+.fig svg{display:block;width:100%;height:auto;max-height:460px}
+.fig p{margin:10px 4px 0;font-size:14px;color:#5d6576}
+.quiz{margin-top:36px;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.quiz h3{margin-top:0}
+.q{margin-bottom:20px}.q:last-child{margin-bottom:0}
+.q p{margin:0 0 10px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;cursor:pointer;text-align:start;transition:border-color .2s,transform .2s}
+.opts button:hover{border-color:var(--em);transform:translateY(-1px)}
+.opts button.right{background:linear-gradient(155deg,#3be3a7,#00945d);border-color:transparent;color:#04130d;font-weight:500}
+.opts button.wrong{border-color:#e0335e;color:#e0335e;animation:nope .3s}
+@keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{margin-top:8px;font-size:14px;min-height:1.4em;color:var(--muted)}
+.task{margin-top:24px;padding:24px;border-radius:20px;background:var(--night);color:#eef1f6;position:relative;overflow:hidden}
+.task::before{content:"";position:absolute;inset:-40% -20% auto 50%;height:140%;background:radial-gradient(closest-side,rgba(0,168,107,.28),transparent);pointer-events:none}
+.task h3{margin-top:0;position:relative}
+.task p{margin:0 0 14px;max-width:70ch;color:#c3cad6;position:relative}
+.task code{background:rgba(255,255,255,.1)}
+.task details{position:relative}
+.task details summary{color:#2fd39a}
+details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;color:var(--em-ink)}
+details .ex{margin-top:8px}
+.nextrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;align-items:center}
+.nextrow .sp{flex:1}
+@media(max-width:760px){.ex,.cmp{grid-template-columns:1fr}}
+</style>
+  <article id="lesson" aria-live="polite"></article>
+</div>
+
+<script>
+{
+const META={"key": "comp", "title_en": "Computer fundamentals", "title_km": "មូលដ្ឋានគ្រឹះកុំព្យូទ័រ", "intro_en": "8 lessons on how computers work: the parts inside, software, binary, files, networks and staying safe. Each lesson has a diagram and a quick check.", "intro_km": "មេរៀន 8 អំពីរបៀបដែលកុំព្យូទ័រដំណើរការ៖ ផ្នែកខាងក្នុង កម្មវិធី ប្រព័ន្ធគោលពីរ ឯកសារ បណ្តាញ និងសុវត្ថិភាព។ មេរៀននីមួយៗមានដ្យាក្រាម និងសំណួររំលឹក។"};
+const LESSONS=[{"id": "what", "t_en": "What is a computer?", "t_km": "តើកុំព្យូទ័រជាអ្វី?", "x_en": "A computer is a machine that takes **input**, **processes** it, gives **output**, and can **store** the result for later.\n\nPhones, laptops, ATMs, smart TVs and even washing machines all have small computers inside.", "x_km": "កុំព្យូទ័រជាម៉ាស៊ីនដែលទទួល **ទិន្នន័យបញ្ចូល (input)** **ដំណើរការ (process)** វា ផ្តល់ **លទ្ធផល (output)** ហើយអាច **រក្សាទុក (store)** លទ្ធផលសម្រាប់ពេលក្រោយ។\n\nទូរស័ព្ទ កុំព្យូទ័រយួរដៃ ATM ទូរទស្សន៍ឆ្លាតវៃ និងសូម្បីតែម៉ាស៊ីនបោកខោអាវ សុទ្ធតែមានកុំព្យូទ័រតូចៗនៅខាងក្នុង។", "blocks": [{"type": "fig", "svg": "<svg viewBox=\"0 0 760 260\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Geist,Arial,sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#0f1422\"/><\/marker><\/defs><rect x=\"20\" y=\"70\" width=\"160\" height=\"90\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"109.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">Input<\/text><text x=\"100.0\" y=\"131.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">keyboard, mouse<\/text><line x1=\"180\" y1=\"115\" x2=\"225\" y2=\"115\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><rect x=\"230\" y=\"70\" width=\"160\" height=\"90\" rx=\"14\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"310.0\" y=\"109.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#fff\">Process<\/text><text x=\"310.0\" y=\"131.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#fff\">CPU works it out<\/text><line x1=\"390\" y1=\"115\" x2=\"435\" y2=\"115\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><rect x=\"440\" y=\"70\" width=\"160\" height=\"90\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"520.0\" y=\"109.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">Output<\/text><text x=\"520.0\" y=\"131.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">screen, speaker<\/text><line x1=\"310\" y1=\"160\" x2=\"310\" y2=\"195\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><rect x=\"230\" y=\"195\" width=\"160\" height=\"56\" rx=\"14\" fill=\"#e4e9f7\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"310.0\" y=\"229.0\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0f1422\">Storage<\/text><text x=\"630\" y=\"105\" font-size=\"14\" fill=\"#4b5563\">You type 2 + 3<\/text><text x=\"630\" y=\"125\" font-size=\"14\" fill=\"#4b5563\">CPU adds<\/text><text x=\"630\" y=\"145\" font-size=\"14\" fill=\"#4b5563\">Screen shows 5<\/text><\/svg>", "cap_en": "The input → process → output cycle, with storage to keep results.", "cap_km": "វដ្ត input → process → output ជាមួយការរក្សាទុកលទ្ធផល។"}], "quiz": [{"q_en": "When you press a key, that is…", "q_km": "ពេលអ្នកចុចគ្រាប់ចុច នោះគឺជា…", "o_en": ["Input", "Process", "Output"], "o_km": ["Input", "Process", "Output"], "a": 0}, {"q_en": "Which part does the processing?", "q_km": "តើផ្នែកណាធ្វើការដំណើរការ?", "o_en": ["Monitor", "CPU", "Printer"], "o_km": ["អេក្រង់", "CPU", "ម៉ាស៊ីនបោះពុម្ព"], "a": 1}], "task_en": "Pick a machine at home (for example a microwave). Write its input, process, output and anything it stores.", "task_km": "ជ្រើសម៉ាស៊ីនមួយនៅផ្ទះ (ឧទាហរណ៍ ម៉ាស៊ីនកំដៅ)។ សរសេរ input, process, output និងអ្វីដែលវារក្សាទុក។"}, {"id": "hardware", "t_en": "Hardware: the parts inside", "t_km": "ផ្នែករឹង៖ ផ្នែកខាងក្នុង", "x_en": "**Hardware** is the parts you can touch.\n- **CPU** (processor) runs instructions, billions per second\n- **RAM** holds what you are using now. It is fast but forgets everything when the power goes off\n- **Storage** (SSD or hard disk) keeps files even when the computer is off\n- **Motherboard** connects all the parts\n\nMore RAM lets you open more programs at once. A faster CPU makes work finish sooner.", "x_km": "**ផ្នែករឹង (Hardware)** ជាផ្នែកដែលអ្នកអាចប៉ះបាន។\n- **CPU** (ខួរក្បាលដំណើរការ) ដំណើរការការណែនាំរាប់ពាន់លានដងក្នុងមួយវិនាទី\n- **RAM** ផ្ទុកអ្វីដែលអ្នកកំពុងប្រើឥឡូវ។ វាលឿន ប៉ុន្តែភ្លេចអ្វីៗទាំងអស់ពេលដាច់ភ្លើង\n- **ឧបករណ៍ផ្ទុក** (SSD ឬថាសរឹង) រក្សាឯកសារទោះបីកុំព្យូទ័របិទក៏ដោយ\n- **Motherboard** ភ្ជាប់ផ្នែកទាំងអស់\n\nRAM ច្រើនអនុញ្ញាតឱ្យបើកកម្មវិធីច្រើនក្នុងពេលតែមួយ។ CPU លឿនធ្វើឱ្យការងាររួចលឿន។", "blocks": [{"type": "fig", "svg": "<svg viewBox=\"0 0 760 330\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Geist,Arial,sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#0f1422\"/><\/marker><\/defs><rect x=\"10\" y=\"10\" width=\"740\" height=\"310\" rx=\"16\" fill=\"#f6faf8\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"30\" y=\"40\" font-size=\"15\" font-weight=\"800\">Motherboard — connects every part<\/text><rect x=\"30\" y=\"60\" width=\"200\" height=\"100\" rx=\"14\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"130.0\" y=\"104.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#fff\">CPU<\/text><text x=\"130.0\" y=\"126.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#fff\">the brain: does the work<\/text><rect x=\"260\" y=\"60\" width=\"220\" height=\"100\" rx=\"14\" fill=\"#e4e9f7\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"370.0\" y=\"104.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">RAM<\/text><text x=\"370.0\" y=\"126.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">short-term memory, fast<\/text><rect x=\"510\" y=\"60\" width=\"220\" height=\"100\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"620.0\" y=\"104.0\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0f1422\">Storage (SSD / HDD)<\/text><text x=\"620.0\" y=\"126.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">keeps files when off<\/text><rect x=\"30\" y=\"190\" width=\"200\" height=\"100\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"130.0\" y=\"234.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">GPU<\/text><text x=\"130.0\" y=\"256.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">draws images on screen<\/text><rect x=\"260\" y=\"190\" width=\"220\" height=\"100\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"370.0\" y=\"234.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">Power supply<\/text><text x=\"370.0\" y=\"256.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">gives electricity<\/text><rect x=\"510\" y=\"190\" width=\"220\" height=\"100\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"620.0\" y=\"234.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">Ports<\/text><text x=\"620.0\" y=\"256.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">USB, HDMI, audio<\/text><line x1=\"230\" y1=\"110\" x2=\"258\" y2=\"110\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"480\" y1=\"110\" x2=\"508\" y2=\"110\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><\/svg>", "cap_en": "The main parts of a computer, all joined by the motherboard.", "cap_km": "ផ្នែកសំខាន់ៗនៃកុំព្យូទ័រ ដែលភ្ជាប់គ្នាដោយ motherboard។"}], "quiz": [{"q_en": "Which part forgets everything when the power goes off?", "q_km": "តើផ្នែកណាភ្លេចអ្វីៗទាំងអស់ពេលដាច់ភ្លើង?", "o_en": ["SSD", "RAM", "Hard disk"], "o_km": ["SSD", "RAM", "ថាសរឹង"], "a": 1}, {"q_en": "Where are your photos kept when the computer is off?", "q_km": "តើរូបថតរបស់អ្នកត្រូវរក្សាទុកនៅឯណា ពេលកុំព្យូទ័របិទ?", "o_en": ["Storage", "CPU", "RAM"], "o_km": ["ឧបករណ៍ផ្ទុក", "CPU", "RAM"], "a": 0}], "task_en": "Find your computer's CPU, RAM and storage size. On Windows: Settings → System → About. Write them down.", "task_km": "ស្វែងរក CPU, RAM និងទំហំឧបករណ៍ផ្ទុកនៃកុំព្យូទ័ររបស់អ្នក។ លើ Windows៖ Settings → System → About។ កត់ត្រាទុក។"}, {"id": "devices", "t_en": "Input and output devices", "t_km": "ឧបករណ៍បញ្ចូល និងបញ្ចេញ", "x_en": "**Input devices** send information into the computer. **Output devices** bring results out to you.\n\nSome devices do both: a touch screen shows pictures (output) and feels your finger (input).", "x_km": "**ឧបករណ៍បញ្ចូល** ផ្ញើព័ត៌មានចូលកុំព្យូទ័រ។ **ឧបករណ៍បញ្ចេញ** នាំលទ្ធផលមកឱ្យអ្នក។\n\nឧបករណ៍ខ្លះធ្វើទាំងពីរ៖ អេក្រង់ប៉ះបង្ហាញរូបភាព (output) ហើយដឹងម្រាមដៃរបស់អ្នក (input)។", "blocks": [{"type": "fig", "svg": "<svg viewBox=\"0 0 720 300\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Geist,Arial,sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#0f1422\"/><\/marker><\/defs><rect x=\"10\" y=\"10\" width=\"330\" height=\"50\" rx=\"14\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"175.0\" y=\"41.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#fff\">Input → into the computer<\/text><rect x=\"10\" y=\"72\" width=\"330\" height=\"36\" rx=\"8\" fill=\"#fff\" stroke=\"#c7e3d6\"/><text x=\"26\" y=\"95\" font-size=\"15\">Keyboard<\/text><rect x=\"10\" y=\"116\" width=\"330\" height=\"36\" rx=\"8\" fill=\"#fff\" stroke=\"#c7e3d6\"/><text x=\"26\" y=\"139\" font-size=\"15\">Mouse / touchpad<\/text><rect x=\"10\" y=\"160\" width=\"330\" height=\"36\" rx=\"8\" fill=\"#fff\" stroke=\"#c7e3d6\"/><text x=\"26\" y=\"183\" font-size=\"15\">Microphone<\/text><rect x=\"10\" y=\"204\" width=\"330\" height=\"36\" rx=\"8\" fill=\"#fff\" stroke=\"#c7e3d6\"/><text x=\"26\" y=\"227\" font-size=\"15\">Camera / scanner<\/text><rect x=\"10\" y=\"248\" width=\"330\" height=\"36\" rx=\"8\" fill=\"#fff\" stroke=\"#c7e3d6\"/><text x=\"26\" y=\"271\" font-size=\"15\">Touch screen (both!)<\/text><rect x=\"380\" y=\"10\" width=\"330\" height=\"50\" rx=\"14\" fill=\"#e4e9f7\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"545.0\" y=\"41.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">Output → out to you<\/text><rect x=\"380\" y=\"72\" width=\"330\" height=\"36\" rx=\"8\" fill=\"#fff\" stroke=\"#c7e3d6\"/><text x=\"396\" y=\"95\" font-size=\"15\">Monitor / screen<\/text><rect x=\"380\" y=\"116\" width=\"330\" height=\"36\" rx=\"8\" fill=\"#fff\" stroke=\"#c7e3d6\"/><text x=\"396\" y=\"139\" font-size=\"15\">Speakers / headphones<\/text><rect x=\"380\" y=\"160\" width=\"330\" height=\"36\" rx=\"8\" fill=\"#fff\" stroke=\"#c7e3d6\"/><text x=\"396\" y=\"183\" font-size=\"15\">Printer<\/text><rect x=\"380\" y=\"204\" width=\"330\" height=\"36\" rx=\"8\" fill=\"#fff\" stroke=\"#c7e3d6\"/><text x=\"396\" y=\"227\" font-size=\"15\">Projector<\/text><rect x=\"380\" y=\"248\" width=\"330\" height=\"36\" rx=\"8\" fill=\"#fff\" stroke=\"#c7e3d6\"/><text x=\"396\" y=\"271\" font-size=\"15\">Touch screen (both!)<\/text><\/svg>", "cap_en": "Common input and output devices.", "cap_km": "ឧបករណ៍បញ្ចូល និងបញ្ចេញទូទៅ។"}], "quiz": [{"q_en": "A printer is an…", "q_km": "ម៉ាស៊ីនបោះពុម្ពជា…", "o_en": ["Input device", "Output device"], "o_km": ["ឧបករណ៍បញ្ចូល", "ឧបករណ៍បញ្ចេញ"], "a": 1}, {"q_en": "Which device is both input and output?", "q_km": "តើឧបករណ៍ណាជាទាំង input និង output?", "o_en": ["Microphone", "Speaker", "Touch screen"], "o_km": ["មីក្រូហ្វូន", "ឧបាល័រ", "អេក្រង់ប៉ះ"], "a": 2}], "task_en": "List every input and output device on your phone.", "task_km": "រាយឧបករណ៍បញ្ចូល និងបញ្ចេញទាំងអស់នៅលើទូរស័ព្ទរបស់អ្នក។"}, {"id": "software", "t_en": "Software and operating systems", "t_km": "កម្មវិធី និងប្រព័ន្ធប្រតិបត្តិការ", "x_en": "**Software** is the programs: instructions that tell hardware what to do.\n- The **operating system (OS)** runs the whole computer: it starts programs, manages files and memory, and talks to the hardware. Examples: Windows, macOS, Linux, Android, iOS\n- **Applications (apps)** do one job for you: a browser, a game, a word processor\n\nApps run on top of the OS, and the OS runs on top of the hardware.", "x_km": "**ផ្នែកទន់ (Software)** គឺជាកម្មវិធី៖ ការណែនាំដែលប្រាប់ផ្នែករឹងឱ្យធ្វើអ្វី។\n- **ប្រព័ន្ធប្រតិបត្តិការ (OS)** គ្រប់គ្រងកុំព្យូទ័រទាំងមូល៖ វាចាប់ផ្តើមកម្មវិធី គ្រប់គ្រងឯកសារ និងអង្គចងចាំ ហើយទាក់ទងជាមួយផ្នែករឹង។ ឧទាហរណ៍៖ Windows, macOS, Linux, Android, iOS\n- **កម្មវិធី (App)** ធ្វើការងារមួយសម្រាប់អ្នក៖ កម្មវិធីរុករក ហ្គេម កម្មវិធីវាយអត្ថបទ\n\nកម្មវិធីដំណើរការលើ OS ហើយ OS ដំណើរការលើផ្នែករឹង។", "blocks": [{"type": "fig", "svg": "<svg viewBox=\"0 0 560 300\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Geist,Arial,sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#0f1422\"/><\/marker><\/defs><rect x=\"80\" y=\"10\" width=\"400\" height=\"60\" rx=\"14\" fill=\"#e4e9f7\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"46.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">You (the user)<\/text><line x1=\"280\" y1=\"70\" x2=\"280\" y2=\"88\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><rect x=\"80\" y=\"90\" width=\"400\" height=\"60\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">Applications<\/text><text x=\"280.0\" y=\"136.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">Chrome, Word, Telegram, games<\/text><line x1=\"280\" y1=\"150\" x2=\"280\" y2=\"168\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><rect x=\"80\" y=\"170\" width=\"400\" height=\"60\" rx=\"14\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"194.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#fff\">Operating system<\/text><text x=\"280.0\" y=\"216.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#fff\">Windows, macOS, Android, iOS, Linux<\/text><line x1=\"280\" y1=\"230\" x2=\"280\" y2=\"248\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><rect x=\"80\" y=\"250\" width=\"400\" height=\"46\" rx=\"14\" fill=\"#0f1422\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"279.0\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#fff\">Hardware<\/text><\/svg>", "cap_en": "Layers: you use apps, apps use the operating system, the OS controls the hardware.", "cap_km": "ស្រទាប់៖ អ្នកប្រើកម្មវិធី កម្មវិធីប្រើ OS ហើយ OS គ្រប់គ្រងផ្នែករឹង។"}], "quiz": [{"q_en": "Android is…", "q_km": "Android ជា…", "o_en": ["An app", "An operating system", "Hardware"], "o_km": ["កម្មវិធី", "ប្រព័ន្ធប្រតិបត្តិការ", "ផ្នែករឹង"], "a": 1}, {"q_en": "Which one is an application?", "q_km": "តើមួយណាជាកម្មវិធី (app)?", "o_en": ["Windows", "Google Chrome", "RAM"], "o_km": ["Windows", "Google Chrome", "RAM"], "a": 1}], "task_en": "Write the name of your computer's OS and 5 apps you use. Next to each app, write what job it does.", "task_km": "សរសេរឈ្មោះ OS នៃកុំព្យូទ័ររបស់អ្នក និងកម្មវិធី 5 ដែលអ្នកប្រើ។ នៅក្បែរកម្មវិធីនីមួយៗ សរសេរការងារដែលវាធ្វើ។"}, {"id": "binary", "t_en": "Binary and data sizes", "t_km": "ប្រព័ន្ធគោលពីរ និងទំហំទិន្នន័យ", "x_en": "Inside a computer everything is stored as **bits**: 0 (off) or 1 (on). This is **binary**.\n\n- 8 bits = 1 **byte** (enough for one letter)\n- 1 KB (kilobyte) ≈ 1,000 bytes: a short text\n- 1 MB (megabyte) ≈ 1,000 KB: a photo\n- 1 GB (gigabyte) ≈ 1,000 MB: a film\n- 1 TB (terabyte) ≈ 1,000 GB: a big hard disk\n\nEach bit position has a value: 128, 64, 32, 16, 8, 4, 2, 1. Add the values where there is a 1.", "x_km": "នៅក្នុងកុំព្យូទ័រ អ្វីៗទាំងអស់ត្រូវរក្សាទុកជា **bit**៖ 0 (បិទ) ឬ 1 (បើក)។ នេះជា **ប្រព័ន្ធគោលពីរ (binary)**។\n\n- 8 bit = 1 **byte** (គ្រប់គ្រាន់សម្រាប់អក្សរមួយ)\n- 1 KB ≈ 1,000 byte៖ អត្ថបទខ្លី\n- 1 MB ≈ 1,000 KB៖ រូបថតមួយ\n- 1 GB ≈ 1,000 MB៖ ភាពយន្តមួយ\n- 1 TB ≈ 1,000 GB៖ ថាសរឹងធំ\n\nទីតាំង bit នីមួយៗមានតម្លៃ៖ 128, 64, 32, 16, 8, 4, 2, 1។ បូកតម្លៃនៅកន្លែងដែលមាន 1។", "blocks": [{"type": "fig", "svg": "<svg viewBox=\"0 0 640 210\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Geist,Arial,sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#0f1422\"/><\/marker><\/defs><text x=\"40\" y=\"35\" font-size=\"15\" font-weight=\"800\">1 byte = 8 bits<\/text><rect x=\"40\" y=\"50\" width=\"60\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"70\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#0f1422\">0<\/text><text x=\"70\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">128<\/text><rect x=\"110\" y=\"50\" width=\"60\" height=\"60\" rx=\"8\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"140\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#fff\">1<\/text><text x=\"140\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">64<\/text><rect x=\"180\" y=\"50\" width=\"60\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"210\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#0f1422\">0<\/text><text x=\"210\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">32<\/text><rect x=\"250\" y=\"50\" width=\"60\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"280\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#0f1422\">0<\/text><text x=\"280\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">16<\/text><rect x=\"320\" y=\"50\" width=\"60\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"350\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#0f1422\">0<\/text><text x=\"350\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">8<\/text><rect x=\"390\" y=\"50\" width=\"60\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"420\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#0f1422\">0<\/text><text x=\"420\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">4<\/text><rect x=\"460\" y=\"50\" width=\"60\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"490\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#0f1422\">0<\/text><text x=\"490\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">2<\/text><rect x=\"530\" y=\"50\" width=\"60\" height=\"60\" rx=\"8\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"560\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#fff\">1<\/text><text x=\"560\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">1<\/text><text x=\"40\" y=\"180\" font-size=\"17\">64 + 1 = <tspan font-weight=\"800\">65<\/tspan> → the letter <tspan font-weight=\"800\" fill=\"#00a86b\">A<\/tspan><\/text><\/svg>", "cap_en": "The letter A is stored as 01000001, which is 65.", "cap_km": "អក្សរ A ត្រូវរក្សាទុកជា 01000001 ដែលស្មើនឹង 65។"}, {"type": "py", "code": "print(bin(13))\nprint(int(\"1101\", 2))\nprint(ord(\"A\"))\nprint(chr(66))", "title_en": "Check with Python", "title_km": "ពិនិត្យជាមួយ Python", "out": "0b1101\n13\n65\nB"}], "quiz": [{"q_en": "How many bits are in 1 byte?", "q_km": "តើ 1 byte មានប៉ុន្មាន bit?", "o_en": ["2", "8", "1000"], "o_km": ["2", "8", "1000"], "a": 1}, {"q_en": "What is binary 101 in normal numbers?", "q_km": "តើលេខគោលពីរ 101 ស្មើនឹងប៉ុន្មាន?", "o_en": ["5", "101", "3"], "o_km": ["5", "101", "3"], "a": 0}, {"q_en": "Which is biggest?", "q_km": "តើមួយណាធំជាងគេ?", "o_en": ["1 MB", "1 GB", "1 KB"], "o_km": ["1 MB", "1 GB", "1 KB"], "a": 1}], "task_en": "Write your age in binary. Check your answer with print(bin(your_age)) in the Python lessons.", "task_km": "សរសេរអាយុរបស់អ្នកជាលេខគោលពីរ។ ពិនិត្យចម្លើយដោយ print(bin(អាយុ)) នៅក្នុងមេរៀន Python។"}, {"id": "files", "t_en": "Files and folders", "t_km": "ឯកសារ និងថត", "x_en": "A **file** is one saved thing: a document, a photo, a song. **Folders** hold files and other folders, like drawers in a cabinet.\n\nThe **extension** after the dot tells the type: `.docx` Word, `.jpg` photo, `.mp3` music, `.html` web page, `.py` Python.\n\nThe **path** is the address of a file, from the drive down through each folder.", "x_km": "**ឯកសារ (file)** ជារបស់មួយដែលបានរក្សាទុក៖ ឯកសារ រូបថត បទចម្រៀង។ **ថត (folder)** ផ្ទុកឯកសារ និងថតផ្សេងទៀត ដូចថតក្នុងទូ។\n\n**កន្ទុយឯកសារ (extension)** បន្ទាប់ពីចំណុចប្រាប់ប្រភេទ៖ `.docx` Word, `.jpg` រូបថត, `.mp3` តន្ត្រី, `.html` គេហទំព័រ, `.py` Python។\n\n**ផ្លូវ (path)** ជាអាសយដ្ឋាននៃឯកសារ ពីដ្រាយចុះតាមថតនីមួយៗ។", "blocks": [{"type": "fig", "svg": "<svg viewBox=\"0 0 560 360\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Geist,Arial,sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#0f1422\"/><\/marker><\/defs><path d=\"M40 50v40h30M90 100v40h30M140 150v40h30M140 190v90h30M190 200v40h30M190 300v40h30\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"2\"/><path d=\"M20 21h14l4 5h22v22h-40z\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"70\" y=\"41\" font-size=\"16\" font-weight=\"700\">C:  (drive)<\/text><path d=\"M70 71h14l4 5h22v22h-40z\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"120\" y=\"91\" font-size=\"16\" font-weight=\"700\">Users<\/text><path d=\"M120 121h14l4 5h22v22h-40z\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"170\" y=\"141\" font-size=\"16\" font-weight=\"700\">Dara<\/text><path d=\"M170 171h14l4 5h22v22h-40z\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"220\" y=\"191\" font-size=\"16\" font-weight=\"700\">Documents<\/text><path d=\"M224 215h20l10 10v26h-30z\" fill=\"#fff\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"270\" y=\"241\" font-size=\"16\">homework.docx<\/text><path d=\"M170 271h14l4 5h22v22h-40z\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"220\" y=\"291\" font-size=\"16\" font-weight=\"700\">Pictures<\/text><path d=\"M224 315h20l10 10v26h-30z\" fill=\"#fff\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"270\" y=\"341\" font-size=\"16\">angkor.jpg<\/text><text x=\"330\" y=\"60\" font-size=\"13\" fill=\"#4b5563\">Path:<\/text><text x=\"330\" y=\"82\" font-size=\"13\" font-family=\"JetBrains Mono,monospace\">C:\\Users\\Dara\\<\/text><text x=\"330\" y=\"100\" font-size=\"13\" font-family=\"JetBrains Mono,monospace\">Documents\\homework.docx<\/text><\/svg>", "cap_en": "Folders inside folders. The path shows the way to homework.docx.", "cap_km": "ថតនៅក្នុងថត។ path បង្ហាញផ្លូវទៅកាន់ homework.docx។"}], "quiz": [{"q_en": "photo.jpg is most likely a…", "q_km": "photo.jpg ទំនងជា…", "o_en": ["Picture", "Song", "Program"], "o_km": ["រូបភាព", "បទចម្រៀង", "កម្មវិធី"], "a": 0}, {"q_en": "A folder can contain…", "q_km": "ថតមួយអាចផ្ទុក…", "o_en": ["Only files", "Files and other folders", "Nothing"], "o_km": ["តែឯកសារ", "ឯកសារ និងថតផ្សេងទៀត", "គ្មានអ្វីទេ"], "a": 1}], "task_en": "On your computer, make a folder \"IT class\" with three folders inside: HTML, CSS, Python. Save one file in each.", "task_km": "នៅលើកុំព្យូទ័ររបស់អ្នក បង្កើតថត \"IT class\" ដែលមានថតបីនៅខាងក្នុង៖ HTML, CSS, Python។ រក្សាទុកឯកសារមួយក្នុងថតនីមួយៗ។"}, {"id": "network", "t_en": "Networks and the internet", "t_km": "បណ្តាញ និងអ៊ីនធឺណិត", "x_en": "A **network** is computers connected so they can share. Your home Wi-Fi is a small network, and the **router** joins it to the internet.\n\nThe **internet** is a huge network of networks around the world. Your **ISP** (internet company) connects you to it.\n\nWhen you open a website, your browser sends a request across the internet to a **server**, which sends the page back.", "x_km": "**បណ្តាញ (network)** គឺកុំព្យូទ័រដែលភ្ជាប់គ្នា ដើម្បីចែករំលែក។ Wi-Fi នៅផ្ទះរបស់អ្នកជាបណ្តាញតូចមួយ ហើយ **router** ភ្ជាប់វាទៅអ៊ីនធឺណិត។\n\n**អ៊ីនធឺណិត** ជាបណ្តាញដ៏ធំនៃបណ្តាញនានាជុំវិញពិភពលោក។ **ISP** (ក្រុមហ៊ុនអ៊ីនធឺណិត) ភ្ជាប់អ្នកទៅវា។\n\nពេលអ្នកបើកគេហទំព័រ កម្មវិធីរុករកផ្ញើសំណើឆ្លងកាត់អ៊ីនធឺណិតទៅ **server** ដែលផ្ញើទំព័រនោះមកវិញ។", "blocks": [{"type": "fig", "svg": "<svg viewBox=\"0 0 780 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Geist,Arial,sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#0f1422\"/><\/marker><\/defs><rect x=\"10\" y=\"20\" width=\"130\" height=\"60\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"75.0\" y=\"56.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">Phone<\/text><rect x=\"10\" y=\"140\" width=\"130\" height=\"60\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"75.0\" y=\"176.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">Laptop<\/text><line x1=\"140\" y1=\"50\" x2=\"205\" y2=\"95\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"172.5\" y=\"64.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">Wi-Fi<\/text><line x1=\"140\" y1=\"170\" x2=\"205\" y2=\"125\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><rect x=\"210\" y=\"80\" width=\"130\" height=\"64\" rx=\"14\" fill=\"#e4e9f7\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"275.0\" y=\"106.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">Router<\/text><text x=\"275.0\" y=\"128.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">home network<\/text><line x1=\"340\" y1=\"112\" x2=\"400\" y2=\"112\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"370.0\" y=\"104.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4b5563\">cable<\/text><rect x=\"405\" y=\"80\" width=\"120\" height=\"64\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"465.0\" y=\"106.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f1422\">ISP<\/text><text x=\"465.0\" y=\"128.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">internet company<\/text><line x1=\"525\" y1=\"112\" x2=\"580\" y2=\"112\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><ellipse cx=\"640\" cy=\"112\" rx=\"58\" ry=\"44\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"640\" y=\"118\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#fff\">Internet<\/text><line x1=\"698\" y1=\"112\" x2=\"728\" y2=\"112\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><rect x=\"690\" y=\"160\" width=\"84\" height=\"56\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"732.0\" y=\"194.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f1422\">Server<\/text><line x1=\"740\" y1=\"112\" x2=\"740\" y2=\"158\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><\/svg>", "cap_en": "From your phone to a website: Wi-Fi → router → ISP → internet → server.", "cap_km": "ពីទូរស័ព្ទរបស់អ្នកទៅគេហទំព័រ៖ Wi-Fi → router → ISP → អ៊ីនធឺណិត → server។"}], "quiz": [{"q_en": "What joins your home network to the internet?", "q_km": "តើអ្វីភ្ជាប់បណ្តាញផ្ទះរបស់អ្នកទៅអ៊ីនធឺណិត?", "o_en": ["Router", "Monitor", "Keyboard"], "o_km": ["Router", "អេក្រង់", "ក្តារចុច"], "a": 0}, {"q_en": "Where are website files kept?", "q_km": "តើឯកសារគេហទំព័រត្រូវរក្សាទុកនៅឯណា?", "o_en": ["On a server", "In your keyboard", "In the router"], "o_km": ["នៅលើ server", "ក្នុងក្តារចុច", "ក្នុង router"], "a": 0}], "task_en": "Draw your own home or school network: which devices connect, and how they reach the internet.", "task_km": "គូរបណ្តាញផ្ទះ ឬសាលារបស់អ្នក៖ ឧបករណ៍ណាខ្លះភ្ជាប់ និងវាទៅដល់អ៊ីនធឺណិតដោយរបៀបណា។"}, {"id": "safety", "t_en": "Staying safe online", "t_km": "សុវត្ថិភាពលើអ៊ីនធឺណិត", "x_en": "Protect your accounts and your information:\n- Use a **strong password**, different for each account, and turn on **two-step login**\n- **Phishing** is a fake message that tries to steal your password. Be careful with links that say \"urgent\" or offer prizes\n- **Update** your apps and OS: updates fix security holes\n- **Back up** important files to a second place\n- Never share passwords or codes, even with friends", "x_km": "ការពារគណនី និងព័ត៌មានរបស់អ្នក៖\n- ប្រើ **ពាក្យសម្ងាត់រឹងមាំ** ខុសគ្នាសម្រាប់គណនីនីមួយៗ ហើយបើក **ការចូលពីរជំហាន**\n- **Phishing** ជាសារក្លែងក្លាយដែលព្យាយាមលួចពាក្យសម្ងាត់របស់អ្នក។ ប្រយ័ត្នជាមួយតំណដែលនិយាយថា \"បន្ទាន់\" ឬផ្តល់រង្វាន់\n- **ធ្វើបច្ចុប្បន្នភាព** កម្មវិធី និង OS៖ ការធ្វើបច្ចុប្បន្នភាពជួសជុលចន្លោះប្រហោងសុវត្ថិភាព\n- **បម្រុងទុក** ឯកសារសំខាន់ៗនៅកន្លែងទីពីរ\n- កុំចែករំលែកពាក្យសម្ងាត់ ឬលេខកូដ សូម្បីតែជាមួយមិត្តភក្តិ", "blocks": [{"type": "fig", "svg": "<svg viewBox=\"0 0 760 250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Geist,Arial,sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#0f1422\"/><\/marker><\/defs><rect x=\"10\" y=\"10\" width=\"235\" height=\"105\" rx=\"14\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"127.5\" y=\"56.5\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#fff\">Strong password<\/text><text x=\"127.5\" y=\"78.5\" text-anchor=\"middle\" font-size=\"13\" fill=\"#fff\">12+ characters, mix letters, numbers, symbols<\/text><rect x=\"260\" y=\"10\" width=\"235\" height=\"105\" rx=\"14\" fill=\"#e4e9f7\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"377.5\" y=\"56.5\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#0f1422\">Two-step login<\/text><text x=\"377.5\" y=\"78.5\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">a code on your phone as well<\/text><rect x=\"510\" y=\"10\" width=\"235\" height=\"105\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"627.5\" y=\"56.5\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#0f1422\">Check links<\/text><text x=\"627.5\" y=\"78.5\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">fake messages ask you to click fast<\/text><rect x=\"10\" y=\"130\" width=\"235\" height=\"105\" rx=\"14\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"127.5\" y=\"176.5\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#fff\">Update<\/text><text x=\"127.5\" y=\"198.5\" text-anchor=\"middle\" font-size=\"13\" fill=\"#fff\">updates fix security holes<\/text><rect x=\"260\" y=\"130\" width=\"235\" height=\"105\" rx=\"14\" fill=\"#e4e9f7\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"377.5\" y=\"176.5\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#0f1422\">Back up<\/text><text x=\"377.5\" y=\"198.5\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">keep a copy of important files<\/text><rect x=\"510\" y=\"130\" width=\"235\" height=\"105\" rx=\"14\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"1.5\"/><text x=\"627.5\" y=\"176.5\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#0f1422\">Think before posting<\/text><text x=\"627.5\" y=\"198.5\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f1422\">posts can stay online forever<\/text><\/svg>", "cap_en": "Six habits that keep you safe online.", "cap_km": "ទម្លាប់ប្រាំមួយដែលធ្វើឱ្យអ្នកមានសុវត្ថិភាពលើអ៊ីនធឺណិត។"}], "quiz": [{"q_en": "Which password is strongest?", "q_km": "តើពាក្យសម្ងាត់ណាខ្លាំងជាងគេ?", "o_en": ["123456", "dara2010", "Mango!River7Sky"], "o_km": ["123456", "dara2010", "Mango!River7Sky"], "a": 2}, {"q_en": "A message says \"You won a phone! Log in now.\" What should you do?", "q_km": "សារមួយនិយាយថា \"អ្នកឈ្នះទូរស័ព្ទ! ចូលឥឡូវនេះ។\" តើអ្នកគួរធ្វើអ្វី?", "o_en": ["Click quickly", "Ignore it and delete it", "Send your password"], "o_km": ["ចុចឱ្យលឿន", "មិនអើពើ ហើយលុបវា", "ផ្ញើពាក្យសម្ងាត់"], "a": 1}], "task_en": "Check one of your accounts: is the password strong? Is two-step login on? Fix one thing today.", "task_km": "ពិនិត្យគណនីមួយរបស់អ្នក៖ តើពាក្យសម្ងាត់រឹងមាំទេ? តើការចូលពីរជំហានបើកហើយឬនៅ? កែមួយចំណុចថ្ងៃនេះ។"}];
+const UI={
+  en:{back:'IT class dashboard',lesson:'Lesson',example:'Example',code:'Code',result:'Result',preview:'Result in the browser',yours:'Your result',copy:'Copy',copied:'Copied',tryit:'Try it',editing:'Edit the code — the result updates as you type',run:'Run ▶',reset:'Reset',inputs:'What the user types (one answer per line):',practice:'Practice',showSol:'Show the solution',showCode:'Show the code',prev:'← Previous',next:'Next lesson →',done:'Mark as done',isDone:'Done ✓',prog:(d,t)=>`${d} of ${t} lessons done`,loading:'Loading Python… the first run takes a few seconds.',running:'Running…',failed:'Python could not load. Check the internet connection and try again.',noOut:'(no output)',quiz:'Quick check',right:'Correct!',wrong:'Not quite. Try another answer.',bad:'Before',good:'After'},
+  km:{back:'ផ្ទាំងថ្នាក់រៀន IT',lesson:'មេរៀនទី',example:'ឧទាហរណ៍',code:'កូដ',result:'លទ្ធផល',preview:'លទ្ធផលនៅក្នុងកម្មវិធីរុករក',yours:'លទ្ធផលរបស់អ្នក',copy:'ចម្លង',copied:'បានចម្លង',tryit:'សាកល្បង',editing:'កែកូដ — លទ្ធផលប្តូរពេលអ្នកវាយ',run:'ដំណើរការ ▶',reset:'កំណត់ឡើងវិញ',inputs:'អ្វីដែលអ្នកប្រើវាយ (ចម្លើយមួយ ក្នុងមួយបន្ទាត់)៖',practice:'លំហាត់',showSol:'បង្ហាញចម្លើយ',showCode:'បង្ហាញកូដ',prev:'← មុន',next:'មេរៀនបន្ទាប់ →',done:'សម្គាល់ថាបានរៀនរួច',isDone:'រួចរាល់ ✓',prog:(d,t)=>`បានរៀនរួច ${d} ក្នុងចំណោម ${t} មេរៀន`,loading:'កំពុងផ្ទុក Python… ការដំណើរការលើកដំបូងត្រូវការពេលពីរបីវិនាទី។',running:'កំពុងដំណើរការ…',failed:'មិនអាចផ្ទុក Python បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកល្បងម្តងទៀត។',noOut:'(គ្មានលទ្ធផល)',quiz:'សំណួររំលឹក',right:'ត្រឹមត្រូវ!',wrong:'មិនទាន់ត្រូវទេ។ សាកល្បងចម្លើយផ្សេង។',bad:'មុន',good:'ក្រោយ'}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=META.key;
+let lang='en',done={};
+try{const l=localStorage.getItem(K+'-lang');if(UI[l])lang=l;done=JSON.parse(localStorage.getItem(K+'-done')||'{}')||{}}catch(e){}
+const T=()=>UI[lang],km=()=>lang==='km',pick=(o,f)=>km()&&o[f+'_km']?o[f+'_km']:o[f+'_en'];
+const saveDone=()=>{try{localStorage.setItem(K+'-done',JSON.stringify(done))}catch(e){}};
+/* Lesson text is plain text from the data; **word** becomes bold and lines starting "- " become a list */
+const rich=s=>esc(s).split(/\n\n/).map(p=>{
+  let h='',txt=[],li=[];
+  const flushT=()=>{if(txt.length)h+=`<p>${txt.join('<br>')}</p>`;txt=[]},flushL=()=>{if(li.length)h+=`<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;li=[]};
+  p.split('\n').forEach(l=>{if(l.startsWith('- ')){flushT();li.push(l.slice(2))}else{flushL();txt.push(l)}});
+  flushT();flushL();return h;
+}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');
+
+/* ---------- syntax colouring ---------- */
+const KW=new Set('False None True and as break continue def elif else for from if import in is not or return while with pass lambda'.split(' '));
+const FN=new Set('print input int float str len range type sum max min list dict append items upper lower sorted'.split(' '));
+function hlPy(code){
+  return code.replace(/(#.*$)|("[^"\n]*"|'[^'\n]*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b|([^#"'\w]+)/gm,(m,c,s,n,w,o)=>{
+    if(c)return `<span class="c">${esc(c)}</span>`;
+    if(s)return `<span class="s">${esc(s)}</span>`;
+    if(n)return `<span class="n">${n}</span>`;
+    if(w)return KW.has(w)?`<span class="k">${w}</span>`:FN.has(w)?`<span class="f">${w}</span>`:w;
+    return esc(o);
+  }).replace(/f<span class="s">/g,'<span class="s">f');
+}
+function hlHTML(code){
+  return esc(code).replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?)([\w!-]+)([^&]*?)(\/?&gt;)/g,(m,cm,open,tag,attrs,close)=>{
+    if(cm)return `<span class="c">${cm}</span>`;
+    attrs=attrs.replace(/([\w-]+)(=)("[^"]*")/g,'<span class="at">$1</span>$2<span class="s">$3</span>');
+    return `${open}<span class="tg">${tag}</span>${attrs}${close}`;
+  });
+}
+function hlCSS(code){
+  return code.split('\n').map(line=>{
+    const e=esc(line);
+    if(/^\s*\/\*/.test(line))return `<span class="c">${e}</span>`;
+    let m=e.match(/^(\s*)([\w-]+)(\s*:\s*)(.*?)(;?)$/);
+    if(m&&!/\{/.test(e))return `${m[1]}<span class="pr">${m[2]}</span>${m[3]}<span class="s">${m[4]}</span>${m[5]}`;
+    m=e.match(/^(\s*)([^{]+?)(\s*\{.*)$/);
+    if(m)return `${m[1]}<span class="sl">${m[2]}</span>${m[3]}`;
+    return e;
+  }).join('\n');
+}
+
+/* ---------- live HTML/CSS preview inside a shadow root, so lesson CSS cannot leak into this page ---------- */
+const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#c7eadb"/><circle cx="70" cy="55" r="20" fill="#ffd6e0"/><path d="M0 160 70 90l40 40 50-60 80 90z" fill="#00a86b"/></svg>');
+function paint(host,html,css){
+  let sr=host.shadowRoot;
+  if(!sr){sr=host.attachShadow({mode:'open'});sr.addEventListener('submit',e=>e.preventDefault());sr.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a'))e.preventDefault()})}
+  const body=(html.match(/<body[^>]*>([\s\S]*)<\/body>/i)||[,html])[1].replace(/<title>[\s\S]*?<\/title>/i,'');
+  sr.innerHTML=`<style>:host{all:initial;display:block;font-family:Arial,sans-serif;font-size:16px;color:#000;background:#fff}.root{padding:12px;min-height:100%}${(css||'').replace(/\bbody\b/g,'.root').replace(/\bhtml\b/g,':host')}</style><div class="root">${body}</div>`;
+  sr.querySelectorAll('img').forEach(im=>{if(!/^data:/.test(im.getAttribute('src')||''))im.src=PH});
+  sr.querySelectorAll('script').forEach(s=>s.remove());
+}
+
+/* ---------- blocks ---------- */
+const store={};let uid=0;
+function codeHead(label){return `<div class="ph"><span>${esc(label)}</span><button type="button" data-act="copy">${T().copy}</button><button type="button" data-act="try">${T().tryit}</button></div>`}
+function pyOut(out,inputs){
+  const q=[...(inputs||[])];
+  return out.split('\n').map(line=>{const v=q[0];if(v!==undefined&&line.endsWith(v)&&line.length>v.length){q.shift();return esc(line.slice(0,-v.length))+`<span class="typed">${esc(v)}</span>`}return esc(line)}).join('\n')||esc(T().noOut);
+}
+function block(b){
+  const k='b'+(uid++);store[k]=b;
+  if(b.type==='py')return `<div class="ex" data-key="${k}"><div class="pane code">${codeHead('main.py')}<pre>${hlPy(b.code)}</pre></div><div class="pane out"><div class="ph"><span data-rl>${T().result}</span></div><pre data-out>${pyOut(b.out,b.inputs)}</pre></div></div>`;
+  if(b.type==='web'){
+    const panes=(b.html!=null?`<div class="sub">index.html</div><pre data-f="html">${hlHTML(b.html)}</pre>`:'')+(b.css?`<div class="sub">style.css</div><pre data-f="css">${hlCSS(b.css)}</pre>`:'');
+    return `<div class="ex" data-key="${k}"><div class="pane code">${codeHead(b.css?'index.html + style.css':'index.html')}${panes}</div><div class="pane out"><div class="ph"><span data-rl>${T().preview}</span></div><div class="prev" data-prev style="${b.h?`min-height:${b.h}px`:''}"></div></div></div>`;
+  }
+  if(b.type==='compare'){
+    const side=(s,cls,lab)=>`<figure class="${cls}"><figcaption>${cls==='bad'?'✗':'✓'} ${lab}<small>${esc(pick(s,'note'))}</small></figcaption><div class="prev" data-prev="${cls}" style="min-height:${b.h||220}px"></div></figure>`;
+    return `<div class="cmp" data-key="${k}">${side(b.bad,'bad',b.bad.label_en?pick(b.bad,'label'):T().bad)}${side(b.good,'good',b.good.label_en?pick(b.good,'label'):T().good)}<details><summary>${T().showCode}</summary>${block({type:'web',html:b.good.html,css:b.good.css,h:b.h})}</details></div>`;
+  }
+  if(b.type==='fig')return `<div class="fig">${b.svg}${b.cap_en?`<p>${esc(pick(b,'cap'))}</p>`:''}</div>`;
+  return '';
+}
+function mount(root){
+  root.querySelectorAll('[data-key]').forEach(el=>{
+    const b=store[el.dataset.key];
+    if(b.type==='web')paint(el.querySelector('[data-prev]'),b.html||'',b.css||'');
+    if(b.type==='compare'){paint(el.querySelector('[data-prev=bad]'),b.bad.html,b.bad.css);paint(el.querySelector('[data-prev=good]'),b.good.html,b.good.css)}
+  });
+}
+
+function render(){
+  const id=(location.hash||'').slice(1),i=Math.max(0,LESSONS.findIndex(l=>l.id===id)),L=LESSONS[i];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T()[el.dataset.t]});
+  document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $('h1').textContent=pick(META,'title');$('intro').textContent=pick(META,'intro');document.title=pick(META,'title');
+  $('nav').innerHTML=LESSONS.map((l,j)=>`<a href="#${l.id}" class="${done[l.id]?'done':''}"${j===i?' aria-current="page"':''}><b>${done[l.id]?'✓':j+1}</b><span>${esc(pick(l,'t'))}</span></a>`).join('');
+  const d=LESSONS.filter(l=>done[l.id]).length;
+  $('prog').textContent=T().prog(d,LESSONS.length);$('progBar').style.width=(d/LESSONS.length*100)+'%';
+  Object.keys(store).forEach(k=>delete store[k]);uid=0;
+  let h=`<div class="num">${T().lesson} ${i+1}</div><h2>${esc(pick(L,'t'))}</h2><div class="idea">${rich(pick(L,'x'))}</div>`;
+  let n=0;
+  (L.blocks||[]).forEach(b=>{if(b.type!=='fig')h+=`<h3>${b.title_en?esc(pick(b,'title')):T().example+' '+(++n)}</h3>`;else h+='<div style="height:20px"></div>';h+=block(b)});
+  if(L.quiz)h+=`<section class="quiz"><h3>${T().quiz}</h3>${L.quiz.map((q,qi)=>`<div class="q" data-q="${qi}"><p>${esc(pick(q,'q'))}</p><div class="opts">${(km()&&q.o_km?q.o_km:q.o_en).map((o,oi)=>`<button type="button" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}</section>`;
+  if(L.task_en)h+=`<section class="task"><h3>${T().practice}</h3><p>${esc(pick(L,'task'))}</p>${L.solution?`<details><summary>${T().showSol}</summary>${block(L.solution)}</details>`:''}</section>`;
+  h+=`<div class="nextrow">${i>0?`<a class="btn" href="#${LESSONS[i-1].id}">${T().prev}</a>`:''}<span class="sp"></span><button class="btn" type="button" id="doneBtn" aria-pressed="${!!done[L.id]}">${done[L.id]?T().isDone:T().done}</button>${i<LESSONS.length-1?`<a class="btn pri" href="#${LESSONS[i+1].id}">${T().next}</a>`:''}</div>`;
+  const art=$('lesson');art.innerHTML=h;art.dataset.i=i;mount(art);art.classList.remove('in');void art.offsetWidth;art.classList.add('in');
+}
+
+/* ---------- Python in the browser, loaded only on first Run ---------- */
+let pyReady=null;
+function loadPy(){
+  if(pyReady)return pyReady;
+  pyReady=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=()=>loadPyodide().then(res,rej);s.onerror=rej;document.head.appendChild(s)}).catch(e=>{pyReady=null;throw e});
+  return pyReady;
+}
+const RUNNER=`
+import builtins, sys, io, traceback
+_buf = io.StringIO()
+_q = list(_inputs)
+def _input(prompt=""):
+    v = _q.pop(0) if _q else ""
+    _buf.write(str(prompt) + v + "\\n")
+    return v
+_old = sys.stdout
+sys.stdout = _buf
+builtins.input = _input
+try:
+    exec(compile(_code, "main.py", "exec"), {"__name__": "__main__"})
+except Exception as e:
+    tb = traceback.extract_tb(e.__traceback__)
+    src = _code.splitlines()
+    where = [f"Line {f.lineno}: {src[f.lineno-1].strip()}" for f in tb if f.filename == "main.py"]
+    _buf.write("\\n".join(["Error!"] + where[-1:] + [f"{type(e).__name__}: {e}"]) + "\\n")
+finally:
+    sys.stdout = _old
+_buf.getvalue()
+`;
+async function runPy(box){
+  const ta=box.querySelector('textarea.ed'),inp=box.querySelector('[data-inputs]'),out=box.querySelector('[data-out]');
+  const inputs=inp?inp.value.split('\n').filter(s=>s.length):[];
+  box.querySelector('[data-rl]').textContent=T().yours;
+  out.textContent=pyReady?T().running:T().loading;
+  try{
+    const py=await loadPy();
+    py.globals.set('_code',ta.value);py.globals.set('_inputs',py.toPy(inputs));
+    const r=String(py.runPython(RUNNER)).replace(/\n+$/,'');
+    out.innerHTML=/^Error!$/m.test(r)?`<span class="err">${esc(r)}</span>`:pyOut(r,inputs);
+  }catch(e){out.innerHTML=`<span class="err">${esc(T().failed)}</span>`}
+}
+function livePaint(box){
+  const g=f=>{const t=box.querySelector(`textarea[data-f=${f}]`);return t?t.value:''};
+  paint(box.querySelector('[data-prev]'),g('html'),g('css'));
+}
+
+const art=$('lesson');
+art.addEventListener('click',async e=>{
+  const qb=e.target.closest('.opts button');
+  if(qb){const qd=qb.closest('.q'),L=LESSONS[+art.dataset.i],q=L.quiz[+qd.dataset.q],ok=+qb.dataset.o===q.a;
+    qb.classList.add(ok?'right':'wrong');qd.querySelector('.fb').textContent=ok?T().right:T().wrong;
+    if(ok)qd.querySelectorAll('.opts button').forEach(x=>x.disabled=true);return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='doneBtn'){const id=LESSONS[+art.dataset.i].id;done[id]=!done[id];saveDone();const y=scrollY;render();scrollTo(0,y);return}
+  const box=b.closest('.ex');if(!box)return;const ex=store[box.dataset.key],act=b.dataset.act;
+  if(act==='copy'){
+    const tas=[...box.querySelectorAll('textarea.ed')];
+    const txt=tas.length?tas.map(t=>t.value).join('\n\n'):ex.type==='py'?ex.code:[ex.html,ex.css].filter(Boolean).join('\n\n');
+    try{await navigator.clipboard.writeText(txt);b.textContent=T().copied;setTimeout(()=>b.textContent=T().copy,1500)}catch(err){}
+  }
+  if(act==='try'){
+    const pane=box.querySelector('.code');
+    if(ex.type==='py'){
+      pane.querySelector('pre').outerHTML=`<textarea class="ed" spellcheck="false" aria-label="${T().code}" rows="${ex.code.split('\n').length+2}">${esc(ex.code)}</textarea>`;
+      if(ex.inputs&&ex.inputs.length)box.querySelector('.out .ph').insertAdjacentHTML('afterend',`<label class="inbox">${T().inputs}<textarea data-inputs>${esc(ex.inputs.join('\n'))}</textarea></label>`);
+      b.textContent=T().run;b.dataset.act='run';b.classList.add('run');
+    }else{
+      pane.querySelectorAll('pre[data-f]').forEach(p=>{const f=p.dataset.f,v=ex[f];p.outerHTML=`<textarea class="ed" data-f="${f}" spellcheck="false" aria-label="${f}" rows="${v.split('\n').length+1}">${esc(v)}</textarea>`});
+      box.querySelector('[data-rl]').textContent=T().editing;b.remove();
+    }
+    pane.querySelector('.ph span').insertAdjacentHTML('afterend',`<button type="button" data-act="reset">${T().reset}</button>`);
+    pane.querySelector('textarea').focus();
+  }
+  if(act==='run')runPy(box);
+  if(act==='reset'){const lab=box.querySelector('.code .ph span').textContent;box.outerHTML=block(ex);const nb=art.querySelector(`[data-key="b${uid-1}"]`);if(nb)mount(nb.parentElement)}
+});
+art.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('textarea.ed[data-f]'))livePaint(t.closest('.ex'))});
+art.addEventListener('keydown',e=>{
+  const ta=e.target;if(!ta.classList||!ta.classList.contains('ed'))return;
+  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ta.setRangeText(ta.dataset.f?'  ':'    ',ta.selectionStart,ta.selectionEnd,'end');if(ta.dataset.f)livePaint(ta.closest('.ex'))}
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!ta.dataset.f){e.preventDefault();runPy(ta.closest('.ex'))}
+});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem(K+'-lang',lang)}catch(err){}render()});
+addEventListener('hashchange',()=>{render();art.scrollIntoView({block:'start'})});
+render();
+}
+</script>
+</body>
+</html>

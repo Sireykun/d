@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithms</title>
+<meta name="claude:search" content="Nine beginner algorithm lessons for an IT class: what an algorithm is, flowcharts and pseudocode, finding the largest value, linear search, binary search, bubble sort, counting with dictionaries, recursion and comparing speed. Each lesson explains the idea in English or Khmer, shows Python code beside its real step-by-step output that students can run, and ends with a practice task. Like an interactive algorithms primer.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#0b1019;--bg:light-dark(#f6f7f9,#0e131d);--card:light-dark(#ffffff,#151b27);--ink:light-dark(#0f1422,#eef1f6);--muted:light-dark(#5d6576,#98a2b3);--line:light-dark(#e3e6ec,#232b3a);--em:#00a86b;--em2:#2fd39a;--em-ink:light-dark(#007a4d,#3fd69a);--code:#0b1019;--pink:light-dark(#eef1f5,#1c2433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Geist","Kantumruy Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+:lang(km) body{font-family:"Kantumruy Pro","Geist",sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--em2);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:light-dark(#c9cfd9,#38445a);box-shadow:0 10px 24px -14px rgba(15,20,34,.35)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;background:radial-gradient(55% 90% at 85% 0%,rgba(0,168,107,.28),transparent 70%),radial-gradient(40% 80% at 0% 100%,rgba(90,110,160,.2),transparent 70%),var(--night);color:#eef1f6;overflow:hidden}
+.top .in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top a.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#aab3c2;text-decoration:none;font-size:15px;transition:color .2s}
+.top a.back:hover{color:#fff}
+.top a.back i{width:24px;height:24px;border-radius:7px;background:linear-gradient(180deg,#2fd39a,#00a86b);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #00744a}
+.top .sp{flex:1}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.lang button{min-height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#aab3c2;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b1019}
+.hero{max-width:1240px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end}
+.hero h1{margin:0;font-size:clamp(36px,5vw,60px);line-height:1.02;font-weight:600;letter-spacing:-.04em;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+:lang(km) .hero h1{letter-spacing:0;line-height:1.3}
+.hero p{margin:0;max-width:52ch;font-size:16.5px;color:#a3adbd;animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.bar{flex-basis:100%;display:flex;align-items:center;gap:14px;font-size:14px;color:#aab3c2}
+.bar div{flex:1;max-width:360px;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00a86b,#2fd39a);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(47,211,154,.6)}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="back" href="../" ><i></i><span data-t="back">IT class dashboard</span></a>
+    <span class="sp"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="en" aria-pressed="true">English</button>
+      <button type="button" data-l="km" aria-pressed="false" lang="km">ខ្មែរ</button>
+    </div>
+  </div>
+  <div class="hero">
+    <h1 id="h1">Algorithms</h1>
+    <p id="intro"></p>
+    <div class="bar"><span id="prog"></span><div><i id="progBar"></i></div></div>
+  </div>
+</header>
+
+<style>
+.layout{max-width:1240px;margin:0 auto;padding:36px 24px 72px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start}
+nav.list{position:sticky;top:20px;display:flex;flex-direction:column;gap:2px}
+nav.list a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border-radius:12px;text-decoration:none;font-weight:500;font-size:14.5px;line-height:1.3;color:var(--muted);transition:background .2s,color .2s}
+nav.list a:hover{background:var(--card);color:var(--ink)}
+nav.list a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(15,20,34,.06),0 0 0 1px var(--line)}
+nav.list b{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:500 12.5px "Geist Mono",monospace;color:#dfe5ee;background:linear-gradient(155deg,#2a3346,#151b27);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #090c13}
+nav.list a.done b{background:linear-gradient(155deg,#3be3a7,#00945d);color:#04130d;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #004d30}
+@media(max-width:860px){.layout{grid-template-columns:1fr;gap:20px;padding-top:20px}nav.list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}nav.list a{flex:none}nav.list span{display:none}}
+</style>
+<div class="layout">
+  <nav class="list" id="nav" aria-label="Lessons"></nav>
+
+<style>
+article.in{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+article h2{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 16px;font-weight:600;letter-spacing:-.035em}
+:lang(km) article h2{letter-spacing:0;line-height:1.35}
+.num{font-size:14px;font-weight:500;color:var(--em-ink)}
+.idea{font-size:17px;max-width:72ch;margin:0 0 8px;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,20,34,.04);position:relative}
+.idea::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(#2fd39a,#00a86b)}
+.idea p{margin:0 0 8px}.idea p:last-child{margin:0}
+.idea ul{margin:4px 0 8px;padding-left:22px}
+.idea code,.task code{font:500 .92em "Geist Mono",monospace;background:var(--pink);padding:1px 6px;border-radius:6px}
+h3{font-size:18px;font-weight:600;margin:36px 0 12px;letter-spacing:-.01em}
+.ex{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid light-dark(#dfe3ea,#232b3a);box-shadow:0 24px 48px -28px rgba(15,20,34,.35);background:var(--card)}
+.pane{display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;font:500 13px "Geist Mono",monospace;min-height:48px}
+.ph span{flex:1}
+.code .ph span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fd39a;margin-right:10px;box-shadow:0 0 8px #2fd39a;vertical-align:1px}
+.ph button{min-height:32px;padding:0 12px;border-radius:999px;font:500 13px "Geist","Kantumruy Pro",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.code .ph{background:#0b1019;color:#aab3c2;border-bottom:1px solid #1c2433}
+.code .ph button{background:rgba(255,255,255,.06);color:#dfe5ee;border:1px solid rgba(255,255,255,.12)}
+.code .ph button:hover{background:rgba(255,255,255,.14)}
+.code .ph button.run{background:#fff;border-color:#fff;color:#0b1019}
+.code .sub{padding:6px 16px;background:#0e1420;color:#7f8a9c;font:500 12px "Geist Mono",monospace;border-top:1px solid #1c2433}
+.out .ph{background:var(--card);color:var(--muted);border-bottom:1px solid var(--line)}
+pre,textarea.ed{margin:0;padding:16px;font:14px/1.7 "Geist Mono",monospace;overflow-x:auto;tab-size:4;white-space:pre}
+.code pre,textarea.ed{background:var(--code);color:#dfe5ee}.code>pre:last-child,.code>textarea:last-child{flex:1}
+textarea.ed{width:100%;border:0;resize:vertical;min-height:120px;outline-offset:-3px}
+.out pre{background:var(--card);color:var(--ink);flex:1}
+.out .typed{color:var(--em-ink);font-weight:500}
+.out .err{color:#e0335e}
+.prev{flex:1;background:#fff;color:#000;padding:0;min-height:140px;overflow:auto}
+.inbox{padding:10px 16px;background:var(--card);color:var(--muted);border-bottom:1px solid var(--line);font-size:13px}
+.inbox textarea{width:100%;min-height:56px;font:14px "Geist Mono",monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);margin-top:6px}
+.k{color:#ff8fb3}.s{color:#f6d38a}.n{color:#8ec9ff}.c{color:#5f6c80;font-style:italic}.f{color:#7ee6bd}.tg{color:#ff8fb3}.at{color:#f6d38a}.sl{color:#c6b6ff;font-weight:500}.pr{color:#8ec9ff}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;background:var(--card);box-shadow:0 20px 40px -28px rgba(15,20,34,.35)}
+.cmp figcaption{padding:12px 16px;font-weight:600;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.cmp .bad figcaption{color:#e0335e}
+.cmp .good figcaption{color:var(--em-ink)}
+.cmp figcaption small{font-weight:400;color:var(--muted)}
+.cmp details{grid-column:1/-1}
+.fig{border-radius:18px;border:1px solid var(--line);background:#fff;padding:18px;color:#0b0b0b;box-shadow:0 20px 40px -30px rgba(15,20,34,.3)}
+.fig svg{display:block;width:100%;height:auto;max-height:460px}
+.fig p{margin:10px 4px 0;font-size:14px;color:#5d6576}
+.quiz{margin-top:36px;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.quiz h3{margin-top:0}
+.q{margin-bottom:20px}.q:last-child{margin-bottom:0}
+.q p{margin:0 0 10px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;cursor:pointer;text-align:start;transition:border-color .2s,transform .2s}
+.opts button:hover{border-color:var(--em);transform:translateY(-1px)}
+.opts button.right{background:linear-gradient(155deg,#3be3a7,#00945d);border-color:transparent;color:#04130d;font-weight:500}
+.opts button.wrong{border-color:#e0335e;color:#e0335e;animation:nope .3s}
+@keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{margin-top:8px;font-size:14px;min-height:1.4em;color:var(--muted)}
+.task{margin-top:24px;padding:24px;border-radius:20px;background:var(--night);color:#eef1f6;position:relative;overflow:hidden}
+.task::before{content:"";position:absolute;inset:-40% -20% auto 50%;height:140%;background:radial-gradient(closest-side,rgba(0,168,107,.28),transparent);pointer-events:none}
+.task h3{margin-top:0;position:relative}
+.task p{margin:0 0 14px;max-width:70ch;color:#c3cad6;position:relative}
+.task code{background:rgba(255,255,255,.1)}
+.task details{position:relative}
+.task details summary{color:#2fd39a}
+details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;color:var(--em-ink)}
+details .ex{margin-top:8px}
+.nextrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;align-items:center}
+.nextrow .sp{flex:1}
+@media(max-width:760px){.ex,.cmp{grid-template-columns:1fr}}
+</style>
+  <article id="lesson" aria-live="polite"></article>
+</div>
+
+<script>
+{
+const META={"key": "algo", "title_en": "Algorithms", "title_km": "ក្បួនដោះស្រាយ (Algorithm)", "intro_en": "9 lessons on solving problems step by step: flowcharts, finding, searching, sorting, counting and recursion. Every example is real Python with its result, and you can run it yourself.", "intro_km": "មេរៀន 9 អំពីការដោះស្រាយបញ្ហាមួយជំហានម្តងៗ៖ គំនូសតាងលំហូរ ការស្វែងរក ការតម្រៀប ការរាប់ និង recursion។ ឧទាហរណ៍នីមួយៗជាកូដ Python ពិតជាមួយលទ្ធផល ហើយអ្នកអាចដំណើរការវាដោយខ្លួនឯង។"};
+const LESSONS=[{"id": "what", "t_en": "What is an algorithm?", "t_km": "តើ Algorithm ជាអ្វី?", "x_en": "An **algorithm** is a list of clear steps that solves a problem. A recipe is an algorithm. So are the directions to your school.\n\nA good algorithm:\n- has clear steps in the right order\n- always finishes\n- gives the right answer\n\nComputers follow algorithms exactly, so every step must be precise.", "x_km": "**Algorithm** គឺជាបញ្ជីជំហានច្បាស់លាស់ដែលដោះស្រាយបញ្ហា។ រូបមន្តធ្វើម្ហូបគឺជា algorithm។ ការណែនាំផ្លូវទៅសាលាក៏ដូចគ្នា។\n\nAlgorithm ល្អ៖\n- មានជំហានច្បាស់តាមលំដាប់ត្រឹមត្រូវ\n- តែងតែបញ្ចប់\n- ផ្តល់ចម្លើយត្រឹមត្រូវ\n\nកុំព្យូទ័រធ្វើតាម algorithm ពិតប្រាកដ ដូច្នេះជំហាននីមួយៗត្រូវតែច្បាស់លាស់។", "blocks": [{"type": "py", "code": "# Algorithm: average of 3 scores\n# Step 1: get the scores\na = 70\nb = 85\nc = 90\n# Step 2: add them\ntotal = a + b + c\n# Step 3: divide by how many\naverage = total / 3\n# Step 4: show the answer\nprint(\"Total:\", total)\nprint(\"Average:\", average)", "out": "Total: 245\nAverage: 81.66666666666667"}, {"type": "py", "code": "# Algorithm: is it a leap year?\nyear = 2028\nif (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:\n    print(year, \"is a leap year\")\nelse:\n    print(year, \"is not a leap year\")", "out": "2028 is a leap year"}], "quiz": [{"q_en": "Which is the best example of an algorithm?", "q_km": "តើមួយណាជាឧទាហរណ៍ល្អបំផុតនៃ algorithm?", "o_en": ["A recipe for fried rice", "A photo of rice", "The word \"rice\""], "o_km": ["រូបមន្តធ្វើបាយឆា", "រូបថតបាយ", "ពាក្យ \"បាយ\""], "a": 0}], "task_en": "Write an algorithm (in Python) that converts a temperature from Celsius to Fahrenheit: F = C × 9 / 5 + 32. Test it with 30.", "task_km": "សរសេរ algorithm (ជា Python) ដែលប្តូរសីតុណ្ហភាពពី Celsius ទៅ Fahrenheit៖ F = C × 9 / 5 + 32។ សាកល្បងជាមួយ 30។", "solution": {"type": "py", "code": "c = 30\nf = c * 9 / 5 + 32\nprint(c, \"C =\", f, \"F\")", "out": "30 C = 86.0 F"}}, {"id": "flowchart", "t_en": "Flowcharts and pseudocode", "t_km": "គំនូសតាងលំហូរ និង Pseudocode", "x_en": "Before coding, plan your algorithm.\n- A **flowchart** draws the steps with shapes and arrows\n- **Pseudocode** writes the steps in simple English, close to code\n\nPseudocode for even or odd:\n`INPUT number`\n`IF number MOD 2 = 0 THEN PRINT \"even\" ELSE PRINT \"odd\"`", "x_km": "មុនពេលសរសេរកូដ ត្រូវរៀបចំផែនការ algorithm របស់អ្នក។\n- **គំនូសតាងលំហូរ (flowchart)** គូរជំហានដោយរាង និងព្រួញ\n- **Pseudocode** សរសេរជំហានជាភាសាអង់គ្លេសសាមញ្ញ ជិតនឹងកូដ\n\nPseudocode សម្រាប់គូ ឬសេស៖\n`INPUT number`\n`IF number MOD 2 = 0 THEN PRINT \"even\" ELSE PRINT \"odd\"`", "blocks": [{"type": "fig", "svg": "<svg viewBox=\"0 0 620 470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Geist,Arial,sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#0f1422\"/><\/marker><\/defs><rect x=\"130\" y=\"8\" width=\"140\" height=\"44\" rx=\"22\" fill=\"#0f1422\"/><text x=\"200\" y=\"36\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#fff\">Start<\/text><line x1=\"200\" y1=\"52\" x2=\"200\" y2=\"78\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><path d=\"M110 80h200l-20 50h-200z\" fill=\"#eef6f2\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"200\" y=\"111\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\">Input number<\/text><line x1=\"200\" y1=\"130\" x2=\"200\" y2=\"158\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><path d=\"M200 160.0 L310.0 210 L200 260.0 L90.0 210z\" fill=\"#e4e9f7\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"200\" y=\"215\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\">number % 2 == 0 ?<\/text><line x1=\"90\" y1=\"210\" x2=\"60\" y2=\"210\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"70\" y=\"200\" font-size=\"13\" font-weight=\"700\">Yes<\/text><line x1=\"310\" y1=\"210\" x2=\"380\" y2=\"210\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"330\" y=\"200\" font-size=\"13\" font-weight=\"700\">No<\/text><rect x=\"10\" y=\"280\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"80\" y=\"311\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">Print \"even\"<\/text><rect x=\"320\" y=\"280\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#00a86b\" stroke=\"#0f1422\" stroke-width=\"2\"/><text x=\"390\" y=\"311\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">Print \"odd\"<\/text><path d=\"M60 210V278M390 210V278\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><path d=\"M80 330V380H195M390 330V380H205\" fill=\"none\" stroke=\"#0f1422\" stroke-width=\"2.5\"/><line x1=\"200\" y1=\"380\" x2=\"200\" y2=\"408\" stroke=\"#0f1422\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><rect x=\"130\" y=\"408\" width=\"140\" height=\"44\" rx=\"22\" fill=\"#0f1422\"/><text x=\"200\" y=\"436\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#fff\">End<\/text><text x=\"480\" y=\"60\" font-size=\"13\" fill=\"#4b5563\">Shapes:<\/text><rect x=\"480\" y=\"72\" width=\"60\" height=\"22\" rx=\"11\" fill=\"#0f1422\"/><text x=\"550\" y=\"88\" font-size=\"13\">start / end<\/text><path d=\"M490 104h50l-8 22h-50z\" fill=\"#eef6f2\" stroke=\"#0f1422\"/><text x=\"550\" y=\"120\" font-size=\"13\">input / output<\/text><rect x=\"480\" y=\"136\" width=\"60\" height=\"22\" rx=\"4\" fill=\"#00a86b\"/><text x=\"550\" y=\"152\" font-size=\"13\">action<\/text><path d=\"M510 166l30 14-30 14-30-14z\" fill=\"#e4e9f7\" stroke=\"#0f1422\"/><text x=\"550\" y=\"185\" font-size=\"13\">question<\/text><\/svg>", "cap_en": "A flowchart for even or odd, with the meaning of each shape.", "cap_km": "គំនូសតាងលំហូរសម្រាប់លេខគូ ឬសេស ជាមួយអត្ថន័យនៃរាងនីមួយៗ។"}, {"type": "py", "code": "number = int(input(\"Number: \"))\nif number % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")", "inputs": ["14"], "title_en": "The same algorithm in Python", "title_km": "Algorithm ដូចគ្នាជា Python", "out": "Number: 14\neven"}], "quiz": [{"q_en": "In a flowchart, which shape asks a yes/no question?", "q_km": "ក្នុងគំនូសតាងលំហូរ តើរាងណាសួរសំណួរ បាទ/ទេ?", "o_en": ["Oval", "Diamond", "Rectangle"], "o_km": ["រាងពងក្រពើ", "រាងពេជ្រ", "រាងចតុកោណ"], "a": 1}], "task_en": "Draw a flowchart and write Python for: ask for an age, print \"Can vote\" if it is 18 or more, otherwise \"Too young\".", "task_km": "គូរគំនូសតាងលំហូរ ហើយសរសេរ Python សម្រាប់៖ សួរអាយុ បង្ហាញ \"Can vote\" បើ 18 ឡើង ក្រៅពីនេះ \"Too young\"។", "solution": {"type": "py", "code": "age = int(input(\"Age: \"))\nif age >= 18:\n    print(\"Can vote\")\nelse:\n    print(\"Too young\")", "inputs": ["16"], "out": "Age: 16\nToo young"}}, {"id": "largest", "t_en": "Find the largest", "t_km": "ស្វែងរកតម្លៃធំបំផុត", "x_en": "How do you find the biggest number in a list without max()?\n\n1. Remember the first number as the biggest so far\n2. Look at each next number\n3. If it is bigger, remember it instead\n4. At the end, you have the biggest\n\nThis pattern (keep the best so far) solves many problems.", "x_km": "តើអ្នករកលេខធំបំផុតក្នុងបញ្ជីដោយមិនប្រើ max() យ៉ាងដូចម្តេច?\n\n1. ចងចាំលេខទីមួយជាលេខធំបំផុតរហូតមកដល់ពេលនេះ\n2. មើលលេខបន្ទាប់នីមួយៗ\n3. បើវាធំជាង ចងចាំវាជំនួស\n4. នៅចុងបញ្ចប់ អ្នកមានលេខធំបំផុត\n\nលំនាំនេះ (រក្សាល្អបំផុតរហូតមកដល់ពេលនេះ) ដោះស្រាយបញ្ហាជាច្រើន។", "blocks": [{"type": "py", "code": "scores = [72, 95, 61, 88, 99, 54]\nbiggest = scores[0]\nfor s in scores:\n    if s > biggest:\n        print(s, \"is bigger than\", biggest)\n        biggest = s\nprint(\"Largest:\", biggest)", "out": "95 is bigger than 72\n99 is bigger than 95\nLargest: 99"}, {"type": "py", "code": "names = [\"Dara\", \"Sokha\", \"Vanna\", \"Chanthy\"]\nlongest = names[0]\nfor n in names:\n    if len(n) > len(longest):\n        longest = n\nprint(\"Longest name:\", longest)", "out": "Longest name: Chanthy"}], "task_en": "Change the algorithm to find the smallest temperature in [31, 28, 34, 26, 30].", "task_km": "ប្តូរ algorithm ដើម្បីរកសីតុណ្ហភាពទាបបំផុតក្នុង [31, 28, 34, 26, 30]។", "solution": {"type": "py", "code": "temps = [31, 28, 34, 26, 30]\nsmallest = temps[0]\nfor t in temps:\n    if t < smallest:\n        smallest = t\nprint(\"Smallest:\", smallest)", "out": "Smallest: 26"}}, {"id": "linear", "t_en": "Linear search", "t_km": "ការស្វែងរកតាមលំដាប់", "x_en": "**Linear search** checks items one by one from the start until it finds what you want, or reaches the end.\n\nIt works on any list, sorted or not. But for a list of 1,000,000 items it may need 1,000,000 checks.", "x_km": "**ការស្វែងរកតាមលំដាប់ (Linear search)** ពិនិត្យធាតុម្តងមួយៗពីដើម រហូតដល់រកឃើញអ្វីដែលអ្នកចង់បាន ឬដល់ចុងបញ្ចប់។\n\nវាដំណើរការលើបញ្ជីណាក៏បាន មានលំដាប់ ឬអត់។ ប៉ុន្តែសម្រាប់បញ្ជីមាន 1,000,000 ធាតុ វាប្រហែលត្រូវការពិនិត្យ 1,000,000 ដង។", "blocks": [{"type": "py", "code": "fruits = [\"apple\", \"mango\", \"durian\", \"banana\", \"lychee\"]\ntarget = \"banana\"\n\nfor i in range(len(fruits)):\n    print(\"Check position\", i, \"->\", fruits[i])\n    if fruits[i] == target:\n        print(\"Found\", target, \"at position\", i)\n        break\nelse:\n    print(target, \"not found\")", "out": "Check position 0 -> apple\nCheck position 1 -> mango\nCheck position 2 -> durian\nCheck position 3 -> banana\nFound banana at position 3"}, {"type": "py", "code": "def linear_search(items, target):\n    for i in range(len(items)):\n        if items[i] == target:\n            return i\n    return -1\n\nphones = [\"012\", \"098\", \"077\", \"015\"]\nprint(linear_search(phones, \"077\"))\nprint(linear_search(phones, \"099\"))", "out": "2\n-1"}], "task_en": "Ask the user for a name and search a class list for it. Print \"Present\" or \"Not in this class\".", "task_km": "សួរឈ្មោះពីអ្នកប្រើ ហើយស្វែងរកវាក្នុងបញ្ជីថ្នាក់។ បង្ហាញ \"Present\" ឬ \"Not in this class\"។", "solution": {"type": "py", "code": "students = [\"Dara\", \"Sokha\", \"Vanna\", \"Lina\"]\nname = input(\"Name: \")\nfound = False\nfor s in students:\n    if s == name:\n        found = True\nif found:\n    print(\"Present\")\nelse:\n    print(\"Not in this class\")", "inputs": ["Vanna"], "out": "Name: Vanna\nPresent"}}, {"id": "binary", "t_en": "Binary search", "t_km": "ការស្វែងរកពាក់កណ្តាល (Binary search)", "x_en": "**Binary search** is much faster, but the list must be **sorted**.\n\n1. Look at the middle item\n2. If it is the target, done\n3. If the target is smaller, search only the left half; if bigger, only the right half\n4. Repeat\n\nEach step throws away half the list. 1,000,000 items need only about 20 checks.", "x_km": "**Binary search** លឿនជាងច្រើន ប៉ុន្តែបញ្ជីត្រូវតែ **មានលំដាប់**។\n\n1. មើលធាតុនៅកណ្តាល\n2. បើវាជាគោលដៅ រួចរាល់\n3. បើគោលដៅតូចជាង ស្វែងរកតែពាក់កណ្តាលខាងឆ្វេង បើធំជាង តែពាក់កណ្តាលខាងស្តាំ\n4. ធ្វើម្តងទៀត\n\nជំហាននីមួយៗបោះចោលពាក់កណ្តាលបញ្ជី។ ធាតុ 1,000,000 ត្រូវការពិនិត្យតែប្រហែល 20 ដងប៉ុណ្ណោះ។", "blocks": [{"type": "py", "code": "numbers = [3, 8, 15, 21, 34, 42, 57, 63, 78, 91]\ntarget = 78\nlow = 0\nhigh = len(numbers) - 1\n\nwhile low <= high:\n    mid = (low + high) // 2\n    print(f\"Look between {low} and {high}, middle = {numbers[mid]}\")\n    if numbers[mid] == target:\n        print(\"Found at position\", mid)\n        break\n    elif target < numbers[mid]:\n        high = mid - 1\n    else:\n        low = mid + 1", "out": "Look between 0 and 9, middle = 34\nLook between 5 and 9, middle = 63\nLook between 8 and 9, middle = 78\nFound at position 8"}], "quiz": [{"q_en": "What must be true before binary search works?", "q_km": "តើអ្វីត្រូវតែពិត មុនពេល binary search ដំណើរការ?", "o_en": ["The list is sorted", "The list is short", "The list has words"], "o_km": ["បញ្ជីមានលំដាប់", "បញ្ជីខ្លី", "បញ្ជីមានពាក្យ"], "a": 0}], "task_en": "Play the guessing game as an algorithm: the computer guesses a number from 1 to 100 with binary search. Print each guess until it finds 37.", "task_km": "លេងល្បែងទាយជា algorithm៖ កុំព្យូទ័រទាយលេខពី 1 ដល់ 100 ដោយ binary search។ បង្ហាញការទាយនីមួយៗរហូតដល់រកឃើញ 37។", "solution": {"type": "py", "code": "secret = 37\nlow, high = 1, 100\ntries = 0\nwhile True:\n    guess = (low + high) // 2\n    tries = tries + 1\n    print(\"Guess\", guess)\n    if guess == secret:\n        print(\"Found in\", tries, \"tries\")\n        break\n    elif guess < secret:\n        low = guess + 1\n    else:\n        high = guess - 1", "out": "Guess 50\nGuess 25\nGuess 37\nFound in 3 tries"}}, {"id": "sort", "t_en": "Bubble sort", "t_km": "ការតម្រៀបបែប Bubble sort", "x_en": "**Sorting** puts items in order. **Bubble sort** is the simplest way:\n\n1. Compare two neighbours\n2. If they are in the wrong order, swap them\n3. Move one step right and repeat to the end\n4. Do whole passes again until nothing swaps\n\nAfter each pass the biggest remaining number \"bubbles up\" to the end.", "x_km": "**ការតម្រៀប (Sorting)** ដាក់ធាតុតាមលំដាប់។ **Bubble sort** ជាវិធីសាមញ្ញបំផុត៖\n\n1. ប្រៀបធៀបធាតុជិតខាងពីរ\n2. បើវាខុសលំដាប់ ប្តូរកន្លែងវា\n3. ផ្លាស់ទីមួយជំហានទៅស្តាំ ហើយធ្វើម្តងទៀតរហូតដល់ចុង\n4. ធ្វើជុំពេញម្តងទៀត រហូតដល់គ្មានការប្តូរ\n\nបន្ទាប់ពីជុំនីមួយៗ លេខធំបំផុតដែលនៅសល់ \"អណ្តែតឡើង\" ទៅចុងបញ្ចប់។", "blocks": [{"type": "py", "code": "nums = [5, 1, 4, 2, 8]\nn = len(nums)\n\nfor p in range(n - 1):\n    for i in range(n - 1 - p):\n        if nums[i] > nums[i + 1]:\n            nums[i], nums[i + 1] = nums[i + 1], nums[i]\n    print(\"After pass\", p + 1, \":\", nums)\n\nprint(\"Sorted:\", nums)", "out": "After pass 1 : [1, 4, 2, 5, 8]\nAfter pass 2 : [1, 2, 4, 5, 8]\nAfter pass 3 : [1, 2, 4, 5, 8]\nAfter pass 4 : [1, 2, 4, 5, 8]\nSorted: [1, 2, 4, 5, 8]"}, {"type": "py", "code": "scores = [72, 95, 61, 88]\nprint(sorted(scores))\nprint(sorted(scores, reverse=True))\nprint(sorted([\"mango\", \"apple\", \"durian\"]))", "title_en": "Python can sort for you", "title_km": "Python អាចតម្រៀបឱ្យអ្នក", "out": "[61, 72, 88, 95]\n[95, 88, 72, 61]\n['apple', 'durian', 'mango']"}], "task_en": "Change the bubble sort so it sorts from biggest to smallest.", "task_km": "ប្តូរ bubble sort ដើម្បីឱ្យវាតម្រៀបពីធំទៅតូច។", "solution": {"type": "py", "code": "nums = [5, 1, 4, 2, 8]\nn = len(nums)\nfor p in range(n - 1):\n    for i in range(n - 1 - p):\n        if nums[i] < nums[i + 1]:\n            nums[i], nums[i + 1] = nums[i + 1], nums[i]\nprint(nums)", "out": "[8, 5, 4, 2, 1]"}}, {"id": "count", "t_en": "Counting things", "t_km": "ការរាប់", "x_en": "Many problems are about counting: votes, letters, words, sales.\n\nThe algorithm: start a counter at 0 for each thing, look at every item once, and add 1 to its counter. A **dictionary** is perfect for keeping many counters by name.", "x_km": "បញ្ហាជាច្រើនទាក់ទងនឹងការរាប់៖ សន្លឹកឆ្នោត អក្សរ ពាក្យ ការលក់។\n\nAlgorithm៖ ចាប់ផ្តើមចំនួនរាប់ពី 0 សម្រាប់របស់នីមួយៗ មើលធាតុនីមួយៗម្តង ហើយបូក 1 ទៅចំនួនរាប់របស់វា។ **Dictionary** ល្អឥតខ្ចោះសម្រាប់រក្សាចំនួនរាប់ច្រើនតាមឈ្មោះ។", "blocks": [{"type": "py", "code": "votes = [\"Dara\", \"Sokha\", \"Dara\", \"Vanna\", \"Dara\", \"Sokha\"]\ncount = {}\nfor v in votes:\n    if v in count:\n        count[v] = count[v] + 1\n    else:\n        count[v] = 1\nprint(count)\n\nwinner = max(count, key=count.get)\nprint(\"Winner:\", winner, \"with\", count[winner], \"votes\")", "out": "{'Dara': 3, 'Sokha': 2, 'Vanna': 1}\nWinner: Dara with 3 votes"}, {"type": "py", "code": "text = \"banana\"\nletters = {}\nfor ch in text:\n    letters[ch] = letters.get(ch, 0) + 1\nfor ch, n in letters.items():\n    print(ch, \"*\" * n)", "out": "b *\na ***\nn **"}], "task_en": "Count how many even and how many odd numbers are in [3, 8, 12, 7, 5, 10, 21].", "task_km": "រាប់ចំនួនលេខគូ និងលេខសេសក្នុង [3, 8, 12, 7, 5, 10, 21]។", "solution": {"type": "py", "code": "nums = [3, 8, 12, 7, 5, 10, 21]\neven = 0\nodd = 0\nfor n in nums:\n    if n % 2 == 0:\n        even = even + 1\n    else:\n        odd = odd + 1\nprint(\"Even:\", even)\nprint(\"Odd:\", odd)", "out": "Even: 3\nOdd: 4"}}, {"id": "recursion", "t_en": "Recursion", "t_km": "Recursion (ការហៅខ្លួនឯង)", "x_en": "**Recursion** is when a function calls itself to solve a smaller copy of the same problem.\n\nEvery recursive function needs:\n- a **base case**: the smallest problem, answered directly, so it stops\n- a **recursive case**: break the problem down and call itself\n\nExample: 5! = 5 × 4! and 1! = 1.", "x_km": "**Recursion** គឺពេលដែល function ហៅខ្លួនឯង ដើម្បីដោះស្រាយកំណែតូចជាងនៃបញ្ហាដដែល។\n\nFunction recursive នីមួយៗត្រូវការ៖\n- **base case**៖ បញ្ហាតូចបំផុត ដែលឆ្លើយផ្ទាល់ ដូច្នេះវាឈប់\n- **recursive case**៖ បំបែកបញ្ហា ហើយហៅខ្លួនឯង\n\nឧទាហរណ៍៖ 5! = 5 × 4! ហើយ 1! = 1។", "blocks": [{"type": "py", "code": "def countdown(n):\n    if n == 0:\n        print(\"Go!\")\n        return\n    print(n)\n    countdown(n - 1)\n\ncountdown(3)", "out": "3\n2\n1\nGo!"}, {"type": "py", "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nfor i in range(1, 6):\n    print(f\"{i}! = {factorial(i)}\")", "out": "1! = 1\n2! = 2\n3! = 6\n4! = 24\n5! = 120"}], "quiz": [{"q_en": "What stops a recursive function from running forever?", "q_km": "តើអ្វីបញ្ឈប់ function recursive មិនឱ្យដំណើរការជារៀងរហូត?", "o_en": ["The base case", "A bigger number", "print()"], "o_km": ["Base case", "លេខធំជាង", "print()"], "a": 0}], "task_en": "Write a recursive function total(n) that adds 1 + 2 + … + n. Test it with 10.", "task_km": "សរសេរ function recursive total(n) ដែលបូក 1 + 2 + … + n។ សាកល្បងជាមួយ 10។", "solution": {"type": "py", "code": "def total(n):\n    if n == 1:\n        return 1\n    return n + total(n - 1)\n\nprint(total(10))", "out": "55"}}, {"id": "speed", "t_en": "Which algorithm is faster?", "t_km": "តើ Algorithm មួយណាលឿនជាង?", "x_en": "Two algorithms can give the same answer but take very different numbers of steps. We compare them by **counting steps** as the list grows.\n\n- Linear search: steps grow with the list size (n)\n- Binary search: steps grow very slowly (about log₂ n)\n- Bubble sort: steps grow with n × n, so it gets slow on big lists", "x_km": "Algorithm ពីរអាចផ្តល់ចម្លើយដូចគ្នា ប៉ុន្តែប្រើចំនួនជំហានខុសគ្នាខ្លាំង។ យើងប្រៀបធៀបវាដោយ **រាប់ជំហាន** នៅពេលបញ្ជីធំឡើង។\n\n- Linear search៖ ជំហានកើនឡើងតាមទំហំបញ្ជី (n)\n- Binary search៖ ជំហានកើនឡើងយឺតណាស់ (ប្រហែល log₂ n)\n- Bubble sort៖ ជំហានកើនឡើងតាម n × n ដូច្នេះវាយឺតលើបញ្ជីធំ", "blocks": [{"type": "py", "code": "def linear_steps(items, target):\n    steps = 0\n    for x in items:\n        steps = steps + 1\n        if x == target:\n            break\n    return steps\n\ndef binary_steps(items, target):\n    low, high, steps = 0, len(items) - 1, 0\n    while low <= high:\n        steps = steps + 1\n        mid = (low + high) // 2\n        if items[mid] == target:\n            break\n        elif target < items[mid]:\n            high = mid - 1\n        else:\n            low = mid + 1\n    return steps\n\nfor size in [10, 100, 1000, 1000000]:\n    data = list(range(size))\n    last = size - 1\n    print(f\"{size:>8} items: linear {linear_steps(data, last):>8} steps, binary {binary_steps(data, last)} steps\")", "out": "      10 items: linear       10 steps, binary 4 steps\n     100 items: linear      100 steps, binary 7 steps\n    1000 items: linear     1000 steps, binary 10 steps\n 1000000 items: linear  1000000 steps, binary 20 steps"}], "quiz": [{"q_en": "For 1,000,000 sorted items, which search needs fewer steps?", "q_km": "សម្រាប់ធាតុមានលំដាប់ 1,000,000 តើការស្វែងរកមួយណាត្រូវការជំហានតិចជាង?", "o_en": ["Linear search", "Binary search", "They are the same"], "o_km": ["Linear search", "Binary search", "ដូចគ្នា"], "a": 1}], "task_en": "Count how many swaps bubble sort makes for [5, 4, 3, 2, 1] and for [1, 2, 3, 4, 5]. Why are they different?", "task_km": "រាប់ចំនួនដងដែល bubble sort ប្តូរកន្លែងសម្រាប់ [5, 4, 3, 2, 1] និង [1, 2, 3, 4, 5]។ ហេតុអ្វីបានជាខុសគ្នា?", "solution": {"type": "py", "code": "def swaps(nums):\n    nums = list(nums)\n    count = 0\n    for p in range(len(nums) - 1):\n        for i in range(len(nums) - 1 - p):\n            if nums[i] > nums[i + 1]:\n                nums[i], nums[i + 1] = nums[i + 1], nums[i]\n                count = count + 1\n    return count\n\nprint(swaps([5, 4, 3, 2, 1]))\nprint(swaps([1, 2, 3, 4, 5]))\n# Reversed needs the most swaps; sorted needs none", "out": "10\n0"}}];
+const UI={
+  en:{back:'IT class dashboard',lesson:'Lesson',example:'Example',code:'Code',result:'Result',preview:'Result in the browser',yours:'Your result',copy:'Copy',copied:'Copied',tryit:'Try it',editing:'Edit the code — the result updates as you type',run:'Run ▶',reset:'Reset',inputs:'What the user types (one answer per line):',practice:'Practice',showSol:'Show the solution',showCode:'Show the code',prev:'← Previous',next:'Next lesson →',done:'Mark as done',isDone:'Done ✓',prog:(d,t)=>`${d} of ${t} lessons done`,loading:'Loading Python… the first run takes a few seconds.',running:'Running…',failed:'Python could not load. Check the internet connection and try again.',noOut:'(no output)',quiz:'Quick check',right:'Correct!',wrong:'Not quite. Try another answer.',bad:'Before',good:'After'},
+  km:{back:'ផ្ទាំងថ្នាក់រៀន IT',lesson:'មេរៀនទី',example:'ឧទាហរណ៍',code:'កូដ',result:'លទ្ធផល',preview:'លទ្ធផលនៅក្នុងកម្មវិធីរុករក',yours:'លទ្ធផលរបស់អ្នក',copy:'ចម្លង',copied:'បានចម្លង',tryit:'សាកល្បង',editing:'កែកូដ — លទ្ធផលប្តូរពេលអ្នកវាយ',run:'ដំណើរការ ▶',reset:'កំណត់ឡើងវិញ',inputs:'អ្វីដែលអ្នកប្រើវាយ (ចម្លើយមួយ ក្នុងមួយបន្ទាត់)៖',practice:'លំហាត់',showSol:'បង្ហាញចម្លើយ',showCode:'បង្ហាញកូដ',prev:'← មុន',next:'មេរៀនបន្ទាប់ →',done:'សម្គាល់ថាបានរៀនរួច',isDone:'រួចរាល់ ✓',prog:(d,t)=>`បានរៀនរួច ${d} ក្នុងចំណោម ${t} មេរៀន`,loading:'កំពុងផ្ទុក Python… ការដំណើរការលើកដំបូងត្រូវការពេលពីរបីវិនាទី។',running:'កំពុងដំណើរការ…',failed:'មិនអាចផ្ទុក Python បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកល្បងម្តងទៀត។',noOut:'(គ្មានលទ្ធផល)',quiz:'សំណួររំលឹក',right:'ត្រឹមត្រូវ!',wrong:'មិនទាន់ត្រូវទេ។ សាកល្បងចម្លើយផ្សេង។',bad:'មុន',good:'ក្រោយ'}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=META.key;
+let lang='en',done={};
+try{const l=localStorage.getItem(K+'-lang');if(UI[l])lang=l;done=JSON.parse(localStorage.getItem(K+'-done')||'{}')||{}}catch(e){}
+const T=()=>UI[lang],km=()=>lang==='km',pick=(o,f)=>km()&&o[f+'_km']?o[f+'_km']:o[f+'_en'];
+const saveDone=()=>{try{localStorage.setItem(K+'-done',JSON.stringify(done))}catch(e){}};
+/* Lesson text is plain text from the data; **word** becomes bold and lines starting "- " become a list */
+const rich=s=>esc(s).split(/\n\n/).map(p=>{
+  let h='',txt=[],li=[];
+  const flushT=()=>{if(txt.length)h+=`<p>${txt.join('<br>')}</p>`;txt=[]},flushL=()=>{if(li.length)h+=`<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;li=[]};
+  p.split('\n').forEach(l=>{if(l.startsWith('- ')){flushT();li.push(l.slice(2))}else{flushL();txt.push(l)}});
+  flushT();flushL();return h;
+}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');
+
+/* ---------- syntax colouring ---------- */
+const KW=new Set('False None True and as break continue def elif else for from if import in is not or return while with pass lambda'.split(' '));
+const FN=new Set('print input int float str len range type sum max min list dict append items upper lower sorted'.split(' '));
+function hlPy(code){
+  return code.replace(/(#.*$)|("[^"\n]*"|'[^'\n]*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b|([^#"'\w]+)/gm,(m,c,s,n,w,o)=>{
+    if(c)return `<span class="c">${esc(c)}</span>`;
+    if(s)return `<span class="s">${esc(s)}</span>`;
+    if(n)return `<span class="n">${n}</span>`;
+    if(w)return KW.has(w)?`<span class="k">${w}</span>`:FN.has(w)?`<span class="f">${w}</span>`:w;
+    return esc(o);
+  }).replace(/f<span class="s">/g,'<span class="s">f');
+}
+function hlHTML(code){
+  return esc(code).replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?)([\w!-]+)([^&]*?)(\/?&gt;)/g,(m,cm,open,tag,attrs,close)=>{
+    if(cm)return `<span class="c">${cm}</span>`;
+    attrs=attrs.replace(/([\w-]+)(=)("[^"]*")/g,'<span class="at">$1</span>$2<span class="s">$3</span>');
+    return `${open}<span class="tg">${tag}</span>${attrs}${close}`;
+  });
+}
+function hlCSS(code){
+  return code.split('\n').map(line=>{
+    const e=esc(line);
+    if(/^\s*\/\*/.test(line))return `<span class="c">${e}</span>`;
+    let m=e.match(/^(\s*)([\w-]+)(\s*:\s*)(.*?)(;?)$/);
+    if(m&&!/\{/.test(e))return `${m[1]}<span class="pr">${m[2]}</span>${m[3]}<span class="s">${m[4]}</span>${m[5]}`;
+    m=e.match(/^(\s*)([^{]+?)(\s*\{.*)$/);
+    if(m)return `${m[1]}<span class="sl">${m[2]}</span>${m[3]}`;
+    return e;
+  }).join('\n');
+}
+
+/* ---------- live HTML/CSS preview inside a shadow root, so lesson CSS cannot leak into this page ---------- */
+const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#c7eadb"/><circle cx="70" cy="55" r="20" fill="#ffd6e0"/><path d="M0 160 70 90l40 40 50-60 80 90z" fill="#00a86b"/></svg>');
+function paint(host,html,css){
+  let sr=host.shadowRoot;
+  if(!sr){sr=host.attachShadow({mode:'open'});sr.addEventListener('submit',e=>e.preventDefault());sr.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a'))e.preventDefault()})}
+  const body=(html.match(/<body[^>]*>([\s\S]*)<\/body>/i)||[,html])[1].replace(/<title>[\s\S]*?<\/title>/i,'');
+  sr.innerHTML=`<style>:host{all:initial;display:block;font-family:Arial,sans-serif;font-size:16px;color:#000;background:#fff}.root{padding:12px;min-height:100%}${(css||'').replace(/\bbody\b/g,'.root').replace(/\bhtml\b/g,':host')}</style><div class="root">${body}</div>`;
+  sr.querySelectorAll('img').forEach(im=>{if(!/^data:/.test(im.getAttribute('src')||''))im.src=PH});
+  sr.querySelectorAll('script').forEach(s=>s.remove());
+}
+
+/* ---------- blocks ---------- */
+const store={};let uid=0;
+function codeHead(label){return `<div class="ph"><span>${esc(label)}</span><button type="button" data-act="copy">${T().copy}</button><button type="button" data-act="try">${T().tryit}</button></div>`}
+function pyOut(out,inputs){
+  const q=[...(inputs||[])];
+  return out.split('\n').map(line=>{const v=q[0];if(v!==undefined&&line.endsWith(v)&&line.length>v.length){q.shift();return esc(line.slice(0,-v.length))+`<span class="typed">${esc(v)}</span>`}return esc(line)}).join('\n')||esc(T().noOut);
+}
+function block(b){
+  const k='b'+(uid++);store[k]=b;
+  if(b.type==='py')return `<div class="ex" data-key="${k}"><div class="pane code">${codeHead('main.py')}<pre>${hlPy(b.code)}</pre></div><div class="pane out"><div class="ph"><span data-rl>${T().result}</span></div><pre data-out>${pyOut(b.out,b.inputs)}</pre></div></div>`;
+  if(b.type==='web'){
+    const panes=(b.html!=null?`<div class="sub">index.html</div><pre data-f="html">${hlHTML(b.html)}</pre>`:'')+(b.css?`<div class="sub">style.css</div><pre data-f="css">${hlCSS(b.css)}</pre>`:'');
+    return `<div class="ex" data-key="${k}"><div class="pane code">${codeHead(b.css?'index.html + style.css':'index.html')}${panes}</div><div class="pane out"><div class="ph"><span data-rl>${T().preview}</span></div><div class="prev" data-prev style="${b.h?`min-height:${b.h}px`:''}"></div></div></div>`;
+  }
+  if(b.type==='compare'){
+    const side=(s,cls,lab)=>`<figure class="${cls}"><figcaption>${cls==='bad'?'✗':'✓'} ${lab}<small>${esc(pick(s,'note'))}</small></figcaption><div class="prev" data-prev="${cls}" style="min-height:${b.h||220}px"></div></figure>`;
+    return `<div class="cmp" data-key="${k}">${side(b.bad,'bad',b.bad.label_en?pick(b.bad,'label'):T().bad)}${side(b.good,'good',b.good.label_en?pick(b.good,'label'):T().good)}<details><summary>${T().showCode}</summary>${block({type:'web',html:b.good.html,css:b.good.css,h:b.h})}</details></div>`;
+  }
+  if(b.type==='fig')return `<div class="fig">${b.svg}${b.cap_en?`<p>${esc(pick(b,'cap'))}</p>`:''}</div>`;
+  return '';
+}
+function mount(root){
+  root.querySelectorAll('[data-key]').forEach(el=>{
+    const b=store[el.dataset.key];
+    if(b.type==='web')paint(el.querySelector('[data-prev]'),b.html||'',b.css||'');
+    if(b.type==='compare'){paint(el.querySelector('[data-prev=bad]'),b.bad.html,b.bad.css);paint(el.querySelector('[data-prev=good]'),b.good.html,b.good.css)}
+  });
+}
+
+function render(){
+  const id=(location.hash||'').slice(1),i=Math.max(0,LESSONS.findIndex(l=>l.id===id)),L=LESSONS[i];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T()[el.dataset.t]});
+  document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $('h1').textContent=pick(META,'title');$('intro').textContent=pick(META,'intro');document.title=pick(META,'title');
+  $('nav').innerHTML=LESSONS.map((l,j)=>`<a href="#${l.id}" class="${done[l.id]?'done':''}"${j===i?' aria-current="page"':''}><b>${done[l.id]?'✓':j+1}</b><span>${esc(pick(l,'t'))}</span></a>`).join('');
+  const d=LESSONS.filter(l=>done[l.id]).length;
+  $('prog').textContent=T().prog(d,LESSONS.length);$('progBar').style.width=(d/LESSONS.length*100)+'%';
+  Object.keys(store).forEach(k=>delete store[k]);uid=0;
+  let h=`<div class="num">${T().lesson} ${i+1}</div><h2>${esc(pick(L,'t'))}</h2><div class="idea">${rich(pick(L,'x'))}</div>`;
+  let n=0;
+  (L.blocks||[]).forEach(b=>{if(b.type!=='fig')h+=`<h3>${b.title_en?esc(pick(b,'title')):T().example+' '+(++n)}</h3>`;else h+='<div style="height:20px"></div>';h+=block(b)});
+  if(L.quiz)h+=`<section class="quiz"><h3>${T().quiz}</h3>${L.quiz.map((q,qi)=>`<div class="q" data-q="${qi}"><p>${esc(pick(q,'q'))}</p><div class="opts">${(km()&&q.o_km?q.o_km:q.o_en).map((o,oi)=>`<button type="button" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}</section>`;
+  if(L.task_en)h+=`<section class="task"><h3>${T().practice}</h3><p>${esc(pick(L,'task'))}</p>${L.solution?`<details><summary>${T().showSol}</summary>${block(L.solution)}</details>`:''}</section>`;
+  h+=`<div class="nextrow">${i>0?`<a class="btn" href="#${LESSONS[i-1].id}">${T().prev}</a>`:''}<span class="sp"></span><button class="btn" type="button" id="doneBtn" aria-pressed="${!!done[L.id]}">${done[L.id]?T().isDone:T().done}</button>${i<LESSONS.length-1?`<a class="btn pri" href="#${LESSONS[i+1].id}">${T().next}</a>`:''}</div>`;
+  const art=$('lesson');art.innerHTML=h;art.dataset.i=i;mount(art);art.classList.remove('in');void art.offsetWidth;art.classList.add('in');
+}
+
+/* ---------- Python in the browser, loaded only on first Run ---------- */
+let pyReady=null;
+function loadPy(){
+  if(pyReady)return pyReady;
+  pyReady=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=()=>loadPyodide().then(res,rej);s.onerror=rej;document.head.appendChild(s)}).catch(e=>{pyReady=null;throw e});
+  return pyReady;
+}
+const RUNNER=`
+import builtins, sys, io, traceback
+_buf = io.StringIO()
+_q = list(_inputs)
+def _input(prompt=""):
+    v = _q.pop(0) if _q else ""
+    _buf.write(str(prompt) + v + "\\n")
+    return v
+_old = sys.stdout
+sys.stdout = _buf
+builtins.input = _input
+try:
+    exec(compile(_code, "main.py", "exec"), {"__name__": "__main__"})
+except Exception as e:
+    tb = traceback.extract_tb(e.__traceback__)
+    src = _code.splitlines()
+    where = [f"Line {f.lineno}: {src[f.lineno-1].strip()}" for f in tb if f.filename == "main.py"]
+    _buf.write("\\n".join(["Error!"] + where[-1:] + [f"{type(e).__name__}: {e}"]) + "\\n")
+finally:
+    sys.stdout = _old
+_buf.getvalue()
+`;
+async function runPy(box){
+  const ta=box.querySelector('textarea.ed'),inp=box.querySelector('[data-inputs]'),out=box.querySelector('[data-out]');
+  const inputs=inp?inp.value.split('\n').filter(s=>s.length):[];
+  box.querySelector('[data-rl]').textContent=T().yours;
+  out.textContent=pyReady?T().running:T().loading;
+  try{
+    const py=await loadPy();
+    py.globals.set('_code',ta.value);py.globals.set('_inputs',py.toPy(inputs));
+    const r=String(py.runPython(RUNNER)).replace(/\n+$/,'');
+    out.innerHTML=/^Error!$/m.test(r)?`<span class="err">${esc(r)}</span>`:pyOut(r,inputs);
+  }catch(e){out.innerHTML=`<span class="err">${esc(T().failed)}</span>`}
+}
+function livePaint(box){
+  const g=f=>{const t=box.querySelector(`textarea[data-f=${f}]`);return t?t.value:''};
+  paint(box.querySelector('[data-prev]'),g('html'),g('css'));
+}
+
+const art=$('lesson');
+art.addEventListener('click',async e=>{
+  const qb=e.target.closest('.opts button');
+  if(qb){const qd=qb.closest('.q'),L=LESSONS[+art.dataset.i],q=L.quiz[+qd.dataset.q],ok=+qb.dataset.o===q.a;
+    qb.classList.add(ok?'right':'wrong');qd.querySelector('.fb').textContent=ok?T().right:T().wrong;
+    if(ok)qd.querySelectorAll('.opts button').forEach(x=>x.disabled=true);return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='doneBtn'){const id=LESSONS[+art.dataset.i].id;done[id]=!done[id];saveDone();const y=scrollY;render();scrollTo(0,y);return}
+  const box=b.closest('.ex');if(!box)return;const ex=store[box.dataset.key],act=b.dataset.act;
+  if(act==='copy'){
+    const tas=[...box.querySelectorAll('textarea.ed')];
+    const txt=tas.length?tas.map(t=>t.value).join('\n\n'):ex.type==='py'?ex.code:[ex.html,ex.css].filter(Boolean).join('\n\n');
+    try{await navigator.clipboard.writeText(txt);b.textContent=T().copied;setTimeout(()=>b.textContent=T().copy,1500)}catch(err){}
+  }
+  if(act==='try'){
+    const pane=box.querySelector('.code');
+    if(ex.type==='py'){
+      pane.querySelector('pre').outerHTML=`<textarea class="ed" spellcheck="false" aria-label="${T().code}" rows="${ex.code.split('\n').length+2}">${esc(ex.code)}</textarea>`;
+      if(ex.inputs&&ex.inputs.length)box.querySelector('.out .ph').insertAdjacentHTML('afterend',`<label class="inbox">${T().inputs}<textarea data-inputs>${esc(ex.inputs.join('\n'))}</textarea></label>`);
+      b.textContent=T().run;b.dataset.act='run';b.classList.add('run');
+    }else{
+      pane.querySelectorAll('pre[data-f]').forEach(p=>{const f=p.dataset.f,v=ex[f];p.outerHTML=`<textarea class="ed" data-f="${f}" spellcheck="false" aria-label="${f}" rows="${v.split('\n').length+1}">${esc(v)}</textarea>`});
+      box.querySelector('[data-rl]').textContent=T().editing;b.remove();
+    }
+    pane.querySelector('.ph span').insertAdjacentHTML('afterend',`<button type="button" data-act="reset">${T().reset}</button>`);
+    pane.querySelector('textarea').focus();
+  }
+  if(act==='run')runPy(box);
+  if(act==='reset'){const lab=box.querySelector('.code .ph span').textContent;box.outerHTML=block(ex);const nb=art.querySelector(`[data-key="b${uid-1}"]`);if(nb)mount(nb.parentElement)}
+});
+art.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('textarea.ed[data-f]'))livePaint(t.closest('.ex'))});
+art.addEventListener('keydown',e=>{
+  const ta=e.target;if(!ta.classList||!ta.classList.contains('ed'))return;
+  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ta.setRangeText(ta.dataset.f?'  ':'    ',ta.selectionStart,ta.selectionEnd,'end');if(ta.dataset.f)livePaint(ta.closest('.ex'))}
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!ta.dataset.f){e.preventDefault();runPy(ta.closest('.ex'))}
+});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem(K+'-lang',lang)}catch(err){}render()});
+addEventListener('hashchange',()=>{render();art.scrollIntoView({block:'start'})});
+render();
+}
+</script>
+</body>
+</html>

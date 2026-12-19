@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design fundamentals</title>
+<meta name="claude:search" content="Eight design fundamentals lessons for an IT class: contrast, alignment, proximity, repetition, visual hierarchy, white space, colour and typography. Each lesson explains one principle in English or Khmer, shows a live before-and-after example built with HTML and CSS, a quick check and a design task. Like a visual design basics course for beginners.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#0b1019;--bg:light-dark(#f6f7f9,#0e131d);--card:light-dark(#ffffff,#151b27);--ink:light-dark(#0f1422,#eef1f6);--muted:light-dark(#5d6576,#98a2b3);--line:light-dark(#e3e6ec,#232b3a);--em:#00a86b;--em2:#2fd39a;--em-ink:light-dark(#007a4d,#3fd69a);--code:#0b1019;--pink:light-dark(#eef1f5,#1c2433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Geist","Kantumruy Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+:lang(km) body{font-family:"Kantumruy Pro","Geist",sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--em2);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:light-dark(#c9cfd9,#38445a);box-shadow:0 10px 24px -14px rgba(15,20,34,.35)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;background:radial-gradient(55% 90% at 85% 0%,rgba(0,168,107,.28),transparent 70%),radial-gradient(40% 80% at 0% 100%,rgba(90,110,160,.2),transparent 70%),var(--night);color:#eef1f6;overflow:hidden}
+.top .in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top a.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#aab3c2;text-decoration:none;font-size:15px;transition:color .2s}
+.top a.back:hover{color:#fff}
+.top a.back i{width:24px;height:24px;border-radius:7px;background:linear-gradient(180deg,#2fd39a,#00a86b);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #00744a}
+.top .sp{flex:1}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.lang button{min-height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#aab3c2;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b1019}
+.hero{max-width:1240px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end}
+.hero h1{margin:0;font-size:clamp(36px,5vw,60px);line-height:1.02;font-weight:600;letter-spacing:-.04em;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+:lang(km) .hero h1{letter-spacing:0;line-height:1.3}
+.hero p{margin:0;max-width:52ch;font-size:16.5px;color:#a3adbd;animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.bar{flex-basis:100%;display:flex;align-items:center;gap:14px;font-size:14px;color:#aab3c2}
+.bar div{flex:1;max-width:360px;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00a86b,#2fd39a);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(47,211,154,.6)}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="back" href="../" ><i></i><span data-t="back">IT class dashboard</span></a>
+    <span class="sp"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="en" aria-pressed="true">English</button>
+      <button type="button" data-l="km" aria-pressed="false" lang="km">ខ្មែរ</button>
+    </div>
+  </div>
+  <div class="hero">
+    <h1 id="h1">Design fundamentals</h1>
+    <p id="intro"></p>
+    <div class="bar"><span id="prog"></span><div><i id="progBar"></i></div></div>
+  </div>
+</header>
+
+<style>
+.layout{max-width:1240px;margin:0 auto;padding:36px 24px 72px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start}
+nav.list{position:sticky;top:20px;display:flex;flex-direction:column;gap:2px}
+nav.list a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border-radius:12px;text-decoration:none;font-weight:500;font-size:14.5px;line-height:1.3;color:var(--muted);transition:background .2s,color .2s}
+nav.list a:hover{background:var(--card);color:var(--ink)}
+nav.list a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(15,20,34,.06),0 0 0 1px var(--line)}
+nav.list b{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:500 12.5px "Geist Mono",monospace;color:#dfe5ee;background:linear-gradient(155deg,#2a3346,#151b27);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #090c13}
+nav.list a.done b{background:linear-gradient(155deg,#3be3a7,#00945d);color:#04130d;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #004d30}
+@media(max-width:860px){.layout{grid-template-columns:1fr;gap:20px;padding-top:20px}nav.list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}nav.list a{flex:none}nav.list span{display:none}}
+</style>
+<div class="layout">
+  <nav class="list" id="nav" aria-label="Lessons"></nav>
+
+<style>
+article.in{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+article h2{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 16px;font-weight:600;letter-spacing:-.035em}
+:lang(km) article h2{letter-spacing:0;line-height:1.35}
+.num{font-size:14px;font-weight:500;color:var(--em-ink)}
+.idea{font-size:17px;max-width:72ch;margin:0 0 8px;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,20,34,.04);position:relative}
+.idea::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(#2fd39a,#00a86b)}
+.idea p{margin:0 0 8px}.idea p:last-child{margin:0}
+.idea ul{margin:4px 0 8px;padding-left:22px}
+.idea code,.task code{font:500 .92em "Geist Mono",monospace;background:var(--pink);padding:1px 6px;border-radius:6px}
+h3{font-size:18px;font-weight:600;margin:36px 0 12px;letter-spacing:-.01em}
+.ex{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid light-dark(#dfe3ea,#232b3a);box-shadow:0 24px 48px -28px rgba(15,20,34,.35);background:var(--card)}
+.pane{display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;font:500 13px "Geist Mono",monospace;min-height:48px}
+.ph span{flex:1}
+.code .ph span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fd39a;margin-right:10px;box-shadow:0 0 8px #2fd39a;vertical-align:1px}
+.ph button{min-height:32px;padding:0 12px;border-radius:999px;font:500 13px "Geist","Kantumruy Pro",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.code .ph{background:#0b1019;color:#aab3c2;border-bottom:1px solid #1c2433}
+.code .ph button{background:rgba(255,255,255,.06);color:#dfe5ee;border:1px solid rgba(255,255,255,.12)}
+.code .ph button:hover{background:rgba(255,255,255,.14)}
+.code .ph button.run{background:#fff;border-color:#fff;color:#0b1019}
+.code .sub{padding:6px 16px;background:#0e1420;color:#7f8a9c;font:500 12px "Geist Mono",monospace;border-top:1px solid #1c2433}
+.out .ph{background:var(--card);color:var(--muted);border-bottom:1px solid var(--line)}
+pre,textarea.ed{margin:0;padding:16px;font:14px/1.7 "Geist Mono",monospace;overflow-x:auto;tab-size:4;white-space:pre}
+.code pre,textarea.ed{background:var(--code);color:#dfe5ee}.code>pre:last-child,.code>textarea:last-child{flex:1}
+textarea.ed{width:100%;border:0;resize:vertical;min-height:120px;outline-offset:-3px}
+.out pre{background:var(--card);color:var(--ink);flex:1}
+.out .typed{color:var(--em-ink);font-weight:500}
+.out .err{color:#e0335e}
+.prev{flex:1;background:#fff;color:#000;padding:0;min-height:140px;overflow:auto}
+.inbox{padding:10px 16px;background:var(--card);color:var(--muted);border-bottom:1px solid var(--line);font-size:13px}
+.inbox textarea{width:100%;min-height:56px;font:14px "Geist Mono",monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);margin-top:6px}
+.k{color:#ff8fb3}.s{color:#f6d38a}.n{color:#8ec9ff}.c{color:#5f6c80;font-style:italic}.f{color:#7ee6bd}.tg{color:#ff8fb3}.at{color:#f6d38a}.sl{color:#c6b6ff;font-weight:500}.pr{color:#8ec9ff}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;background:var(--card);box-shadow:0 20px 40px -28px rgba(15,20,34,.35)}
+.cmp figcaption{padding:12px 16px;font-weight:600;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.cmp .bad figcaption{color:#e0335e}
+.cmp .good figcaption{color:var(--em-ink)}
+.cmp figcaption small{font-weight:400;color:var(--muted)}
+.cmp details{grid-column:1/-1}
+.fig{border-radius:18px;border:1px solid var(--line);background:#fff;padding:18px;color:#0b0b0b;box-shadow:0 20px 40px -30px rgba(15,20,34,.3)}
+.fig svg{display:block;width:100%;height:auto;max-height:460px}
+.fig p{margin:10px 4px 0;font-size:14px;color:#5d6576}
+.quiz{margin-top:36px;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.quiz h3{margin-top:0}
+.q{margin-bottom:20px}.q:last-child{margin-bottom:0}
+.q p{margin:0 0 10px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;cursor:pointer;text-align:start;transition:border-color .2s,transform .2s}
+.opts button:hover{border-color:var(--em);transform:translateY(-1px)}
+.opts button.right{background:linear-gradient(155deg,#3be3a7,#00945d);border-color:transparent;color:#04130d;font-weight:500}
+.opts button.wrong{border-color:#e0335e;color:#e0335e;animation:nope .3s}
+@keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{margin-top:8px;font-size:14px;min-height:1.4em;color:var(--muted)}
+.task{margin-top:24px;padding:24px;border-radius:20px;background:var(--night);color:#eef1f6;position:relative;overflow:hidden}
+.task::before{content:"";position:absolute;inset:-40% -20% auto 50%;height:140%;background:radial-gradient(closest-side,rgba(0,168,107,.28),transparent);pointer-events:none}
+.task h3{margin-top:0;position:relative}
+.task p{margin:0 0 14px;max-width:70ch;color:#c3cad6;position:relative}
+.task code{background:rgba(255,255,255,.1)}
+.task details{position:relative}
+.task details summary{color:#2fd39a}
+details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;color:var(--em-ink)}
+details .ex{margin-top:8px}
+.nextrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;align-items:center}
+.nextrow .sp{flex:1}
+@media(max-width:760px){.ex,.cmp{grid-template-columns:1fr}}
+</style>
+  <article id="lesson" aria-live="polite"></article>
+</div>
+
+<script>
+{
+const META={"key": "design", "title_en": "Design fundamentals", "title_km": "មូលដ្ឋានគ្រឹះនៃការរចនា", "intro_en": "8 lessons on the principles that make designs clear and good-looking. Each lesson shows a before and after, so you can see the difference one idea makes.", "intro_km": "មេរៀន 8 អំពីគោលការណ៍ដែលធ្វើឱ្យការរចនាច្បាស់ និងស្រស់ស្អាត។ មេរៀននីមួយៗបង្ហាញ មុន និង ក្រោយ ដើម្បីឱ្យអ្នកឃើញភាពខុសគ្នាដែលគំនិតមួយបង្កើត។"};
+const LESSONS=[{"id": "contrast", "t_en": "Contrast", "t_km": "ភាពផ្ទុយគ្នា (Contrast)", "x_en": "**Contrast** means making different things look clearly different: dark on light, big next to small, bold next to thin.\n\n- Text must stand out from its background, or people cannot read it\n- Use contrast to make the most important thing pop, like a button", "x_km": "**Contrast** មានន័យថាធ្វើឱ្យរបស់ខុសគ្នាមើលទៅខុសគ្នាច្បាស់៖ ងងឹតលើភ្លឺ ធំក្បែរតូច ដិតក្បែរស្តើង។\n\n- អក្សរត្រូវលេចធ្លោពីផ្ទៃខាងក្រោយ បើមិនដូច្នេះទេ មនុស្សអានមិនបាន\n- ប្រើ contrast ដើម្បីធ្វើឱ្យរបស់សំខាន់បំផុតលេចធ្លោ ដូចជាប៊ូតុង", "blocks": [{"type": "compare", "h": 240, "bad": {"html": "<div class=\"card\">\n  <h2>Coding Club<\/h2>\n  <p>Learn to build apps and games.<\/p>\n  <p class=\"when\">Every Saturday · 8:00 am<\/p>\n  <a class=\"btn\" href=\"#\">Join now<\/a>\n<\/div>", "css": ".card { background: #c9d6cf; padding: 20px; color: #9fb0a7; font-family: Arial; }\n.btn { color: #b5c4bc; }\nh2 { margin: 0; }", "note_en": "Light grey on grey: hard to read", "note_km": "ប្រផេះស្រាលលើប្រផេះ៖ ពិបាកអាន"}, "good": {"html": "<div class=\"card\">\n  <h2>Coding Club<\/h2>\n  <p>Learn to build apps and games.<\/p>\n  <p class=\"when\">Every Saturday · 8:00 am<\/p>\n  <a class=\"btn\" href=\"#\">Join now<\/a>\n<\/div>", "css": ".card { background: #ffffff; padding: 20px; color: #0b0b0b; font-family: Arial; }\nh2 { margin: 0; font-size: 28px; }\n.when { color: #4b5563; }\n.btn { display: inline-block; background: #00a86b; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; }", "note_en": "Dark text on white, a bright button", "note_km": "អក្សរងងឹតលើពណ៌ស ប៊ូតុងភ្លឺ"}}], "quiz": [{"q_en": "Which text is easiest to read?", "q_km": "តើអក្សរមួយណាងាយអានជាងគេ?", "o_en": ["Yellow on white", "Black on white", "Grey on grey"], "o_km": ["លឿងលើស", "ខ្មៅលើស", "ប្រផេះលើប្រផេះ"], "a": 1}], "task_en": "Design a \"Sale\" poster where the price is the thing people see first. Use size and colour contrast.", "task_km": "រចនាផ្ទាំងរូបភាព \"Sale\" ដែលតម្លៃជារបស់ដែលមនុស្សឃើញមុនគេ។ ប្រើ contrast ទំហំ និងពណ៌។"}, {"id": "alignment", "t_en": "Alignment", "t_km": "ការតម្រឹម (Alignment)", "x_en": "**Alignment** means lining things up along the same invisible edge. It makes a design look tidy and connected.\n\n- Pick one edge (usually left) and stick to it\n- Avoid mixing left, centre and right on the same card\n- Centred text works for short titles, not long paragraphs", "x_km": "**Alignment** មានន័យថាតម្រៀបរបស់តាមគែមមើលមិនឃើញតែមួយ។ វាធ្វើឱ្យការរចនាមើលទៅស្អាត និងភ្ជាប់គ្នា។\n\n- ជ្រើសគែមមួយ (ជាធម្មតាខាងឆ្វេង) ហើយប្រើវាជានិច្ច\n- ជៀសវាងការលាយឆ្វេង កណ្តាល និងស្តាំក្នុងកាតតែមួយ\n- អក្សរនៅកណ្តាលល្អសម្រាប់ចំណងជើងខ្លី មិនមែនកថាខណ្ឌវែងទេ", "blocks": [{"type": "compare", "h": 240, "bad": {"html": "<div class=\"card\">\n  <h2>Coding Club<\/h2>\n  <p>Learn to build apps and games.<\/p>\n  <p class=\"when\">Every Saturday · 8:00 am<\/p>\n  <a class=\"btn\" href=\"#\">Join now<\/a>\n<\/div>", "css": ".card { padding: 20px; font-family: Arial; }\nh2 { text-align: center; margin: 0; }\np { text-align: right; }\n.when { text-align: left; margin-left: 40px; }\n.btn { display: block; margin-left: 120px; }", "note_en": "Everything starts at a different place", "note_km": "អ្វីៗចាប់ផ្តើមនៅកន្លែងខុសៗគ្នា"}, "good": {"html": "<div class=\"card\">\n  <h2>Coding Club<\/h2>\n  <p>Learn to build apps and games.<\/p>\n  <p class=\"when\">Every Saturday · 8:00 am<\/p>\n  <a class=\"btn\" href=\"#\">Join now<\/a>\n<\/div>", "css": ".card { padding: 20px; font-family: Arial; text-align: left; }\nh2 { margin: 0 0 6px; }\np { margin: 0 0 10px; }\n.btn { display: inline-block; background: #0b0b0b; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; }", "note_en": "Everything lines up on the left edge", "note_km": "អ្វីៗតម្រឹមនៅគែមខាងឆ្វេង"}}], "quiz": [{"q_en": "Why line things up on one edge?", "q_km": "ហេតុអ្វីតម្រៀបរបស់តាមគែមតែមួយ?", "o_en": ["It looks tidy and connected", "It uses more colour", "It makes text bigger"], "o_km": ["វាមើលទៅស្អាត និងភ្ជាប់គ្នា", "វាប្រើពណ៌ច្រើន", "វាធ្វើឱ្យអក្សរធំ"], "a": 0}], "task_en": "Find a messy poster or menu near you. Redraw it with everything aligned to one edge.", "task_km": "ស្វែងរកផ្ទាំងរូបភាព ឬម៉ឺនុយរញ៉េរញ៉ៃនៅជិតអ្នក។ គូរវាឡើងវិញ ដោយតម្រឹមអ្វីៗទាំងអស់នៅគែមតែមួយ។"}, {"id": "proximity", "t_en": "Proximity (grouping)", "t_km": "ភាពជិតគ្នា (Proximity)", "x_en": "**Proximity** means things that belong together should be close together, and things that are different should have space between them.\n\nOur eyes read close items as one group. Good spacing tells the reader what goes with what, without any lines or boxes.", "x_km": "**Proximity** មានន័យថារបស់ដែលពាក់ព័ន្ធគ្នាគួរនៅជិតគ្នា ហើយរបស់ខុសគ្នាគួរមានគម្លាតរវាងវា។\n\nភ្នែករបស់យើងអានរបស់ដែលនៅជិតគ្នាជាក្រុមតែមួយ។ គម្លាតល្អប្រាប់អ្នកអានថាអ្វីទៅជាមួយអ្វី ដោយមិនចាំបាច់មានបន្ទាត់ ឬប្រអប់។", "blocks": [{"type": "compare", "h": 260, "bad": {"html": "<div class=\"m\">\n  <p>Iced coffee<\/p>\n  <p>5000 riel<\/p>\n  <p>Green tea<\/p>\n  <p>3000 riel<\/p>\n  <p>Fresh juice<\/p>\n  <p>4000 riel<\/p>\n<\/div>", "css": ".m { font-family: Arial; padding: 10px 20px; }\np { margin: 0 0 12px; }", "note_en": "Same space everywhere: which price is which?", "note_km": "គម្លាតដូចគ្នាគ្រប់កន្លែង៖ តើតម្លៃណាជារបស់អ្វី?"}, "good": {"html": "<div class=\"m\">\n  <div class=\"item\"><b>Iced coffee<\/b><br>5000 riel<\/div>\n  <div class=\"item\"><b>Green tea<\/b><br>3000 riel<\/div>\n  <div class=\"item\"><b>Fresh juice<\/b><br>4000 riel<\/div>\n<\/div>", "css": ".m { font-family: Arial; padding: 10px 20px; }\n.item { margin-bottom: 22px; line-height: 1.4; }", "note_en": "Each drink sits with its price", "note_km": "ភេសជ្ជៈនីមួយៗនៅជាមួយតម្លៃរបស់វា"}}], "quiz": [{"q_en": "Things that belong together should be…", "q_km": "របស់ដែលពាក់ព័ន្ធគ្នាគួរ…", "o_en": ["Far apart", "Close together", "Different colours"], "o_km": ["នៅឆ្ងាយពីគ្នា", "នៅជិតគ្នា", "ពណ៌ខុសគ្នា"], "a": 1}], "task_en": "Design a business card with your name, job and 3 contact details. Group the contact details together, apart from your name.", "task_km": "រចនាកាតអាជីវកម្មដែលមានឈ្មោះ មុខរបរ និងព័ត៌មានទំនាក់ទំនង 3។ ដាក់ព័ត៌មានទំនាក់ទំនងជាក្រុម ដាច់ពីឈ្មោះរបស់អ្នក។"}, {"id": "repetition", "t_en": "Repetition (consistency)", "t_km": "ភាពដដែលៗ (Repetition)", "x_en": "**Repetition** means using the same styles again and again: the same colours, fonts, button shape and spacing.\n\nIt makes a design feel like one family and helps people learn how it works. If all buttons look the same, users know what to click.", "x_km": "**Repetition** មានន័យថាប្រើរចនាប័ទ្មដដែលម្តងហើយម្តងទៀត៖ ពណ៌ ពុម្ពអក្សរ រាងប៊ូតុង និងគម្លាតដូចគ្នា។\n\nវាធ្វើឱ្យការរចនាមានអារម្មណ៍ដូចជាគ្រួសារតែមួយ ហើយជួយមនុស្សរៀនពីរបៀបដែលវាដំណើរការ។ បើប៊ូតុងទាំងអស់មើលទៅដូចគ្នា អ្នកប្រើដឹងថាត្រូវចុចអ្វី។", "blocks": [{"type": "compare", "h": 120, "bad": {"html": "<button class=\"a\">Save<\/button>\n<button class=\"b\">Open<\/button>\n<button class=\"c\">Print<\/button>", "css": "button { margin: 8px; font-size: 16px; }\n.a { background: red; color: white; border-radius: 20px; padding: 6px 12px; border: none; }\n.b { background: white; border: 3px dashed blue; font-family: Georgia; padding: 14px; }\n.c { background: gold; border: none; font-size: 11px; padding: 2px 8px; }", "note_en": "Every button looks different", "note_km": "ប៊ូតុងនីមួយៗមើលទៅខុសគ្នា"}, "good": {"html": "<button>Save<\/button>\n<button>Open<\/button>\n<button>Print<\/button>", "css": "button { margin: 8px; font-size: 16px; background: #00a86b; color: white; border: none; border-radius: 8px; padding: 10px 18px; font-weight: bold; }", "note_en": "One style, repeated", "note_km": "រចនាប័ទ្មតែមួយ ប្រើដដែលៗ"}}], "quiz": [{"q_en": "Why should all buttons in an app look the same?", "q_km": "ហេតុអ្វីប៊ូតុងទាំងអស់ក្នុងកម្មវិធីគួរមើលទៅដូចគ្នា?", "o_en": ["So users know what they can click", "To save electricity", "It is required by law"], "o_km": ["ដើម្បីឱ្យអ្នកប្រើដឹងថាអាចចុចអ្វី", "ដើម្បីសន្សំអគ្គិសនី", "ច្បាប់តម្រូវ"], "a": 0}], "task_en": "Choose 2 colours, 1 font and 1 button style. Use only these to design 3 slides for a class presentation.", "task_km": "ជ្រើសពណ៌ 2 ពុម្ពអក្សរ 1 និងរចនាប័ទ្មប៊ូតុង 1។ ប្រើតែទាំងនេះដើម្បីរចនាស្លាយ 3 សម្រាប់បទបង្ហាញក្នុងថ្នាក់។"}, {"id": "hierarchy", "t_en": "Visual hierarchy", "t_km": "ឋានានុក្រមមើលឃើញ (Hierarchy)", "x_en": "**Hierarchy** shows people what to read first, second and third. You make it with:\n- **size**: the biggest thing is read first\n- **weight**: bold before normal\n- **colour**: bright before grey\n- **position**: top before bottom\n\nAsk: what is the one thing people must see? Make that the strongest.", "x_km": "**Hierarchy** បង្ហាញមនុស្សថាត្រូវអានអ្វីមុន ទីពីរ និងទីបី។ អ្នកបង្កើតវាដោយ៖\n- **ទំហំ**៖ របស់ធំបំផុតត្រូវអានមុន\n- **កម្រាស់**៖ ដិតមុនធម្មតា\n- **ពណ៌**៖ ភ្លឺមុនប្រផេះ\n- **ទីតាំង**៖ ខាងលើមុនខាងក្រោម\n\nសួរថា៖ តើរបស់មួយណាដែលមនុស្សត្រូវតែឃើញ? ធ្វើឱ្យវាខ្លាំងជាងគេ។", "blocks": [{"type": "compare", "h": 240, "bad": {"html": "<div class=\"e\">\n  <p>School Science Fair<\/p>\n  <p>Saturday 10 January<\/p>\n  <p>Main hall, 8:00 am to 12:00 pm<\/p>\n  <p>Free entry for everyone<\/p>\n<\/div>", "css": ".e { font-family: Arial; padding: 16px; }\np { font-size: 17px; margin: 0 0 10px; }", "note_en": "All the same size: nothing stands out", "note_km": "ទំហំដូចគ្នាទាំងអស់៖ គ្មានអ្វីលេចធ្លោ"}, "good": {"html": "<div class=\"e\">\n  <h1>Science Fair<\/h1>\n  <p class=\"date\">Saturday 10 January<\/p>\n  <p class=\"info\">Main hall · 8:00 am to 12:00 pm<\/p>\n  <p class=\"free\">Free entry<\/p>\n<\/div>", "css": ".e { font-family: Arial; padding: 16px; }\nh1 { font-size: 36px; margin: 0; }\n.date { font-size: 20px; font-weight: bold; color: #00a86b; margin: 4px 0; }\n.info { color: #555; margin: 0 0 10px; }\n.free { display: inline-block; background: #ffd6e0; padding: 4px 10px; margin: 0; }", "note_en": "Title first, then date, then details", "note_km": "ចំណងជើងមុន បន្ទាប់មកកាលបរិច្ឆេទ បន្ទាប់មកព័ត៌មានលម្អិត"}}], "quiz": [{"q_en": "What do people usually read first?", "q_km": "តើមនុស្សជាធម្មតាអានអ្វីមុន?", "o_en": ["The smallest text", "The biggest, boldest text", "The bottom line"], "o_km": ["អក្សរតូចបំផុត", "អក្សរធំ និងដិតបំផុត", "បន្ទាត់ខាងក្រោម"], "a": 1}], "task_en": "Design an event poster for a school event. Decide the order people should read it in: 1, 2, 3, and use size and colour to show it.", "task_km": "រចនាផ្ទាំងរូបភាពព្រឹត្តិការណ៍សម្រាប់ព្រឹត្តិការណ៍សាលា។ សម្រេចលំដាប់ដែលមនុស្សគួរអាន៖ 1, 2, 3 ហើយប្រើទំហំ និងពណ៌ដើម្បីបង្ហាញវា។"}, {"id": "space", "t_en": "White space", "t_km": "ចន្លោះទំនេរ (White space)", "x_en": "**White space** (empty space) is not wasted space. It gives the eyes a rest and makes content easier to read.\n\n- Add padding inside boxes and margin between sections\n- Let text breathe with comfortable line height\n- Fewer things with more space beats many things squeezed together", "x_km": "**White space** (ចន្លោះទំនេរ) មិនមែនជាកន្លែងខ្ជះខ្ជាយទេ។ វាផ្តល់ឱ្យភ្នែកសម្រាក ហើយធ្វើឱ្យខ្លឹមសារងាយអាន។\n\n- បន្ថែម padding ក្នុងប្រអប់ និង margin រវាងផ្នែក\n- ទុកឱ្យអក្សរដកដង្ហើម ជាមួយ line height សមរម្យ\n- របស់តិចជាមួយចន្លោះច្រើន ល្អជាងរបស់ច្រើនដែលច្របាច់ជាមួយគ្នា", "blocks": [{"type": "compare", "h": 260, "bad": {"html": "<div class=\"card\">\n  <h2>Coding Club<\/h2>\n  <p>Learn to build apps and games.<\/p>\n  <p class=\"when\">Every Saturday · 8:00 am<\/p>\n  <a class=\"btn\" href=\"#\">Join now<\/a>\n<\/div>", "css": ".card { padding: 2px; font-family: Arial; border: 1px solid #999; line-height: 1.1; }\nh2, p { margin: 0; }\n.btn { background: #00a86b; color: white; }", "note_en": "Squeezed: no room to breathe", "note_km": "ចង្អៀត៖ គ្មានកន្លែងដកដង្ហើម"}, "good": {"html": "<div class=\"card\">\n  <h2>Coding Club<\/h2>\n  <p>Learn to build apps and games.<\/p>\n  <p class=\"when\">Every Saturday · 8:00 am<\/p>\n  <a class=\"btn\" href=\"#\">Join now<\/a>\n<\/div>", "css": ".card { padding: 28px; font-family: Arial; border: 1px solid #ddd; border-radius: 12px; line-height: 1.6; }\nh2 { margin: 0 0 8px; }\np { margin: 0 0 12px; }\n.btn { display: inline-block; margin-top: 6px; background: #00a86b; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; }", "note_en": "Same content, with space", "note_km": "ខ្លឹមសារដដែល ជាមួយចន្លោះ"}}], "quiz": [{"q_en": "White space in a design is…", "q_km": "ចន្លោះទំនេរក្នុងការរចនាគឺ…", "o_en": ["Wasted space", "Space that helps reading", "A mistake"], "o_km": ["កន្លែងខ្ជះខ្ជាយ", "ចន្លោះដែលជួយការអាន", "កំហុស"], "a": 1}], "task_en": "Take a crowded slide you made before. Remove one thing and double the space between the rest.", "task_km": "យកស្លាយដែលអ្នកធ្លាប់ធ្វើ ហើយមានរបស់ច្រើនពេក។ ដករបស់មួយចេញ ហើយបង្កើនគម្លាតរវាងរបស់ដែលនៅសល់ទ្វេដង។"}, {"id": "colour", "t_en": "Colour", "t_km": "ពណ៌", "x_en": "Colour sets the mood and guides the eye. Keep it simple:\n- Use **2 or 3 colours**, not ten\n- The **60-30-10 rule**: 60% main colour (often white or a light tone), 30% second colour, 10% accent for the most important things\n- Colours have meaning: green for success, red for danger or errors\n- Always check text is readable on its background", "x_km": "ពណ៌កំណត់អារម្មណ៍ និងណែនាំភ្នែក។ រក្សាឱ្យសាមញ្ញ៖\n- ប្រើ **ពណ៌ 2 ឬ 3** មិនមែនដប់ទេ\n- **ច្បាប់ 60-30-10**៖ 60% ពណ៌ចម្បង (ជាញឹកញាប់ពណ៌ស ឬពណ៌ស្រាល), 30% ពណ៌ទីពីរ, 10% ពណ៌សង្កត់សម្រាប់របស់សំខាន់បំផុត\n- ពណ៌មានអត្ថន័យ៖ បៃតងសម្រាប់ជោគជ័យ ក្រហមសម្រាប់គ្រោះថ្នាក់ ឬកំហុស\n- ពិនិត្យជានិច្ចថាអក្សរអាចអានបាននៅលើផ្ទៃខាងក្រោយរបស់វា", "blocks": [{"type": "compare", "h": 240, "bad": {"html": "<div class=\"card\">\n  <h2>Coding Club<\/h2>\n  <p>Learn to build apps and games.<\/p>\n  <p class=\"when\">Every Saturday · 8:00 am<\/p>\n  <a class=\"btn\" href=\"#\">Join now<\/a>\n<\/div>", "css": ".card { background: linear-gradient(90deg, red, orange, lime, cyan, magenta); padding: 20px; font-family: Arial; }\nh2 { color: yellow; margin: 0; }\np { color: blue; }\n.when { color: purple; }\n.btn { color: lime; background: pink; }", "note_en": "Too many colours fight each other", "note_km": "ពណ៌ច្រើនពេកប្រកួតប្រជែងគ្នា"}, "good": {"html": "<div class=\"card\">\n  <h2>Coding Club<\/h2>\n  <p>Learn to build apps and games.<\/p>\n  <p class=\"when\">Every Saturday · 8:00 am<\/p>\n  <a class=\"btn\" href=\"#\">Join now<\/a>\n<\/div>", "css": ".card { background: #ffffff; padding: 20px; font-family: Arial; border-top: 8px solid #00a86b; }\nh2 { color: #0b0b0b; margin: 0; }\np { color: #333; }\n.when { color: #00a86b; font-weight: bold; }\n.btn { display: inline-block; background: #ffd6e0; color: #0b0b0b; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; }", "note_en": "White, green and one pink accent", "note_km": "ពណ៌ស បៃតង និងពណ៌ផ្កាឈូកមួយសង្កត់"}}], "quiz": [{"q_en": "In the 60-30-10 rule, what is the 10%?", "q_km": "ក្នុងច្បាប់ 60-30-10 តើ 10% ជាអ្វី?", "o_en": ["The background", "The accent for important things", "The text"], "o_km": ["ផ្ទៃខាងក្រោយ", "ពណ៌សង្កត់សម្រាប់របស់សំខាន់", "អក្សរ"], "a": 1}], "task_en": "Pick a 3-colour palette for a café website (60-30-10). Write the hex codes and say what each one is used for.", "task_km": "ជ្រើសក្រុមពណ៌ 3 សម្រាប់គេហទំព័រហាងកាហ្វេ (60-30-10)។ សរសេរកូដ hex ហើយប្រាប់ថាពណ៌នីមួយៗប្រើសម្រាប់អ្វី។"}, {"id": "type", "t_en": "Typography", "t_km": "ការរចនាអក្សរ (Typography)", "x_en": "**Typography** is how text looks. Good text is easy to read.\n- Use **at most 2 fonts**: one for headings, one for body text\n- Body text around **16px** on screens\n- Lines not too long: about 50–75 letters\n- Comfortable **line height** (1.4 to 1.6)\n- Avoid ALL CAPITALS for long text, and avoid decorative fonts for paragraphs", "x_km": "**Typography** គឺជារបៀបដែលអក្សរមើលទៅ។ អក្សរល្អគឺងាយអាន។\n- ប្រើ **ពុម្ពអក្សរច្រើនបំផុត 2**៖ មួយសម្រាប់ចំណងជើង មួយសម្រាប់អត្ថបទ\n- អត្ថបទប្រហែល **16px** នៅលើអេក្រង់\n- បន្ទាត់មិនវែងពេក៖ ប្រហែល 50–75 អក្សរ\n- **line height** សមរម្យ (1.4 ដល់ 1.6)\n- ជៀសវាងអក្សរធំទាំងអស់សម្រាប់អត្ថបទវែង និងជៀសវាងពុម្ពអក្សរលម្អសម្រាប់កថាខណ្ឌ", "blocks": [{"type": "compare", "h": 220, "bad": {"html": "<div class=\"a\">\n  <h2>OUR STORY<\/h2>\n  <p>WE STARTED THIS SMALL CAFE IN 2020 WITH ONE MACHINE AND A BIG DREAM TO SERVE THE BEST COFFEE IN TOWN.<\/p>\n<\/div>", "css": ".a { padding: 16px; }\nh2 { font-family: \"Comic Sans MS\", cursive; font-style: italic; margin: 0; }\np { font-family: \"Courier New\", monospace; font-size: 11px; line-height: 1; }", "note_en": "3 fonts, tiny capitals, cramped lines", "note_km": "ពុម្ពអក្សរ 3 អក្សរធំតូចៗ បន្ទាត់ចង្អៀត"}, "good": {"html": "<div class=\"a\">\n  <h2>Our story<\/h2>\n  <p>We started this small café in 2020 with one machine and a big dream: to serve the best coffee in town.<\/p>\n<\/div>", "css": ".a { padding: 16px; max-width: 420px; }\nh2 { font-family: Georgia, serif; font-size: 28px; margin: 0 0 8px; }\np { font-family: Arial, sans-serif; font-size: 16px; line-height: 1.6; color: #333; }", "note_en": "Georgia for the title, Arial for text", "note_km": "Georgia សម្រាប់ចំណងជើង Arial សម្រាប់អត្ថបទ"}}], "quiz": [{"q_en": "How many fonts should a simple design use?", "q_km": "តើការរចនាសាមញ្ញគួរប្រើពុម្ពអក្សរប៉ុន្មាន?", "o_en": ["1 or 2", "5 or more", "A different one for every line"], "o_km": ["1 ឬ 2", "5 ឬច្រើនជាង", "ខុសគ្នាគ្រប់បន្ទាត់"], "a": 0}], "task_en": "Choose a heading font and a body font from Google Fonts that look good together. Write a title and a paragraph using both.", "task_km": "ជ្រើសពុម្ពអក្សរចំណងជើង និងពុម្ពអក្សរអត្ថបទពី Google Fonts ដែលមើលទៅល្អជាមួយគ្នា។ សរសេរចំណងជើង និងកថាខណ្ឌដោយប្រើទាំងពីរ។"}];
+const UI={
+  en:{back:'IT class dashboard',lesson:'Lesson',example:'Example',code:'Code',result:'Result',preview:'Result in the browser',yours:'Your result',copy:'Copy',copied:'Copied',tryit:'Try it',editing:'Edit the code — the result updates as you type',run:'Run ▶',reset:'Reset',inputs:'What the user types (one answer per line):',practice:'Practice',showSol:'Show the solution',showCode:'Show the code',prev:'← Previous',next:'Next lesson →',done:'Mark as done',isDone:'Done ✓',prog:(d,t)=>`${d} of ${t} lessons done`,loading:'Loading Python… the first run takes a few seconds.',running:'Running…',failed:'Python could not load. Check the internet connection and try again.',noOut:'(no output)',quiz:'Quick check',right:'Correct!',wrong:'Not quite. Try another answer.',bad:'Before',good:'After'},
+  km:{back:'ផ្ទាំងថ្នាក់រៀន IT',lesson:'មេរៀនទី',example:'ឧទាហរណ៍',code:'កូដ',result:'លទ្ធផល',preview:'លទ្ធផលនៅក្នុងកម្មវិធីរុករក',yours:'លទ្ធផលរបស់អ្នក',copy:'ចម្លង',copied:'បានចម្លង',tryit:'សាកល្បង',editing:'កែកូដ — លទ្ធផលប្តូរពេលអ្នកវាយ',run:'ដំណើរការ ▶',reset:'កំណត់ឡើងវិញ',inputs:'អ្វីដែលអ្នកប្រើវាយ (ចម្លើយមួយ ក្នុងមួយបន្ទាត់)៖',practice:'លំហាត់',showSol:'បង្ហាញចម្លើយ',showCode:'បង្ហាញកូដ',prev:'← មុន',next:'មេរៀនបន្ទាប់ →',done:'សម្គាល់ថាបានរៀនរួច',isDone:'រួចរាល់ ✓',prog:(d,t)=>`បានរៀនរួច ${d} ក្នុងចំណោម ${t} មេរៀន`,loading:'កំពុងផ្ទុក Python… ការដំណើរការលើកដំបូងត្រូវការពេលពីរបីវិនាទី។',running:'កំពុងដំណើរការ…',failed:'មិនអាចផ្ទុក Python បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកល្បងម្តងទៀត។',noOut:'(គ្មានលទ្ធផល)',quiz:'សំណួររំលឹក',right:'ត្រឹមត្រូវ!',wrong:'មិនទាន់ត្រូវទេ។ សាកល្បងចម្លើយផ្សេង។',bad:'មុន',good:'ក្រោយ'}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=META.key;
+let lang='en',done={};
+try{const l=localStorage.getItem(K+'-lang');if(UI[l])lang=l;done=JSON.parse(localStorage.getItem(K+'-done')||'{}')||{}}catch(e){}
+const T=()=>UI[lang],km=()=>lang==='km',pick=(o,f)=>km()&&o[f+'_km']?o[f+'_km']:o[f+'_en'];
+const saveDone=()=>{try{localStorage.setItem(K+'-done',JSON.stringify(done))}catch(e){}};
+/* Lesson text is plain text from the data; **word** becomes bold and lines starting "- " become a list */
+const rich=s=>esc(s).split(/\n\n/).map(p=>{
+  let h='',txt=[],li=[];
+  const flushT=()=>{if(txt.length)h+=`<p>${txt.join('<br>')}</p>`;txt=[]},flushL=()=>{if(li.length)h+=`<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;li=[]};
+  p.split('\n').forEach(l=>{if(l.startsWith('- ')){flushT();li.push(l.slice(2))}else{flushL();txt.push(l)}});
+  flushT();flushL();return h;
+}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');
+
+/* ---------- syntax colouring ---------- */
+const KW=new Set('False None True and as break continue def elif else for from if import in is not or return while with pass lambda'.split(' '));
+const FN=new Set('print input int float str len range type sum max min list dict append items upper lower sorted'.split(' '));
+function hlPy(code){
+  return code.replace(/(#.*$)|("[^"\n]*"|'[^'\n]*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b|([^#"'\w]+)/gm,(m,c,s,n,w,o)=>{
+    if(c)return `<span class="c">${esc(c)}</span>`;
+    if(s)return `<span class="s">${esc(s)}</span>`;
+    if(n)return `<span class="n">${n}</span>`;
+    if(w)return KW.has(w)?`<span class="k">${w}</span>`:FN.has(w)?`<span class="f">${w}</span>`:w;
+    return esc(o);
+  }).replace(/f<span class="s">/g,'<span class="s">f');
+}
+function hlHTML(code){
+  return esc(code).replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?)([\w!-]+)([^&]*?)(\/?&gt;)/g,(m,cm,open,tag,attrs,close)=>{
+    if(cm)return `<span class="c">${cm}</span>`;
+    attrs=attrs.replace(/([\w-]+)(=)("[^"]*")/g,'<span class="at">$1</span>$2<span class="s">$3</span>');
+    return `${open}<span class="tg">${tag}</span>${attrs}${close}`;
+  });
+}
+function hlCSS(code){
+  return code.split('\n').map(line=>{
+    const e=esc(line);
+    if(/^\s*\/\*/.test(line))return `<span class="c">${e}</span>`;
+    let m=e.match(/^(\s*)([\w-]+)(\s*:\s*)(.*?)(;?)$/);
+    if(m&&!/\{/.test(e))return `${m[1]}<span class="pr">${m[2]}</span>${m[3]}<span class="s">${m[4]}</span>${m[5]}`;
+    m=e.match(/^(\s*)([^{]+?)(\s*\{.*)$/);
+    if(m)return `${m[1]}<span class="sl">${m[2]}</span>${m[3]}`;
+    return e;
+  }).join('\n');
+}
+
+/* ---------- live HTML/CSS preview inside a shadow root, so lesson CSS cannot leak into this page ---------- */
+const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#c7eadb"/><circle cx="70" cy="55" r="20" fill="#ffd6e0"/><path d="M0 160 70 90l40 40 50-60 80 90z" fill="#00a86b"/></svg>');
+function paint(host,html,css){
+  let sr=host.shadowRoot;
+  if(!sr){sr=host.attachShadow({mode:'open'});sr.addEventListener('submit',e=>e.preventDefault());sr.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a'))e.preventDefault()})}
+  const body=(html.match(/<body[^>]*>([\s\S]*)<\/body>/i)||[,html])[1].replace(/<title>[\s\S]*?<\/title>/i,'');
+  sr.innerHTML=`<style>:host{all:initial;display:block;font-family:Arial,sans-serif;font-size:16px;color:#000;background:#fff}.root{padding:12px;min-height:100%}${(css||'').replace(/\bbody\b/g,'.root').replace(/\bhtml\b/g,':host')}</style><div class="root">${body}</div>`;
+  sr.querySelectorAll('img').forEach(im=>{if(!/^data:/.test(im.getAttribute('src')||''))im.src=PH});
+  sr.querySelectorAll('script').forEach(s=>s.remove());
+}
+
+/* ---------- blocks ---------- */
+const store={};let uid=0;
+function codeHead(label){return `<div class="ph"><span>${esc(label)}</span><button type="button" data-act="copy">${T().copy}</button><button type="button" data-act="try">${T().tryit}</button></div>`}
+function pyOut(out,inputs){
+  const q=[...(inputs||[])];
+  return out.split('\n').map(line=>{const v=q[0];if(v!==undefined&&line.endsWith(v)&&line.length>v.length){q.shift();return esc(line.slice(0,-v.length))+`<span class="typed">${esc(v)}</span>`}return esc(line)}).join('\n')||esc(T().noOut);
+}
+function block(b){
+  const k='b'+(uid++);store[k]=b;
+  if(b.type==='py')return `<div class="ex" data-key="${k}"><div class="pane code">${codeHead('main.py')}<pre>${hlPy(b.code)}</pre></div><div class="pane out"><div class="ph"><span data-rl>${T().result}</span></div><pre data-out>${pyOut(b.out,b.inputs)}</pre></div></div>`;
+  if(b.type==='web'){
+    const panes=(b.html!=null?`<div class="sub">index.html</div><pre data-f="html">${hlHTML(b.html)}</pre>`:'')+(b.css?`<div class="sub">style.css</div><pre data-f="css">${hlCSS(b.css)}</pre>`:'');
+    return `<div class="ex" data-key="${k}"><div class="pane code">${codeHead(b.css?'index.html + style.css':'index.html')}${panes}</div><div class="pane out"><div class="ph"><span data-rl>${T().preview}</span></div><div class="prev" data-prev style="${b.h?`min-height:${b.h}px`:''}"></div></div></div>`;
+  }
+  if(b.type==='compare'){
+    const side=(s,cls,lab)=>`<figure class="${cls}"><figcaption>${cls==='bad'?'✗':'✓'} ${lab}<small>${esc(pick(s,'note'))}</small></figcaption><div class="prev" data-prev="${cls}" style="min-height:${b.h||220}px"></div></figure>`;
+    return `<div class="cmp" data-key="${k}">${side(b.bad,'bad',b.bad.label_en?pick(b.bad,'label'):T().bad)}${side(b.good,'good',b.good.label_en?pick(b.good,'label'):T().good)}<details><summary>${T().showCode}</summary>${block({type:'web',html:b.good.html,css:b.good.css,h:b.h})}</details></div>`;
+  }
+  if(b.type==='fig')return `<div class="fig">${b.svg}${b.cap_en?`<p>${esc(pick(b,'cap'))}</p>`:''}</div>`;
+  return '';
+}
+function mount(root){
+  root.querySelectorAll('[data-key]').forEach(el=>{
+    const b=store[el.dataset.key];
+    if(b.type==='web')paint(el.querySelector('[data-prev]'),b.html||'',b.css||'');
+    if(b.type==='compare'){paint(el.querySelector('[data-prev=bad]'),b.bad.html,b.bad.css);paint(el.querySelector('[data-prev=good]'),b.good.html,b.good.css)}
+  });
+}
+
+function render(){
+  const id=(location.hash||'').slice(1),i=Math.max(0,LESSONS.findIndex(l=>l.id===id)),L=LESSONS[i];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T()[el.dataset.t]});
+  document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $('h1').textContent=pick(META,'title');$('intro').textContent=pick(META,'intro');document.title=pick(META,'title');
+  $('nav').innerHTML=LESSONS.map((l,j)=>`<a href="#${l.id}" class="${done[l.id]?'done':''}"${j===i?' aria-current="page"':''}><b>${done[l.id]?'✓':j+1}</b><span>${esc(pick(l,'t'))}</span></a>`).join('');
+  const d=LESSONS.filter(l=>done[l.id]).length;
+  $('prog').textContent=T().prog(d,LESSONS.length);$('progBar').style.width=(d/LESSONS.length*100)+'%';
+  Object.keys(store).forEach(k=>delete store[k]);uid=0;
+  let h=`<div class="num">${T().lesson} ${i+1}</div><h2>${esc(pick(L,'t'))}</h2><div class="idea">${rich(pick(L,'x'))}</div>`;
+  let n=0;
+  (L.blocks||[]).forEach(b=>{if(b.type!=='fig')h+=`<h3>${b.title_en?esc(pick(b,'title')):T().example+' '+(++n)}</h3>`;else h+='<div style="height:20px"></div>';h+=block(b)});
+  if(L.quiz)h+=`<section class="quiz"><h3>${T().quiz}</h3>${L.quiz.map((q,qi)=>`<div class="q" data-q="${qi}"><p>${esc(pick(q,'q'))}</p><div class="opts">${(km()&&q.o_km?q.o_km:q.o_en).map((o,oi)=>`<button type="button" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}</section>`;
+  if(L.task_en)h+=`<section class="task"><h3>${T().practice}</h3><p>${esc(pick(L,'task'))}</p>${L.solution?`<details><summary>${T().showSol}</summary>${block(L.solution)}</details>`:''}</section>`;
+  h+=`<div class="nextrow">${i>0?`<a class="btn" href="#${LESSONS[i-1].id}">${T().prev}</a>`:''}<span class="sp"></span><button class="btn" type="button" id="doneBtn" aria-pressed="${!!done[L.id]}">${done[L.id]?T().isDone:T().done}</button>${i<LESSONS.length-1?`<a class="btn pri" href="#${LESSONS[i+1].id}">${T().next}</a>`:''}</div>`;
+  const art=$('lesson');art.innerHTML=h;art.dataset.i=i;mount(art);art.classList.remove('in');void art.offsetWidth;art.classList.add('in');
+}
+
+/* ---------- Python in the browser, loaded only on first Run ---------- */
+let pyReady=null;
+function loadPy(){
+  if(pyReady)return pyReady;
+  pyReady=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=()=>loadPyodide().then(res,rej);s.onerror=rej;document.head.appendChild(s)}).catch(e=>{pyReady=null;throw e});
+  return pyReady;
+}
+const RUNNER=`
+import builtins, sys, io, traceback
+_buf = io.StringIO()
+_q = list(_inputs)
+def _input(prompt=""):
+    v = _q.pop(0) if _q else ""
+    _buf.write(str(prompt) + v + "\\n")
+    return v
+_old = sys.stdout
+sys.stdout = _buf
+builtins.input = _input
+try:
+    exec(compile(_code, "main.py", "exec"), {"__name__": "__main__"})
+except Exception as e:
+    tb = traceback.extract_tb(e.__traceback__)
+    src = _code.splitlines()
+    where = [f"Line {f.lineno}: {src[f.lineno-1].strip()}" for f in tb if f.filename == "main.py"]
+    _buf.write("\\n".join(["Error!"] + where[-1:] + [f"{type(e).__name__}: {e}"]) + "\\n")
+finally:
+    sys.stdout = _old
+_buf.getvalue()
+`;
+async function runPy(box){
+  const ta=box.querySelector('textarea.ed'),inp=box.querySelector('[data-inputs]'),out=box.querySelector('[data-out]');
+  const inputs=inp?inp.value.split('\n').filter(s=>s.length):[];
+  box.querySelector('[data-rl]').textContent=T().yours;
+  out.textContent=pyReady?T().running:T().loading;
+  try{
+    const py=await loadPy();
+    py.globals.set('_code',ta.value);py.globals.set('_inputs',py.toPy(inputs));
+    const r=String(py.runPython(RUNNER)).replace(/\n+$/,'');
+    out.innerHTML=/^Error!$/m.test(r)?`<span class="err">${esc(r)}</span>`:pyOut(r,inputs);
+  }catch(e){out.innerHTML=`<span class="err">${esc(T().failed)}</span>`}
+}
+function livePaint(box){
+  const g=f=>{const t=box.querySelector(`textarea[data-f=${f}]`);return t?t.value:''};
+  paint(box.querySelector('[data-prev]'),g('html'),g('css'));
+}
+
+const art=$('lesson');
+art.addEventListener('click',async e=>{
+  const qb=e.target.closest('.opts button');
+  if(qb){const qd=qb.closest('.q'),L=LESSONS[+art.dataset.i],q=L.quiz[+qd.dataset.q],ok=+qb.dataset.o===q.a;
+    qb.classList.add(ok?'right':'wrong');qd.querySelector('.fb').textContent=ok?T().right:T().wrong;
+    if(ok)qd.querySelectorAll('.opts button').forEach(x=>x.disabled=true);return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='doneBtn'){const id=LESSONS[+art.dataset.i].id;done[id]=!done[id];saveDone();const y=scrollY;render();scrollTo(0,y);return}
+  const box=b.closest('.ex');if(!box)return;const ex=store[box.dataset.key],act=b.dataset.act;
+  if(act==='copy'){
+    const tas=[...box.querySelectorAll('textarea.ed')];
+    const txt=tas.length?tas.map(t=>t.value).join('\n\n'):ex.type==='py'?ex.code:[ex.html,ex.css].filter(Boolean).join('\n\n');
+    try{await navigator.clipboard.writeText(txt);b.textContent=T().copied;setTimeout(()=>b.textContent=T().copy,1500)}catch(err){}
+  }
+  if(act==='try'){
+    const pane=box.querySelector('.code');
+    if(ex.type==='py'){
+      pane.querySelector('pre').outerHTML=`<textarea class="ed" spellcheck="false" aria-label="${T().code}" rows="${ex.code.split('\n').length+2}">${esc(ex.code)}</textarea>`;
+      if(ex.inputs&&ex.inputs.length)box.querySelector('.out .ph').insertAdjacentHTML('afterend',`<label class="inbox">${T().inputs}<textarea data-inputs>${esc(ex.inputs.join('\n'))}</textarea></label>`);
+      b.textContent=T().run;b.dataset.act='run';b.classList.add('run');
+    }else{
+      pane.querySelectorAll('pre[data-f]').forEach(p=>{const f=p.dataset.f,v=ex[f];p.outerHTML=`<textarea class="ed" data-f="${f}" spellcheck="false" aria-label="${f}" rows="${v.split('\n').length+1}">${esc(v)}</textarea>`});
+      box.querySelector('[data-rl]').textContent=T().editing;b.remove();
+    }
+    pane.querySelector('.ph span').insertAdjacentHTML('afterend',`<button type="button" data-act="reset">${T().reset}</button>`);
+    pane.querySelector('textarea').focus();
+  }
+  if(act==='run')runPy(box);
+  if(act==='reset'){const lab=box.querySelector('.code .ph span').textContent;box.outerHTML=block(ex);const nb=art.querySelector(`[data-key="b${uid-1}"]`);if(nb)mount(nb.parentElement)}
+});
+art.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('textarea.ed[data-f]'))livePaint(t.closest('.ex'))});
+art.addEventListener('keydown',e=>{
+  const ta=e.target;if(!ta.classList||!ta.classList.contains('ed'))return;
+  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ta.setRangeText(ta.dataset.f?'  ':'    ',ta.selectionStart,ta.selectionEnd,'end');if(ta.dataset.f)livePaint(ta.closest('.ex'))}
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!ta.dataset.f){e.preventDefault();runPy(ta.closest('.ex'))}
+});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem(K+'-lang',lang)}catch(err){}render()});
+addEventListener('hashchange',()=>{render();art.scrollIntoView({block:'start'})});
+render();
+}
+</script>
+</body>
+</html>

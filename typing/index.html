@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing practice</title>
+<meta name="claude:search" content="A touch-typing trainer for beginner IT students with 14 step-by-step English lessons, from the home row to capitals, words, sentences, numbers and IT words. An on-screen keyboard colours each key by the finger that presses it, the next key glows, and a hand drawing lights the finger to use; after each lesson students see speed, accuracy and the keys they missed. English or Khmer interface, like a classroom keyboarding tutor.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#0b1019;--bg:light-dark(#f6f7f9,#0e131d);--card:light-dark(#ffffff,#151b27);--ink:light-dark(#0f1422,#eef1f6);--muted:light-dark(#5d6576,#98a2b3);--line:light-dark(#e3e6ec,#232b3a);--panel:light-dark(#ffffff,#151b27);--em:#00a86b;--em-ink:light-dark(#007a4d,#3fd69a);--bad:#e0335e;
+--pinky:#c9b6ff;--ring:#a9cdfa;--middle:#9ee3d0;--index:#ffc98f;--thumb:#d6dbe1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist","Kantumruy Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+:lang(km) body{font-family:"Kantumruy Pro","Geist",sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid #2fd39a;outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -14px rgba(15,20,34,.35)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:radial-gradient(55% 120% at 85% 0%,rgba(0,168,107,.3),transparent 70%),var(--night);color:#eef1f6}
+.top .in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top a{color:#aab3c2;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:10px;font-size:15px}
+.top a:hover{color:#fff}
+.top a i{width:24px;height:24px;border-radius:7px;background:linear-gradient(180deg,#2fd39a,#00a86b);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #00744a}
+.top h1{margin:0 auto 0 12px;font-size:17px;font-weight:600;letter-spacing:-.01em;padding-left:14px;border-left:1px solid rgba(255,255,255,.15)}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.lang button{min-height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#aab3c2;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b1019}
+.lang button:focus-visible{outline-color:#fff}
+</style>
+<header class="top"><div class="in">
+  <a href="../"><i></i><span data-t="back">IT class dashboard</span></a>
+  <h1 data-t="title">Typing practice</h1>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="en" aria-pressed="true">English</button>
+    <button type="button" data-l="km" aria-pressed="false" lang="km">ខ្មែរ</button>
+  </div>
+</div></header>
+
+<style>
+.wrap{max-width:1280px;margin:0 auto;padding:32px 24px 64px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.rail{position:sticky;top:12px}
+.rail h2{font-size:14px;color:var(--muted);margin:4px 0 8px;font-weight:600}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.rail button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:44px;padding:5px 10px;border:0;border-radius:12px;background:transparent;color:var(--muted);transition:background .2s,color .2s;font:inherit;font-size:14px;line-height:1.25;text-align:start;cursor:pointer}
+.rail button:hover{background:var(--card);color:var(--ink)}
+.rail button[aria-current=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(15,20,34,.06),0 0 0 1px var(--line)}
+.rail b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;font-weight:500;color:#dfe5ee;background:linear-gradient(155deg,#2a3346,#151b27);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #090c13}
+.rail .ok b{background:linear-gradient(155deg,#3be3a7,#00945d);color:#04130d;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #004d30}
+.rail small{font-size:12px;opacity:.75;white-space:nowrap}
+.rail .nx small{color:var(--em-ink);opacity:1;font-weight:700}
+.rail button[aria-current=true] small{color:var(--muted)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.rail{position:static}.rail ol{flex-direction:row;overflow-x:auto;padding-bottom:6px}.rail li{flex:none}.rail button{grid-template-columns:28px auto}.rail span,.rail small{display:none}}
+</style>
+<main class="wrap">
+  <nav class="rail" aria-label="Lessons"><h2 data-t="lessons">Lessons</h2><ol id="rail"></ol></nav>
+
+<style>
+.stage{display:flex;flex-direction:column;gap:18px}
+.lhead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end}
+.lhead h2{margin:0;font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:600;letter-spacing:-.035em;flex:1 1 320px}
+:lang(km) .lhead h2{letter-spacing:0;line-height:1.35}
+.lhead p{margin:4px 0 0;color:var(--muted);max-width:62ch;flex-basis:100%}
+.num{display:block;font-size:14px;font-weight:500;letter-spacing:0;color:var(--em-ink);margin-bottom:6px}
+.strip{position:relative;border:1px solid var(--line);border-radius:22px;padding:26px 28px 18px;background:var(--card);min-height:176px;cursor:text;box-shadow:0 24px 48px -30px rgba(15,20,34,.35);transition:box-shadow .3s,border-color .3s}
+.strip:focus-within,.strip:focus{border-color:light-dark(#9fe3c6,#1f6b4d);box-shadow:0 0 0 4px rgba(0,168,107,.12),0 24px 48px -30px rgba(15,20,34,.35)}
+.strip:focus-visible{outline-offset:4px}
+.line{font:400 clamp(26px,3.4vw,40px)/1.35 "Atkinson Hyperlegible Mono",ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;letter-spacing:.02em}
+.line span{border-radius:4px}
+.line .done{color:light-dark(#9aa3a0,#5c7a6c)}
+.line .miss{color:var(--bad);text-decoration:underline wavy var(--bad) 1px;text-underline-offset:6px}
+.line .cur{background:light-dark(#e3f7ee,#0f3a28);box-shadow:inset 0 -3px 0 var(--em);animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{box-shadow:inset 0 -3px 0 transparent}}
+.line .cur.wrong{background:#ffe0e6;box-shadow:inset 0 -4px 0 var(--bad);animation:shake .18s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.next{font:400 clamp(16px,2vw,20px)/1.4 "Atkinson Hyperlegible Mono",monospace;color:var(--muted);margin-top:8px;white-space:pre-wrap;min-height:1.4em}
+.bar{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00a86b,#2fd39a);transition:width .3s;box-shadow:0 0 10px rgba(47,211,154,.6)}
+.meta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:14px;color:var(--muted)}
+.hint{position:absolute;inset:0;display:grid;place-items:center;border-radius:22px;background:light-dark(rgba(255,255,255,.8),rgba(14,19,29,.82));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:500;font-size:18px;text-align:center;padding:16px}
+.hint[hidden]{display:none}
+.phone{display:none;padding:10px 14px;border-radius:10px;background:#ffe0e6;color:#141414;font-size:14px}
+@media (hover:none) and (pointer:coarse){.phone{display:block}}
+</style>
+  <section class="stage" aria-label="Typing area">
+    <div class="lhead">
+      <h2><span class="num" id="lnum"></span><span id="ltitle"></span></h2>
+      <button type="button" class="btn" id="restart" data-t="restart">Start again</button>
+      <p id="ltip"></p>
+    </div>
+    <p class="phone" data-t="phone">Typing practice needs a real keyboard. Please use a laptop or computer.</p>
+    <div class="strip" id="strip" tabindex="0" aria-label="Typing line">
+      <div class="line" id="line" aria-live="off"></div>
+      <div class="next" id="nextline"></div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="meta"><span id="drill"></span><span id="live"></span></div>
+      <div class="hint" id="hint" data-t="hint">Put your fingers on the home row and start typing</div>
+    </div>
+
+<style>
+.kb{--u:clamp(26px,4.1vw,54px);display:flex;flex-direction:column;gap:6px;align-self:center;padding:16px;border-radius:22px;background:linear-gradient(180deg,#1a2130,#0b1019);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -30px rgba(11,16,25,.7);max-width:100%;overflow-x:auto}
+.kr{display:flex;gap:6px}
+.k{flex:none;width:calc(var(--u) * var(--w,1) + 6px * (var(--w,1) - 1));height:var(--u);border-radius:8px;display:grid;place-items:center;font:500 clamp(11px,1.5vw,17px) "Geist",sans-serif;color:#1b1d1f;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%),var(--f);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.2);position:relative;transition:transform .08s}
+.k.sm{font-size:clamp(9px,1.1vw,13px)}
+.k.bump::after{content:"";position:absolute;bottom:18%;width:28%;height:2px;border-radius:2px;background:#1b1d1f}
+.k.dim{background:#1e2533;color:#5d6576;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -4px 0 rgba(0,0,0,.3)}
+.k.go{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 6px rgba(47,211,154,.9),0 0 30px 6px rgba(47,211,154,.55);transform:translateY(-3px);z-index:1}
+.k.hit{transform:translateY(2px)}
+.k.bad{background:var(--bad);color:#fff}
+.hands{display:block;width:min(520px,100%);height:auto;align-self:center}
+.hands .fg{stroke:light-dark(#141414,#eaf7f0);stroke-width:1.5;opacity:.45;transition:opacity .15s}
+.hands .fg.on{opacity:1;stroke-width:3.5}
+.hands text{font:500 13px "Geist",sans-serif;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+</style>
+    <div class="kb" id="kb" aria-hidden="true"></div>
+    <svg class="hands" id="hands" viewBox="0 0 540 206" aria-hidden="true"></svg>
+    <p class="legend" id="legend"></p>
+
+<style>
+.res{border-radius:22px;background:radial-gradient(60% 120% at 90% 0%,rgba(0,168,107,.3),transparent 70%),var(--night);color:#eef1f6;padding:28px 30px;animation:pop .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.res[hidden]{display:none}
+.res h3{margin:0 0 6px;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.03em}
+.res p{margin:0 0 20px;color:#a3adbd}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-bottom:18px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:44px;line-height:1;font-weight:600;letter-spacing:-.03em}
+.stats span{font-size:14px;color:#a3adbd}
+.keys{display:flex;gap:6px;flex-wrap:wrap}
+.keys kbd{font:700 18px "Atkinson Hyperlegible Mono",monospace;min-width:40px;height:40px;display:inline-grid;place-items:center;padding:0 8px;border-radius:8px;background:#ffe0e6;color:#141414}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.res .btn{background:rgba(255,255,255,.06);color:#eef1f6;border-color:rgba(255,255,255,.16)}
+.res .btn.pri{background:#fff;color:#0b1019;border-color:#fff}
+.keys kbd{background:rgba(224,51,94,.18);color:#ff9fb6}
+</style>
+    <section class="res" id="res" hidden aria-live="polite">
+      <h3 id="rtitle"></h3>
+      <p id="rnote"></p>
+      <div class="stats">
+        <div><b id="rwpm"></b><span data-t="wpm">words per minute</span></div>
+        <div><b id="racc"></b><span data-t="acc">accuracy</span></div>
+        <div id="rkeysbox"><span data-t="practise" style="margin-bottom:8px">Keys to practise</span><div class="keys" id="rkeys"></div></div>
+      </div>
+      <div class="acts"><button type="button" class="btn" id="again" data-t="again">Try again</button><button type="button" class="btn pri" id="nextLesson" data-t="nextL">Next lesson</button></div>
+    </section>
+  </section>
+</main>
+
+<script>
+{
+/* ---------- finger map: which finger presses each key ---------- */
+const FINGERS={lp:'`1qaz',lr:'2wsx',lm:'3edc',li:'45rtfgvb',ri:'67yuhjnm',rm:'8ik,',rr:'9ol.',rp:"0-=p[]\\;'/",th:' '};
+const SPECIAL={tab:'lp',caps:'lp',lshift:'lp',bksp:'rp',enter:'rp',rshift:'rp'};
+const SHIFTED={'!':'1','@':'2','#':'3','$':'4','%':'5','^':'6','&':'7','*':'8','(':'9',')':'0','_':'-','+':'=','{':'[','}':']','|':'\\',':':';','"':"'",'<':',','>':'.','?':'/','~':'`'};
+const fingerOf={};for(const [f,ks] of Object.entries(FINGERS))for(const c of ks)fingerOf[c]=f;
+Object.assign(fingerOf,SPECIAL);
+const baseOf=ch=>SHIFTED[ch]||ch.toLowerCase();
+const needsShift=ch=>!!SHIFTED[ch]||(ch!==ch.toLowerCase());
+const COLOR={p:'var(--pinky)',r:'var(--ring)',m:'var(--middle)',i:'var(--index)',h:'var(--thumb)'};
+const colorOf=f=>COLOR[f==='th'?'h':f[1]];
+
+/* ---------- keyboard layout (US QWERTY) ---------- */
+const ROWS=[
+  [...'`1234567890-='].map(c=>[c]).concat([['⌫','bksp',2]]),
+  [['Tab','tab',1.5],...[...'qwertyuiop[]'].map(c=>[c]),['\\','\\',1.5]],
+  [['Caps','caps',1.8],...[..."asdfghjkl;'"].map(c=>[c]),['Enter','enter',2.25]],
+  [['Shift','lshift',2.35],...[...'zxcvbnm,./'].map(c=>[c]),['Shift','rshift',2.75]],
+  [['','space-l',3.6],['space',' ',6.2],['','space-r',3.6]]
+];
+
+/* ---------- lessons ---------- */
+const WORDS='a about after again all also am an and any are as ask at away back be because been before big book box boy but by call came can car cat class code come could cut dad day did do dog door down each eat egg end even every eye fall far fast feel few file find fish five fly food for four friend from fun game gave get girl give go good got had hand has have he head help her here him his home house how i if in into is it its jump just keep kid kind know lake land last late left let life like line list little live long look made make man many may me milk mom more most move much must my name need new next nice night no not now of off old on one only open or other our out over page park pen people place play put rain read red rice ride right road room run sad said salad same saw say school sea see she shop should sit six sky so some song soon start stay still stop sun take talk tea tell ten than that the them then there they thing think this three time to today too top tree try two up us use very walk want was water way we week well went were what when where which who why will win with word work world year yes yet you young your'.split(' ');
+const NAMES='Dara Sokha Vanna Lina Rith Mony Chanthy Phnom Penh Kampot Kep Siem Reap Angkor Mekong Monday Friday Sunday Python Google English Khmer Cambodia Asia'.split(' ');
+const SENTENCES=['I like to read books.','We go to school today.','The sun is very hot.','My cat sleeps on the bed.','Please open the door.','Can you help me?','She has a red pen.','We play football after class.','The rice is ready to eat.','I am learning to type fast.','Look at the big tree.','My friend lives in Kampot.','Save your file before you close it.','Type with all ten fingers.','Keep your eyes on the screen.'];
+const NUMBERS=['1 2 3 4 5','6 7 8 9 0','10 20 30','2026','12 15 18','phone 012 345 678','room 101','100 riel','7 days','24 hours','365 days','3 + 4 = 7','90 percent','15 students','1980','1 kg rice'];
+const ITWORDS='html css div span body head title p h1 img src alt href link list ul li table form input button class id style color width margin padding print input python def for while if else return true false data file save open code loop list dict int str len range'.split(' ');
+
+const L=(id,keys,en,km,ten,tkm,mode)=>({id,keys,en,km,ten,tkm,mode:mode||'keys'});
+const LESSONS=[
+  L('asdf','asdf','Left hand home row: a s d f','ជួរដើមដៃឆ្វេង៖ a s d f','Put your left fingers on A S D F. Feel the small bump on F. Your thumb rests on the space bar.','ដាក់ម្រាមដៃឆ្វេងលើ A S D F។ ស្ទាបស្នាមលើកតូចនៅលើ F។ មេដៃសម្រាកលើ space bar។'),
+  L('jkl','jkl;','Right hand home row: j k l ;','ជួរដើមដៃស្តាំ៖ j k l ;','Put your right fingers on J K L ;. Feel the bump on J. Always come back to this place.','ដាក់ម្រាមដៃស្តាំលើ J K L ;។ ស្ទាបស្នាមលើកនៅលើ J។ ត្រឡប់មកកន្លែងនេះជានិច្ច។'),
+  L('home','asdfjkl;','Whole home row','ជួរដើមទាំងមូល','Both hands on the home row. Press space with your thumb.','ដៃទាំងពីរនៅលើជួរដើម។ ចុច space ដោយមេដៃ។'),
+  L('ei','ei','E and I','E និង I','Reach up with the middle fingers: left middle for E, right middle for I. Then come back home.','លាតឡើងលើដោយម្រាមកណ្តាល៖ កណ្តាលឆ្វេងសម្រាប់ E កណ្តាលស្តាំសម្រាប់ I។ រួចត្រឡប់មកវិញ។'),
+  L('ru','ru','R and U','R និង U','Index fingers reach up: left index for R, right index for U.','ម្រាមចង្អុលលាតឡើងលើ៖ ចង្អុលឆ្វេងសម្រាប់ R ចង្អុលស្តាំសម្រាប់ U។'),
+  L('tygh','tygh','T, Y, G and H','T, Y, G និង H','The index fingers also press the middle keys: left index for T and G, right index for Y and H.','ម្រាមចង្អុលក៏ចុចគ្រាប់កណ្តាលដែរ៖ ចង្អុលឆ្វេងសម្រាប់ T និង G ចង្អុលស្តាំសម្រាប់ Y និង H។'),
+  L('woqp','woqp','W, O, Q and P','W, O, Q និង P','Ring fingers press W and O. Little fingers press Q and P.','ម្រាមនាងប្រចុច W និង O។ ម្រាមកូនចុច Q និង P។'),
+  L('cvbnm','cvbnm','Bottom row: C V B N M','ជួរខាងក្រោម៖ C V B N M','Reach down. Left middle for C, left index for V and B, right index for N and M.','លាតចុះក្រោម។ កណ្តាលឆ្វេងសម្រាប់ C ចង្អុលឆ្វេងសម្រាប់ V និង B ចង្អុលស្តាំសម្រាប់ N និង M។'),
+  L('xz','xz,./','X, Z and , . /','X, Z និង , . /','Left ring for X, left little finger for Z. Right middle for comma, ring for full stop, little finger for /.','នាងឆ្វេងសម្រាប់ X កូនឆ្វេងសម្រាប់ Z។ កណ្តាលស្តាំសម្រាប់ក្បៀស នាងសម្រាប់ចុច កូនសម្រាប់ /។'),
+  L('shift','','Shift and capital letters','Shift និងអក្សរធំ','For a capital letter, hold Shift with the little finger of the other hand.','សម្រាប់អក្សរធំ សង្កត់ Shift ដោយម្រាមកូននៃដៃម្ខាងទៀត។','shift'),
+  L('words','','Common words','ពាក្យទូទៅ','Type whole words. Keep a steady rhythm instead of rushing.','វាយពាក្យទាំងមូល។ រក្សាចង្វាក់ស្មើៗ កុំប្រញាប់។','words'),
+  L('sentences','','Short sentences','ប្រយោគខ្លីៗ','Full sentences with capitals and full stops.','ប្រយោគពេញ មានអក្សរធំ និងចុច។','sentences'),
+  L('numbers','1234567890','Number row','ជួរលេខ','Reach up to the number row with the same finger as the letter below it.','លាតឡើងទៅជួរលេខ ដោយម្រាមដូចគ្នានឹងអក្សរខាងក្រោម។','numbers'),
+  L('it','','IT words from class','ពាក្យ IT ពីថ្នាក់','Words you use in HTML, CSS and Python.','ពាក្យដែលអ្នកប្រើក្នុង HTML, CSS និង Python។','it')
+];
+const ALL_LETTERS='abcdefghijklmnopqrstuvwxyz';
+function allowedFor(i){let s='';for(let j=0;j<=i;j++)if(LESSONS[j].mode==='keys')s+=LESSONS[j].keys;return s.includes('t')&&i>=9?ALL_LETTERS+',./;':s}
+
+/* ---------- drill generator (seeded, so "Try again" gives new lines) ---------- */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeDrills(i,seed){
+  const R=rng(seed),pick=a=>a[Math.floor(R()*a.length)],les=LESSONS[i],LEN=34;
+  const fill=gen=>{let s='';while(s.length<LEN){const w=gen();if(s.length+w.length+1>LEN+6&&s)break;s+=(s?' ':'')+w}return s};
+  const shuffle=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(R()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+  if(les.mode==='keys'){
+    const nw=[...les.keys],al=[...allowedFor(i)],set=new Set(al);
+    const words=WORDS.filter(w=>[...w].every(c=>set.has(c))&&[...w].some(c=>les.keys.includes(c))&&w.length>1);
+    const group=n=>Array.from({length:n},()=>R()<.55?pick(nw):pick(al.filter(c=>c!==';'||les.keys.includes(';')))).join('');
+    const d=[fill(()=>{const c=pick(nw);return c+c}),fill(()=>Array.from({length:3},()=>pick(nw)).join(''))];
+    for(let k=0;k<3;k++)d.push(fill(()=>words.length&&R()<.6?pick(words):group(2+Math.floor(R()*3))));
+    return d;
+  }
+  if(les.mode==='shift'){const cap=w=>w[0].toUpperCase()+w.slice(1);return Array.from({length:5},(_,k)=>fill(()=>k<2?pick(NAMES):(R()<.5?pick(NAMES):cap(pick(WORDS)))))}
+  if(les.mode==='words')return Array.from({length:5},()=>fill(()=>pick(WORDS)));
+  if(les.mode==='sentences')return shuffle(SENTENCES).slice(0,5);
+  if(les.mode==='numbers')return [fill(()=>pick(['1','2','3','4','5'])+pick(['1','2','3','4','5'])),fill(()=>pick(['6','7','8','9','0'])+pick(['6','7','8','9','0'])),...shuffle(NUMBERS).slice(0,3).map(()=>fill(()=>pick(NUMBERS)))];
+  return Array.from({length:5},()=>fill(()=>pick(ITWORDS)));
+}
+
+/* ---------- text ---------- */
+const UI={
+  en:{back:'IT class dashboard',title:'Typing practice',lessons:'Lessons',restart:'Start again',phone:'Typing practice needs a real keyboard. Please use a laptop or computer.',hint:'Put your fingers on the home row and start typing',wpm:'words per minute',acc:'accuracy',practise:'Keys to practise',again:'Try again',nextL:'Next lesson',lesson:n=>`Lesson ${n} of ${LESSONS.length}`,drill:(a,b)=>`Line ${a} of ${b}`,live:(w,a)=>`${w} wpm · ${a}% correct`,next:'Next',passT:'Lesson passed!',passN:'Great work. You can go on to the next lesson.',failT:'Almost there',failN:a=>`You need 90% accuracy to pass. You got ${a}%. Slow down and try again.`,none:'No mistakes!',fingers:{p:'little finger',r:'ring finger',m:'middle finger',i:'index finger',h:'thumb'},left:'left hand',right:'right hand',space:'space'},
+  km:{back:'ផ្ទាំងថ្នាក់រៀន IT',title:'ហាត់វាយអក្សរ',lessons:'មេរៀន',restart:'ចាប់ផ្តើមម្តងទៀត',phone:'ការហាត់វាយអក្សរត្រូវការក្តារចុចពិត។ សូមប្រើកុំព្យូទ័រយួរដៃ ឬកុំព្យូទ័រ។',hint:'ដាក់ម្រាមដៃលើជួរដើម ហើយចាប់ផ្តើមវាយ',wpm:'ពាក្យក្នុងមួយនាទី',acc:'ភាពត្រឹមត្រូវ',practise:'គ្រាប់ចុចដែលត្រូវហាត់',again:'សាកម្តងទៀត',nextL:'មេរៀនបន្ទាប់',lesson:n=>`មេរៀនទី ${n} ក្នុងចំណោម ${LESSONS.length}`,drill:(a,b)=>`បន្ទាត់ ${a} ក្នុងចំណោម ${b}`,live:(w,a)=>`${w} ពាក្យ/នាទី · ត្រូវ ${a}%`,next:'បន្ទាប់',passT:'ជាប់មេរៀន!',passN:'ល្អណាស់។ អ្នកអាចបន្តទៅមេរៀនបន្ទាប់។',failT:'ជិតដល់ហើយ',failN:a=>`ត្រូវការភាពត្រឹមត្រូវ 90% ដើម្បីជាប់។ អ្នកទទួលបាន ${a}%។ វាយយឺតៗ ហើយសាកម្តងទៀត។`,none:'គ្មានកំហុស!',fingers:{p:'ម្រាមកូន',r:'ម្រាមនាង',m:'ម្រាមកណ្តាល',i:'ម្រាមចង្អុល',h:'មេដៃ'},left:'ដៃឆ្វេង',right:'ដៃស្តាំ',space:'space'}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='en',prog={};
+try{const l=localStorage.getItem('tp-lang');if(UI[l])lang=l;prog=JSON.parse(localStorage.getItem('tp-progress')||'{}')||{}}catch(e){}
+const T=()=>UI[lang],km=()=>lang==='km';
+const saveProg=()=>{try{localStorage.setItem('tp-progress',JSON.stringify(prog))}catch(e){}};
+
+/* ---------- keyboard + hands ---------- */
+const keyEls={};
+$('kb').innerHTML=ROWS.map(r=>`<div class="kr">${r.map(([lab,id,w])=>{
+  const k=id||lab,f=fingerOf[k]||(k.startsWith('space')?'th':'th');
+  const txt=lab.length===1&&/[a-z]/.test(lab)?lab.toUpperCase():lab;
+  return `<div class="k${txt.length>2?' sm':''}${k==='f'||k==='j'?' bump':''}" data-k="${esc(k)}" style="--w:${w||1};--f:${colorOf(f)}">${esc(txt)}</div>`}).join('')}</div>`).join('');
+$('kb').querySelectorAll('.k').forEach(el=>keyEls[el.dataset.k]=el);
+
+const HAND=[['p',20,70],['r',58,92],['m',96,102],['i',134,92]];
+function handSVG(){
+  const one=(side,x0,flip)=>{
+    const g=HAND.map(([f,x,h])=>`<rect class="fg" data-f="${side}${f}" x="${x}" y="${110-h}" width="32" height="${h+20}" rx="16" fill="${colorOf(side+f)}"/>`).join('');
+    return `<g transform="translate(${x0},0)${flip?' translate(210,0) scale(-1,1)':''}"><rect class="fg" data-f="th-${side}" x="150" y="78" width="32" height="80" rx="16" fill="var(--thumb)" transform="rotate(38 166 158)"/>${g}<rect x="18" y="104" width="150" height="74" rx="30" style="fill:light-dark(#f1e3d3,#3a3128)" stroke="currentColor" stroke-opacity=".25"/></g>`;
+  };
+  $('hands').innerHTML=one('l',20,false)+one('r',310,true)+`<text x="115" y="200" text-anchor="middle" id="hl"></text><text x="425" y="200" text-anchor="middle" id="hr"></text>`;
+}
+handSVG();
+function legend(){$('legend').innerHTML=['p','r','m','i','h'].map(f=>`<span><i style="--c:${COLOR[f]}"></i>${esc(T().fingers[f])}</span>`).join('')}
+
+/* ---------- typing state ---------- */
+let cur=0,drills=[],d=0,i=0,lineMiss=new Set(),wrongNow=false,st=null,running=false,finished=false;
+const fresh=()=>({start:0,end:0,chars:0,first:0,miss:{}});
+
+function nextRecommended(){const k=LESSONS.findIndex(l=>!(prog[l.id]&&prog[l.id].passed));return k<0?LESSONS.length-1:k}
+function loadLesson(n,keepFocus){
+  cur=n;drills=makeDrills(n,Date.now()&0xffffffff);d=0;i=0;lineMiss=new Set();wrongNow=false;st=fresh();running=false;finished=false;
+  $('res').hidden=true;$('strip').hidden=false;$('hint').hidden=false;
+  try{location.hash=LESSONS[n].id}catch(e){}
+  renderAll();if(!keepFocus)$('strip').focus({preventScroll:true});
+}
+function renderRail(){
+  const nx=nextRecommended();
+  $('rail').innerHTML=LESSONS.map((l,j)=>{const p=prog[l.id]||{};const cls=[p.passed?'ok':'',j===nx&&!p.passed?'nx':''].join(' ');
+    return `<li><button type="button" data-i="${j}" class="${cls}" aria-current="${j===cur}"><b>${p.passed?'✓':j+1}</b><span>${esc(km()?l.km:l.en)}</span><small>${p.passed?esc(p.wpm+' wpm'):j===nx?esc(T().next):''}</small></button></li>`}).join('');
+}
+function renderLine(){
+  const line=drills[d];
+  $('line').innerHTML=[...line].map((c,k)=>{
+    const cls=k<i?(lineMiss.has(k)?'done miss':'done'):k===i?'cur'+(wrongNow?' wrong':''):'';
+    return `<span class="${cls}">${c===' '&&k===i?'&nbsp;':esc(c)}</span>`}).join('');
+  $('nextline').textContent=drills[d+1]||'';
+  const total=drills.reduce((a,s)=>a+s.length,0),doneN=drills.slice(0,d).reduce((a,s)=>a+s.length,0)+i;
+  $('bar').style.width=(doneN/total*100)+'%';
+  $('drill').textContent=T().drill(d+1,drills.length);
+  $('live').textContent=st.chars?T().live(wpm(),acc()):'';
+  highlight();
+}
+function highlight(){
+  Object.values(keyEls).forEach(el=>el.classList.remove('go','dim'));
+  document.querySelectorAll('#hands .fg').forEach(el=>el.classList.remove('on'));
+  if(finished){$('hl').textContent='';$('hr').textContent='';return}
+  const ch=drills[d][i],base=baseOf(ch),f=fingerOf[base]||'th';
+  const lesKeys=LESSONS[cur].mode==='keys'?allowedFor(cur):null;
+  if(lesKeys)Object.entries(keyEls).forEach(([k,el])=>{if(k.length===1&&k!==' '&&!lesKeys.includes(k))el.classList.add('dim')});
+  const ke=keyEls[base];if(ke){ke.classList.add('go');ke.classList.remove('dim')}
+  let fs=[f];
+  if(needsShift(ch)){const s=f[0]==='l'?'rshift':'lshift';keyEls[s].classList.add('go');keyEls[s].classList.remove('dim');fs.push(f[0]==='l'?'rp':'lp')}
+  fs.forEach(x=>{if(x==='th'){document.querySelectorAll('#hands [data-f^=th]').forEach(el=>el.classList.add('on'))}else{const el=document.querySelector(`#hands [data-f="${x}"]`);if(el)el.classList.add('on')}});
+  const name=x=>x==='th'?T().fingers.h:T().fingers[x[1]];
+  const left=fs.filter(x=>x[0]==='l').map(name),right=fs.filter(x=>x[0]==='r').map(name);
+  if(f==='th'){$('hl').textContent=T().fingers.h;$('hr').textContent=T().fingers.h}
+  else{$('hl').textContent=left.join(' + ');$('hr').textContent=right.join(' + ')}
+}
+const minutes=()=>Math.max((((st.end||performance.now())-st.start)/60000),1/600);
+const wpm=()=>st.start?Math.round(st.chars/5/minutes()):0;
+const acc=()=>st.chars?Math.round(st.first/st.chars*100):100;
+
+function press(k,bad){const el=keyEls[k];if(!el)return;el.classList.add(bad?'bad':'hit');setTimeout(()=>el.classList.remove('hit','bad'),bad?260:110)}
+
+function onKey(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||finished)return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+  if(e.key.length!==1)return;
+  if(t&&t.closest&&t.closest('button,a')&&document.activeElement!==$('strip'))return;
+  e.preventDefault();
+  if(!running){running=true;st.start=performance.now();$('hint').hidden=true}
+  const want=drills[d][i];
+  if(e.key===want){
+    press(baseOf(e.key));
+    st.chars++;if(!lineMiss.has(i))st.first++;
+    i++;wrongNow=false;
+    if(i>=drills[d].length){d++;i=0;lineMiss=new Set();if(d>=drills.length)return finish()}
+  }else{
+    press(baseOf(e.key),true);
+    if(!lineMiss.has(i)){lineMiss.add(i);st.miss[want]=(st.miss[want]||0)+1}
+    wrongNow=true;
+  }
+  renderLine();
+}
+function finish(){
+  finished=true;st.end=performance.now();
+  const w=wpm(),a=acc(),pass=a>=90,l=LESSONS[cur],p=prog[l.id]||{};
+  prog[l.id]={passed:!!(p.passed||pass),wpm:Math.max(p.wpm||0,w),acc:Math.max(p.acc||0,a)};
+  saveProg();
+  d=drills.length-1;i=drills[d].length;
+  $('strip').hidden=true;$('res').hidden=false;
+  $('rtitle').textContent=pass?T().passT:T().failT;
+  $('rnote').textContent=pass?T().passN:T().failN(a);
+  $('rwpm').textContent=w;$('racc').textContent=a+'%';
+  const top=Object.entries(st.miss).sort((x,y)=>y[1]-x[1]).slice(0,3);
+  $('rkeys').innerHTML=top.length?top.map(([c])=>`<kbd>${c===' '?esc(T().space):esc(c)}</kbd>`).join(''):`<span>${esc(T().none)}</span>`;
+  $('nextLesson').hidden=cur>=LESSONS.length-1;
+  $('nextLesson').className=pass?'btn pri':'btn';$('again').className=pass?'btn':'btn pri';
+  renderRail();highlight();(pass&&cur<LESSONS.length-1?$('nextLesson'):$('again')).focus();
+}
+function renderAll(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=T()[el.dataset.t];if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  document.title=T().title;
+  const l=LESSONS[cur];
+  $('lnum').textContent=T().lesson(cur+1);$('ltitle').textContent=km()?l.km:l.en;$('ltip').textContent=km()?l.tkm:l.ten;
+  renderRail();legend();
+  if(!finished)renderLine();
+}
+
+addEventListener('keydown',onKey);
+$('strip').addEventListener('click',()=>$('strip').focus());
+$('rail').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)loadLesson(+b.dataset.i)});
+$('restart').addEventListener('click',()=>loadLesson(cur));
+$('again').addEventListener('click',()=>loadLesson(cur));
+$('nextLesson').addEventListener('click',()=>loadLesson(Math.min(cur+1,LESSONS.length-1)));
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('tp-lang',lang)}catch(err){}renderAll();if(finished){const a=acc();$('rtitle').textContent=a>=90?T().passT:T().failT;$('rnote').textContent=a>=90?T().passN:T().failN(a)}});
+const fromHash=LESSONS.findIndex(l=>'#'+l.id===location.hash);
+loadLesson(fromHash>=0?fromHash:nextRecommended(),true);
+}
+</script>
+</body>
+</html>

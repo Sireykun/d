@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML lessons</title>
+<meta name="claude:search" content="Eight beginner HTML lessons for an IT class: page structure, headings and text, links and images, lists, tables, forms, page layout tags and a profile page project. Each lesson has a short explanation in English or Khmer, HTML code beside a live browser preview that updates as students edit, and a practice task with a solution. Like an interactive HTML tutorial or coding textbook.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#0b1019;--bg:light-dark(#f6f7f9,#0e131d);--card:light-dark(#ffffff,#151b27);--ink:light-dark(#0f1422,#eef1f6);--muted:light-dark(#5d6576,#98a2b3);--line:light-dark(#e3e6ec,#232b3a);--em:#00a86b;--em2:#2fd39a;--em-ink:light-dark(#007a4d,#3fd69a);--code:#0b1019;--pink:light-dark(#eef1f5,#1c2433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Geist","Kantumruy Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+:lang(km) body{font-family:"Kantumruy Pro","Geist",sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--em2);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:light-dark(#c9cfd9,#38445a);box-shadow:0 10px 24px -14px rgba(15,20,34,.35)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;background:radial-gradient(55% 90% at 85% 0%,rgba(0,168,107,.28),transparent 70%),radial-gradient(40% 80% at 0% 100%,rgba(90,110,160,.2),transparent 70%),var(--night);color:#eef1f6;overflow:hidden}
+.top .in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top a.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#aab3c2;text-decoration:none;font-size:15px;transition:color .2s}
+.top a.back:hover{color:#fff}
+.top a.back i{width:24px;height:24px;border-radius:7px;background:linear-gradient(180deg,#2fd39a,#00a86b);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #00744a}
+.top .sp{flex:1}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.lang button{min-height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#aab3c2;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b1019}
+.hero{max-width:1240px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end}
+.hero h1{margin:0;font-size:clamp(36px,5vw,60px);line-height:1.02;font-weight:600;letter-spacing:-.04em;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+:lang(km) .hero h1{letter-spacing:0;line-height:1.3}
+.hero p{margin:0;max-width:52ch;font-size:16.5px;color:#a3adbd;animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.bar{flex-basis:100%;display:flex;align-items:center;gap:14px;font-size:14px;color:#aab3c2}
+.bar div{flex:1;max-width:360px;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00a86b,#2fd39a);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(47,211,154,.6)}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="back" href="../" ><i></i><span data-t="back">IT class dashboard</span></a>
+    <span class="sp"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="en" aria-pressed="true">English</button>
+      <button type="button" data-l="km" aria-pressed="false" lang="km">ខ្មែរ</button>
+    </div>
+  </div>
+  <div class="hero">
+    <h1 id="h1">HTML lessons</h1>
+    <p id="intro"></p>
+    <div class="bar"><span id="prog"></span><div><i id="progBar"></i></div></div>
+  </div>
+</header>
+
+<style>
+.layout{max-width:1240px;margin:0 auto;padding:36px 24px 72px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start}
+nav.list{position:sticky;top:20px;display:flex;flex-direction:column;gap:2px}
+nav.list a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border-radius:12px;text-decoration:none;font-weight:500;font-size:14.5px;line-height:1.3;color:var(--muted);transition:background .2s,color .2s}
+nav.list a:hover{background:var(--card);color:var(--ink)}
+nav.list a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(15,20,34,.06),0 0 0 1px var(--line)}
+nav.list b{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:500 12.5px "Geist Mono",monospace;color:#dfe5ee;background:linear-gradient(155deg,#2a3346,#151b27);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #090c13}
+nav.list a.done b{background:linear-gradient(155deg,#3be3a7,#00945d);color:#04130d;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #004d30}
+@media(max-width:860px){.layout{grid-template-columns:1fr;gap:20px;padding-top:20px}nav.list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}nav.list a{flex:none}nav.list span{display:none}}
+</style>
+<div class="layout">
+  <nav class="list" id="nav" aria-label="Lessons"></nav>
+
+<style>
+article.in{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+article h2{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 16px;font-weight:600;letter-spacing:-.035em}
+:lang(km) article h2{letter-spacing:0;line-height:1.35}
+.num{font-size:14px;font-weight:500;color:var(--em-ink)}
+.idea{font-size:17px;max-width:72ch;margin:0 0 8px;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,20,34,.04);position:relative}
+.idea::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(#2fd39a,#00a86b)}
+.idea p{margin:0 0 8px}.idea p:last-child{margin:0}
+.idea ul{margin:4px 0 8px;padding-left:22px}
+.idea code,.task code{font:500 .92em "Geist Mono",monospace;background:var(--pink);padding:1px 6px;border-radius:6px}
+h3{font-size:18px;font-weight:600;margin:36px 0 12px;letter-spacing:-.01em}
+.ex{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid light-dark(#dfe3ea,#232b3a);box-shadow:0 24px 48px -28px rgba(15,20,34,.35);background:var(--card)}
+.pane{display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;font:500 13px "Geist Mono",monospace;min-height:48px}
+.ph span{flex:1}
+.code .ph span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fd39a;margin-right:10px;box-shadow:0 0 8px #2fd39a;vertical-align:1px}
+.ph button{min-height:32px;padding:0 12px;border-radius:999px;font:500 13px "Geist","Kantumruy Pro",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.code .ph{background:#0b1019;color:#aab3c2;border-bottom:1px solid #1c2433}
+.code .ph button{background:rgba(255,255,255,.06);color:#dfe5ee;border:1px solid rgba(255,255,255,.12)}
+.code .ph button:hover{background:rgba(255,255,255,.14)}
+.code .ph button.run{background:#fff;border-color:#fff;color:#0b1019}
+.code .sub{padding:6px 16px;background:#0e1420;color:#7f8a9c;font:500 12px "Geist Mono",monospace;border-top:1px solid #1c2433}
+.out .ph{background:var(--card);color:var(--muted);border-bottom:1px solid var(--line)}
+pre,textarea.ed{margin:0;padding:16px;font:14px/1.7 "Geist Mono",monospace;overflow-x:auto;tab-size:4;white-space:pre}
+.code pre,textarea.ed{background:var(--code);color:#dfe5ee}.code>pre:last-child,.code>textarea:last-child{flex:1}
+textarea.ed{width:100%;border:0;resize:vertical;min-height:120px;outline-offset:-3px}
+.out pre{background:var(--card);color:var(--ink);flex:1}
+.out .typed{color:var(--em-ink);font-weight:500}
+.out .err{color:#e0335e}
+.prev{flex:1;background:#fff;color:#000;padding:0;min-height:140px;overflow:auto}
+.inbox{padding:10px 16px;background:var(--card);color:var(--muted);border-bottom:1px solid var(--line);font-size:13px}
+.inbox textarea{width:100%;min-height:56px;font:14px "Geist Mono",monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);margin-top:6px}
+.k{color:#ff8fb3}.s{color:#f6d38a}.n{color:#8ec9ff}.c{color:#5f6c80;font-style:italic}.f{color:#7ee6bd}.tg{color:#ff8fb3}.at{color:#f6d38a}.sl{color:#c6b6ff;font-weight:500}.pr{color:#8ec9ff}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;background:var(--card);box-shadow:0 20px 40px -28px rgba(15,20,34,.35)}
+.cmp figcaption{padding:12px 16px;font-weight:600;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.cmp .bad figcaption{color:#e0335e}
+.cmp .good figcaption{color:var(--em-ink)}
+.cmp figcaption small{font-weight:400;color:var(--muted)}
+.cmp details{grid-column:1/-1}
+.fig{border-radius:18px;border:1px solid var(--line);background:#fff;padding:18px;color:#0b0b0b;box-shadow:0 20px 40px -30px rgba(15,20,34,.3)}
+.fig svg{display:block;width:100%;height:auto;max-height:460px}
+.fig p{margin:10px 4px 0;font-size:14px;color:#5d6576}
+.quiz{margin-top:36px;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.quiz h3{margin-top:0}
+.q{margin-bottom:20px}.q:last-child{margin-bottom:0}
+.q p{margin:0 0 10px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;cursor:pointer;text-align:start;transition:border-color .2s,transform .2s}
+.opts button:hover{border-color:var(--em);transform:translateY(-1px)}
+.opts button.right{background:linear-gradient(155deg,#3be3a7,#00945d);border-color:transparent;color:#04130d;font-weight:500}
+.opts button.wrong{border-color:#e0335e;color:#e0335e;animation:nope .3s}
+@keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{margin-top:8px;font-size:14px;min-height:1.4em;color:var(--muted)}
+.task{margin-top:24px;padding:24px;border-radius:20px;background:var(--night);color:#eef1f6;position:relative;overflow:hidden}
+.task::before{content:"";position:absolute;inset:-40% -20% auto 50%;height:140%;background:radial-gradient(closest-side,rgba(0,168,107,.28),transparent);pointer-events:none}
+.task h3{margin-top:0;position:relative}
+.task p{margin:0 0 14px;max-width:70ch;color:#c3cad6;position:relative}
+.task code{background:rgba(255,255,255,.1)}
+.task details{position:relative}
+.task details summary{color:#2fd39a}
+details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;color:var(--em-ink)}
+details .ex{margin-top:8px}
+.nextrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;align-items:center}
+.nextrow .sp{flex:1}
+@media(max-width:760px){.ex,.cmp{grid-template-columns:1fr}}
+</style>
+  <article id="lesson" aria-live="polite"></article>
+</div>
+
+<script>
+{
+const META={"key": "html", "title_en": "HTML lessons", "title_km": "មេរៀន HTML", "intro_en": "8 lessons on building web pages. Each example shows the HTML code beside the result in the browser. Press Try it to edit the code and watch the page change.", "intro_km": "មេរៀន 8 អំពីការបង្កើតគេហទំព័រ។ ឧទាហរណ៍នីមួយៗបង្ហាញកូដ HTML ក្បែរលទ្ធផលក្នុងកម្មវិធីរុករក។ ចុច សាកល្បង ដើម្បីកែកូដ ហើយមើលទំព័រផ្លាស់ប្តូរ។"};
+const LESSONS=[{"id": "structure", "t_en": "Page structure", "t_km": "រចនាសម្ព័ន្ធទំព័រ", "x_en": "HTML builds the content of a web page with **tags** like `<h1>` and `<p>`. Most tags open and close: `<p>` … `<\/p>`.\n\nEvery page has the same skeleton:\n- `<!DOCTYPE html>` says this is an HTML page\n- `<head>` holds information such as the `<title>` shown on the browser tab\n- `<body>` holds everything you see on the page", "x_km": "HTML បង្កើតខ្លឹមសារនៃគេហទំព័រដោយប្រើ **ស្លាក (tag)** ដូចជា `<h1>` និង `<p>`។ ស្លាកភាគច្រើនមានបើក និងបិទ៖ `<p>` … `<\/p>`។\n\nទំព័រនីមួយៗមានគ្រោងដូចគ្នា៖\n- `<!DOCTYPE html>` ប្រាប់ថានេះជាទំព័រ HTML\n- `<head>` ផ្ទុកព័ត៌មាន ដូចជា `<title>` ដែលបង្ហាញលើផ្ទាំងកម្មវិធីរុករក\n- `<body>` ផ្ទុកអ្វីៗទាំងអស់ដែលអ្នកឃើញលើទំព័រ", "blocks": [{"type": "web", "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>My first page<\/title>\n<\/head>\n<body>\n  <h1>Hello, world!<\/h1>\n  <p>This is my first web page.<\/p>\n<\/body>\n<\/html>"}, {"type": "web", "html": "<body>\n  <h1>My school<\/h1>\n  <p>We study IT, English and Maths.<\/p>\n  <p>Our class has 30 students.<\/p>\n<\/body>"}], "task_en": "Make a page with the title \"About me\", a heading with your name and one paragraph about your hobby.", "task_km": "បង្កើតទំព័រដែលមានចំណងជើង \"About me\" ចំណងជើងធំជាមួយឈ្មោះរបស់អ្នក និងកថាខណ្ឌមួយអំពីចំណង់ចំណូលចិត្តរបស់អ្នក។", "solution": {"type": "web", "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>About me<\/title>\n<\/head>\n<body>\n  <h1>Sokha<\/h1>\n  <p>I like playing football and drawing.<\/p>\n<\/body>\n<\/html>"}}, {"id": "text", "t_en": "Headings and text", "t_km": "ចំណងជើង និងអត្ថបទ", "x_en": "Headings go from `<h1>` (biggest, most important) to `<h6>` (smallest). Use one `<h1>` per page.\n\n- `<p>` is a paragraph\n- `<br>` makes a new line (it has no closing tag)\n- `<strong>` makes important text bold\n- `<em>` makes text italic for emphasis", "x_km": "ចំណងជើងមានពី `<h1>` (ធំបំផុត សំខាន់បំផុត) ដល់ `<h6>` (តូចបំផុត)។ ប្រើ `<h1>` តែមួយក្នុងមួយទំព័រ។\n\n- `<p>` ជាកថាខណ្ឌ\n- `<br>` ចុះបន្ទាត់ថ្មី (គ្មានស្លាកបិទ)\n- `<strong>` ធ្វើឱ្យអក្សរសំខាន់ដិត\n- `<em>` ធ្វើឱ្យអក្សរទ្រេត ដើម្បីសង្កត់ធ្ងន់", "blocks": [{"type": "web", "html": "<h1>Heading 1<\/h1>\n<h2>Heading 2<\/h2>\n<h3>Heading 3<\/h3>\n<h4>Heading 4<\/h4>\n<p>Normal paragraph text.<\/p>"}, {"type": "web", "html": "<p>Class starts at <strong>7:00 am<\/strong>.<\/p>\n<p>Please <em>do not<\/em> be late.<\/p>\n<p>Phnom Penh<br>Cambodia<\/p>"}], "task_en": "Write a short news story: an <h1> headline, an <h2> sub-heading and two paragraphs. Make one important word bold.", "task_km": "សរសេររឿងព័ត៌មានខ្លីមួយ៖ ចំណងជើង <h1> ចំណងជើងរង <h2> និងកថាខណ្ឌពីរ។ ធ្វើឱ្យពាក្យសំខាន់មួយដិត។", "solution": {"type": "web", "html": "<h1>School Sports Day<\/h1>\n<h2>Class 10A wins football<\/h2>\n<p>On Friday, our school held its sports day.<\/p>\n<p>Class 10A won the <strong>football<\/strong> final 3–1.<\/p>"}}, {"id": "links", "t_en": "Links and images", "t_km": "តំណ និងរូបភាព", "x_en": "Tags can have **attributes**: extra settings written inside the opening tag, like `name=\"value\"`.\n\n- `<a href=\"...\">` makes a link. `href` is the address it opens.\n- `<img src=\"...\" alt=\"...\">` shows a picture. `src` is the image file, `alt` describes it for people who cannot see it. `<img>` has no closing tag.\n\nIn this preview, every image shows a sample picture.", "x_km": "ស្លាកអាចមាន **attribute**៖ ការកំណត់បន្ថែមដែលសរសេរក្នុងស្លាកបើក ដូចជា `name=\"value\"`។\n\n- `<a href=\"...\">` បង្កើតតំណ។ `href` ជាអាសយដ្ឋានដែលវាបើក។\n- `<img src=\"...\" alt=\"...\">` បង្ហាញរូបភាព។ `src` ជាឯកសាររូបភាព `alt` ពិពណ៌នារូបសម្រាប់អ្នកដែលមើលមិនឃើញ។ `<img>` គ្មានស្លាកបិទ។\n\nនៅក្នុងការមើលជាមុននេះ រូបភាពទាំងអស់បង្ហាញជារូបគំរូ។", "blocks": [{"type": "web", "html": "<p>Search on <a href=\"https://www.google.com\">Google<\/a>.<\/p>\n<p>Learn more on <a href=\"https://developer.mozilla.org\">MDN Web Docs<\/a>.<\/p>"}, {"type": "web", "html": "<h2>Angkor Wat<\/h2>\n<img src=\"angkor.jpg\" alt=\"Angkor Wat at sunrise\" width=\"240\">\n<p>A famous temple in Siem Reap.<\/p>", "h": 260}], "task_en": "Make a card for your favourite place: a heading, a picture with alt text, and a link to learn more.", "task_km": "បង្កើតកាតសម្រាប់កន្លែងដែលអ្នកចូលចិត្ត៖ ចំណងជើង រូបភាពមាន alt និងតំណដើម្បីស្វែងយល់បន្ថែម។", "solution": {"type": "web", "html": "<h2>Kep beach<\/h2>\n<img src=\"kep.jpg\" alt=\"Kep beach with boats\" width=\"240\">\n<p><a href=\"https://en.wikipedia.org/wiki/Kep_province\">Read more about Kep<\/a><\/p>", "h": 260}}, {"id": "lists", "t_en": "Lists", "t_km": "បញ្ជី", "x_en": "- `<ul>` is a bullet list (unordered)\n- `<ol>` is a numbered list (ordered)\n- each item inside is an `<li>` (list item)\n\nYou can put a list inside another list item to make a sub-list.", "x_km": "- `<ul>` ជាបញ្ជីមានចំណុច (មិនមានលំដាប់)\n- `<ol>` ជាបញ្ជីមានលេខ (មានលំដាប់)\n- ធាតុនីមួយៗខាងក្នុងគឺ `<li>`\n\nអ្នកអាចដាក់បញ្ជីមួយនៅក្នុងធាតុបញ្ជីមួយទៀត ដើម្បីបង្កើតបញ្ជីរង។", "blocks": [{"type": "web", "html": "<h3>Shopping list<\/h3>\n<ul>\n  <li>Rice<\/li>\n  <li>Eggs<\/li>\n  <li>Mango<\/li>\n<\/ul>"}, {"type": "web", "html": "<h3>How to make tea<\/h3>\n<ol>\n  <li>Boil water<\/li>\n  <li>Put tea in a cup<\/li>\n  <li>Pour the water\n    <ul>\n      <li>Wait 3 minutes<\/li>\n    <\/ul>\n  <\/li>\n  <li>Enjoy<\/li>\n<\/ol>"}], "task_en": "Make a numbered list of your top 3 films, and a bullet list of 4 things in your school bag.", "task_km": "បង្កើតបញ្ជីមានលេខនៃភាពយន្តល្អបំផុត 3 របស់អ្នក និងបញ្ជីមានចំណុចនៃរបស់ 4 ក្នុងកាបូបសាលារបស់អ្នក។", "solution": {"type": "web", "html": "<h3>My top films<\/h3>\n<ol>\n  <li>Coco<\/li>\n  <li>Up<\/li>\n  <li>Moana<\/li>\n<\/ol>\n<h3>In my bag<\/h3>\n<ul>\n  <li>Notebook<\/li>\n  <li>Pen<\/li>\n  <li>Water bottle<\/li>\n  <li>Laptop<\/li>\n<\/ul>"}}, {"id": "tables", "t_en": "Tables", "t_km": "តារាង", "x_en": "Tables show data in rows and columns.\n\n- `<table>` holds the whole table\n- `<tr>` is one row\n- `<th>` is a heading cell (bold)\n- `<td>` is a normal data cell\n\nThe `border` attribute draws lines so you can see the cells.", "x_km": "តារាងបង្ហាញទិន្នន័យជាជួរដេក និងជួរឈរ។\n\n- `<table>` ផ្ទុកតារាងទាំងមូល\n- `<tr>` ជាជួរដេកមួយ\n- `<th>` ជាក្រឡាចំណងជើង (ដិត)\n- `<td>` ជាក្រឡាទិន្នន័យធម្មតា\n\nattribute `border` គូរបន្ទាត់ ដើម្បីឱ្យឃើញក្រឡា។", "blocks": [{"type": "web", "html": "<table border=\"1\">\n  <tr>\n    <th>Name<\/th>\n    <th>Score<\/th>\n  <\/tr>\n  <tr>\n    <td>Dara<\/td>\n    <td>85<\/td>\n  <\/tr>\n  <tr>\n    <td>Sokha<\/td>\n    <td>92<\/td>\n  <\/tr>\n<\/table>"}, {"type": "web", "html": "<table border=\"1\" cellpadding=\"8\">\n  <tr>\n    <th>Day<\/th>\n    <th>Morning<\/th>\n    <th>Afternoon<\/th>\n  <\/tr>\n  <tr>\n    <td>Monday<\/td>\n    <td>IT<\/td>\n    <td>English<\/td>\n  <\/tr>\n  <tr>\n    <td>Tuesday<\/td>\n    <td>Maths<\/td>\n    <td>Khmer<\/td>\n  <\/tr>\n<\/table>"}], "task_en": "Make a price table with 3 drinks: columns Drink and Price (riel).", "task_km": "បង្កើតតារាងតម្លៃភេសជ្ជៈ 3៖ ជួរឈរ Drink និង Price (riel)។", "solution": {"type": "web", "html": "<table border=\"1\" cellpadding=\"6\">\n  <tr>\n    <th>Drink<\/th>\n    <th>Price (riel)<\/th>\n  <\/tr>\n  <tr>\n    <td>Iced coffee<\/td>\n    <td>5000<\/td>\n  <\/tr>\n  <tr>\n    <td>Green tea<\/td>\n    <td>3000<\/td>\n  <\/tr>\n  <tr>\n    <td>Sugarcane juice<\/td>\n    <td>2000<\/td>\n  <\/tr>\n<\/table>"}}, {"id": "forms", "t_en": "Forms", "t_km": "ទម្រង់ (Form)", "x_en": "Forms collect information from the user.\n\n- `<input>` is a box to type in. Its `type` changes it: `text`, `email`, `password`, `number`, `checkbox`, `radio`\n- `<label>` is the name of a box. Its `for` matches the input's `id`, so clicking the label selects the box\n- `<select>` with `<option>` makes a drop-down\n- `<button>` sends the form\n\nIn this preview the form does not send anything.", "x_km": "Form ប្រមូលព័ត៌មានពីអ្នកប្រើ។\n\n- `<input>` ជាប្រអប់សម្រាប់វាយ។ `type` របស់វាប្តូរប្រភេទ៖ `text`, `email`, `password`, `number`, `checkbox`, `radio`\n- `<label>` ជាឈ្មោះប្រអប់។ `for` របស់វាត្រូវនឹង `id` របស់ input ដូច្នេះចុចលើ label ជ្រើសប្រអប់\n- `<select>` ជាមួយ `<option>` បង្កើតបញ្ជីទម្លាក់ចុះ\n- `<button>` ផ្ញើ form\n\nក្នុងការមើលជាមុននេះ form មិនផ្ញើអ្វីទេ។", "blocks": [{"type": "web", "html": "<form>\n  <label for=\"name\">Name:<\/label>\n  <input type=\"text\" id=\"name\" placeholder=\"Your name\">\n  <br><br>\n  <label for=\"email\">Email:<\/label>\n  <input type=\"email\" id=\"email\">\n  <br><br>\n  <button type=\"submit\">Sign up<\/button>\n<\/form>"}, {"type": "web", "html": "<form>\n  <p>Your class:<\/p>\n  <select>\n    <option>10A<\/option>\n    <option>10B<\/option>\n    <option>11A<\/option>\n  <\/select>\n  <p>Favourite subject:<\/p>\n  <input type=\"radio\" name=\"sub\" id=\"it\"> <label for=\"it\">IT<\/label>\n  <input type=\"radio\" name=\"sub\" id=\"en\"> <label for=\"en\">English<\/label>\n  <p><input type=\"checkbox\" id=\"ok\"> <label for=\"ok\">I agree<\/label><\/p>\n<\/form>", "h": 230}], "task_en": "Make a login form with a username box, a password box and a Log in button.", "task_km": "បង្កើត form ចូលប្រើ ដែលមានប្រអប់ឈ្មោះអ្នកប្រើ ប្រអប់ពាក្យសម្ងាត់ និងប៊ូតុង Log in។", "solution": {"type": "web", "html": "<form>\n  <label for=\"user\">Username:<\/label>\n  <input type=\"text\" id=\"user\">\n  <br><br>\n  <label for=\"pass\">Password:<\/label>\n  <input type=\"password\" id=\"pass\">\n  <br><br>\n  <button type=\"submit\">Log in<\/button>\n<\/form>"}}, {"id": "layout", "t_en": "Page layout tags", "t_km": "ស្លាកប្លង់ទំព័រ", "x_en": "Some tags have no look of their own. They group content and say what each part of the page is:\n\n- `<header>` top of the page, `<nav>` menu links, `<main>` the main content, `<footer>` bottom of the page\n- `<section>` a part of the page, `<article>` one story or post\n- `<div>` is a general box, `<span>` marks a few words inside text\n\nThese names help search engines and screen readers. CSS then gives them colour and position.", "x_km": "ស្លាកខ្លះមិនមានរូបរាងផ្ទាល់ខ្លួនទេ។ វាដាក់ខ្លឹមសារជាក្រុម ហើយប្រាប់ថាផ្នែកនីមួយៗនៃទំព័រជាអ្វី៖\n\n- `<header>` ផ្នែកខាងលើ, `<nav>` តំណម៉ឺនុយ, `<main>` ខ្លឹមសារចម្បង, `<footer>` ផ្នែកខាងក្រោម\n- `<section>` ផ្នែកមួយនៃទំព័រ, `<article>` រឿង ឬអត្ថបទមួយ\n- `<div>` ជាប្រអប់ទូទៅ, `<span>` សម្គាល់ពាក្យពីរបីក្នុងអត្ថបទ\n\nឈ្មោះទាំងនេះជួយម៉ាស៊ីនស្វែងរក និងកម្មវិធីអានអេក្រង់។ CSS ផ្តល់ពណ៌ និងទីតាំងឱ្យវា។", "blocks": [{"type": "web", "html": "<header>\n  <h1>Green Café<\/h1>\n  <nav>\n    <a href=\"#\">Home<\/a> |\n    <a href=\"#\">Menu<\/a> |\n    <a href=\"#\">Contact<\/a>\n  <\/nav>\n<\/header>\n<main>\n  <section>\n    <h2>Today's special<\/h2>\n    <p>Iced coffee with <span style=\"color:green\">fresh milk<\/span>.<\/p>\n  <\/section>\n<\/main>\n<footer>\n  <p>© 2026 Green Café<\/p>\n<\/footer>", "h": 280}], "task_en": "Build a page skeleton for a school club with header, nav (3 links), main with two sections, and footer.", "task_km": "បង្កើតគ្រោងទំព័រសម្រាប់ក្លឹបសាលា ដែលមាន header, nav (តំណ 3), main ដែលមាន section ពីរ និង footer។", "solution": {"type": "web", "html": "<header>\n  <h1>Robot Club<\/h1>\n  <nav>\n    <a href=\"#\">Home<\/a> |\n    <a href=\"#\">Projects<\/a> |\n    <a href=\"#\">Join<\/a>\n  <\/nav>\n<\/header>\n<main>\n  <section>\n    <h2>About us<\/h2>\n    <p>We build small robots every Saturday.<\/p>\n  <\/section>\n  <section>\n    <h2>Next meeting<\/h2>\n    <p>Saturday, 8:00 am, Room 12.<\/p>\n  <\/section>\n<\/main>\n<footer>\n  <p>Robot Club 2026<\/p>\n<\/footer>", "h": 320}}, {"id": "project", "t_en": "Project: profile page", "t_km": "គម្រោង៖ ទំព័រប្រវត្តិរូប", "x_en": "Put everything together into one page about yourself: a header with your name, a photo, a list of skills, a small table and a contact form.\n\nCopy the code, save it as `index.html` on your computer, and open it in Chrome to see your own web page.", "x_km": "ប្រមូលអ្វីៗទាំងអស់ចូលគ្នាជាទំព័រមួយអំពីខ្លួនអ្នក៖ header មានឈ្មោះ រូបថត បញ្ជីជំនាញ តារាងតូចមួយ និង form ទំនាក់ទំនង។\n\nចម្លងកូដ រក្សាទុកជា `index.html` នៅលើកុំព្យូទ័ររបស់អ្នក ហើយបើកវាក្នុង Chrome ដើម្បីមើលគេហទំព័ររបស់អ្នក។", "blocks": [{"type": "web", "html": "<header>\n  <h1>Sok Dara<\/h1>\n  <p>Student · Phnom Penh<\/p>\n<\/header>\n<main>\n  <img src=\"me.jpg\" alt=\"Photo of Dara\" width=\"160\">\n  <h2>My skills<\/h2>\n  <ul>\n    <li>HTML and CSS<\/li>\n    <li>Python<\/li>\n    <li>Drawing<\/li>\n  <\/ul>\n  <h2>My week<\/h2>\n  <table border=\"1\" cellpadding=\"6\">\n    <tr><th>Day<\/th><th>Activity<\/th><\/tr>\n    <tr><td>Saturday<\/td><td>Coding club<\/td><\/tr>\n    <tr><td>Sunday<\/td><td>Football<\/td><\/tr>\n  <\/table>\n  <h2>Contact me<\/h2>\n  <form>\n    <input type=\"email\" placeholder=\"Your email\">\n    <button>Send<\/button>\n  <\/form>\n<\/main>\n<footer>\n  <p>Made by Dara with HTML<\/p>\n<\/footer>", "h": 520}], "task_en": "Change the example to be about you: your name, your skills, your week and your own photo file name.", "task_km": "ប្តូរឧទាហរណ៍ឱ្យនិយាយអំពីអ្នក៖ ឈ្មោះ ជំនាញ សកម្មភាពប្រចាំសប្តាហ៍ និងឈ្មោះឯកសាររូបថតរបស់អ្នក។"}];
+const UI={
+  en:{back:'IT class dashboard',lesson:'Lesson',example:'Example',code:'Code',result:'Result',preview:'Result in the browser',yours:'Your result',copy:'Copy',copied:'Copied',tryit:'Try it',editing:'Edit the code — the result updates as you type',run:'Run ▶',reset:'Reset',inputs:'What the user types (one answer per line):',practice:'Practice',showSol:'Show the solution',showCode:'Show the code',prev:'← Previous',next:'Next lesson →',done:'Mark as done',isDone:'Done ✓',prog:(d,t)=>`${d} of ${t} lessons done`,loading:'Loading Python… the first run takes a few seconds.',running:'Running…',failed:'Python could not load. Check the internet connection and try again.',noOut:'(no output)',quiz:'Quick check',right:'Correct!',wrong:'Not quite. Try another answer.',bad:'Before',good:'After'},
+  km:{back:'ផ្ទាំងថ្នាក់រៀន IT',lesson:'មេរៀនទី',example:'ឧទាហរណ៍',code:'កូដ',result:'លទ្ធផល',preview:'លទ្ធផលនៅក្នុងកម្មវិធីរុករក',yours:'លទ្ធផលរបស់អ្នក',copy:'ចម្លង',copied:'បានចម្លង',tryit:'សាកល្បង',editing:'កែកូដ — លទ្ធផលប្តូរពេលអ្នកវាយ',run:'ដំណើរការ ▶',reset:'កំណត់ឡើងវិញ',inputs:'អ្វីដែលអ្នកប្រើវាយ (ចម្លើយមួយ ក្នុងមួយបន្ទាត់)៖',practice:'លំហាត់',showSol:'បង្ហាញចម្លើយ',showCode:'បង្ហាញកូដ',prev:'← មុន',next:'មេរៀនបន្ទាប់ →',done:'សម្គាល់ថាបានរៀនរួច',isDone:'រួចរាល់ ✓',prog:(d,t)=>`បានរៀនរួច ${d} ក្នុងចំណោម ${t} មេរៀន`,loading:'កំពុងផ្ទុក Python… ការដំណើរការលើកដំបូងត្រូវការពេលពីរបីវិនាទី។',running:'កំពុងដំណើរការ…',failed:'មិនអាចផ្ទុក Python បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកល្បងម្តងទៀត។',noOut:'(គ្មានលទ្ធផល)',quiz:'សំណួររំលឹក',right:'ត្រឹមត្រូវ!',wrong:'មិនទាន់ត្រូវទេ។ សាកល្បងចម្លើយផ្សេង។',bad:'មុន',good:'ក្រោយ'}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=META.key;
+let lang='en',done={};
+try{const l=localStorage.getItem(K+'-lang');if(UI[l])lang=l;done=JSON.parse(localStorage.getItem(K+'-done')||'{}')||{}}catch(e){}
+const T=()=>UI[lang],km=()=>lang==='km',pick=(o,f)=>km()&&o[f+'_km']?o[f+'_km']:o[f+'_en'];
+const saveDone=()=>{try{localStorage.setItem(K+'-done',JSON.stringify(done))}catch(e){}};
+/* Lesson text is plain text from the data; **word** becomes bold and lines starting "- " become a list */
+const rich=s=>esc(s).split(/\n\n/).map(p=>{
+  let h='',txt=[],li=[];
+  const flushT=()=>{if(txt.length)h+=`<p>${txt.join('<br>')}</p>`;txt=[]},flushL=()=>{if(li.length)h+=`<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;li=[]};
+  p.split('\n').forEach(l=>{if(l.startsWith('- ')){flushT();li.push(l.slice(2))}else{flushL();txt.push(l)}});
+  flushT();flushL();return h;
+}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');
+
+/* ---------- syntax colouring ---------- */
+const KW=new Set('False None True and as break continue def elif else for from if import in is not or return while with pass lambda'.split(' '));
+const FN=new Set('print input int float str len range type sum max min list dict append items upper lower sorted'.split(' '));
+function hlPy(code){
+  return code.replace(/(#.*$)|("[^"\n]*"|'[^'\n]*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b|([^#"'\w]+)/gm,(m,c,s,n,w,o)=>{
+    if(c)return `<span class="c">${esc(c)}</span>`;
+    if(s)return `<span class="s">${esc(s)}</span>`;
+    if(n)return `<span class="n">${n}</span>`;
+    if(w)return KW.has(w)?`<span class="k">${w}</span>`:FN.has(w)?`<span class="f">${w}</span>`:w;
+    return esc(o);
+  }).replace(/f<span class="s">/g,'<span class="s">f');
+}
+function hlHTML(code){
+  return esc(code).replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?)([\w!-]+)([^&]*?)(\/?&gt;)/g,(m,cm,open,tag,attrs,close)=>{
+    if(cm)return `<span class="c">${cm}</span>`;
+    attrs=attrs.replace(/([\w-]+)(=)("[^"]*")/g,'<span class="at">$1</span>$2<span class="s">$3</span>');
+    return `${open}<span class="tg">${tag}</span>${attrs}${close}`;
+  });
+}
+function hlCSS(code){
+  return code.split('\n').map(line=>{
+    const e=esc(line);
+    if(/^\s*\/\*/.test(line))return `<span class="c">${e}</span>`;
+    let m=e.match(/^(\s*)([\w-]+)(\s*:\s*)(.*?)(;?)$/);
+    if(m&&!/\{/.test(e))return `${m[1]}<span class="pr">${m[2]}</span>${m[3]}<span class="s">${m[4]}</span>${m[5]}`;
+    m=e.match(/^(\s*)([^{]+?)(\s*\{.*)$/);
+    if(m)return `${m[1]}<span class="sl">${m[2]}</span>${m[3]}`;
+    return e;
+  }).join('\n');
+}
+
+/* ---------- live HTML/CSS preview inside a shadow root, so lesson CSS cannot leak into this page ---------- */
+const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#c7eadb"/><circle cx="70" cy="55" r="20" fill="#ffd6e0"/><path d="M0 160 70 90l40 40 50-60 80 90z" fill="#00a86b"/></svg>');
+function paint(host,html,css){
+  let sr=host.shadowRoot;
+  if(!sr){sr=host.attachShadow({mode:'open'});sr.addEventListener('submit',e=>e.preventDefault());sr.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a'))e.preventDefault()})}
+  const body=(html.match(/<body[^>]*>([\s\S]*)<\/body>/i)||[,html])[1].replace(/<title>[\s\S]*?<\/title>/i,'');
+  sr.innerHTML=`<style>:host{all:initial;display:block;font-family:Arial,sans-serif;font-size:16px;color:#000;background:#fff}.root{padding:12px;min-height:100%}${(css||'').replace(/\bbody\b/g,'.root').replace(/\bhtml\b/g,':host')}</style><div class="root">${body}</div>`;
+  sr.querySelectorAll('img').forEach(im=>{if(!/^data:/.test(im.getAttribute('src')||''))im.src=PH});
+  sr.querySelectorAll('script').forEach(s=>s.remove());
+}
+
+/* ---------- blocks ---------- */
+const store={};let uid=0;
+function codeHead(label){return `<div class="ph"><span>${esc(label)}</span><button type="button" data-act="copy">${T().copy}</button><button type="button" data-act="try">${T().tryit}</button></div>`}
+function pyOut(out,inputs){
+  const q=[...(inputs||[])];
+  return out.split('\n').map(line=>{const v=q[0];if(v!==undefined&&line.endsWith(v)&&line.length>v.length){q.shift();return esc(line.slice(0,-v.length))+`<span class="typed">${esc(v)}</span>`}return esc(line)}).join('\n')||esc(T().noOut);
+}
+function block(b){
+  const k='b'+(uid++);store[k]=b;
+  if(b.type==='py')return `<div class="ex" data-key="${k}"><div class="pane code">${codeHead('main.py')}<pre>${hlPy(b.code)}</pre></div><div class="pane out"><div class="ph"><span data-rl>${T().result}</span></div><pre data-out>${pyOut(b.out,b.inputs)}</pre></div></div>`;
+  if(b.type==='web'){
+    const panes=(b.html!=null?`<div class="sub">index.html</div><pre data-f="html">${hlHTML(b.html)}</pre>`:'')+(b.css?`<div class="sub">style.css</div><pre data-f="css">${hlCSS(b.css)}</pre>`:'');
+    return `<div class="ex" data-key="${k}"><div class="pane code">${codeHead(b.css?'index.html + style.css':'index.html')}${panes}</div><div class="pane out"><div class="ph"><span data-rl>${T().preview}</span></div><div class="prev" data-prev style="${b.h?`min-height:${b.h}px`:''}"></div></div></div>`;
+  }
+  if(b.type==='compare'){
+    const side=(s,cls,lab)=>`<figure class="${cls}"><figcaption>${cls==='bad'?'✗':'✓'} ${lab}<small>${esc(pick(s,'note'))}</small></figcaption><div class="prev" data-prev="${cls}" style="min-height:${b.h||220}px"></div></figure>`;
+    return `<div class="cmp" data-key="${k}">${side(b.bad,'bad',b.bad.label_en?pick(b.bad,'label'):T().bad)}${side(b.good,'good',b.good.label_en?pick(b.good,'label'):T().good)}<details><summary>${T().showCode}</summary>${block({type:'web',html:b.good.html,css:b.good.css,h:b.h})}</details></div>`;
+  }
+  if(b.type==='fig')return `<div class="fig">${b.svg}${b.cap_en?`<p>${esc(pick(b,'cap'))}</p>`:''}</div>`;
+  return '';
+}
+function mount(root){
+  root.querySelectorAll('[data-key]').forEach(el=>{
+    const b=store[el.dataset.key];
+    if(b.type==='web')paint(el.querySelector('[data-prev]'),b.html||'',b.css||'');
+    if(b.type==='compare'){paint(el.querySelector('[data-prev=bad]'),b.bad.html,b.bad.css);paint(el.querySelector('[data-prev=good]'),b.good.html,b.good.css)}
+  });
+}
+
+function render(){
+  const id=(location.hash||'').slice(1),i=Math.max(0,LESSONS.findIndex(l=>l.id===id)),L=LESSONS[i];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T()[el.dataset.t]});
+  document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $('h1').textContent=pick(META,'title');$('intro').textContent=pick(META,'intro');document.title=pick(META,'title');
+  $('nav').innerHTML=LESSONS.map((l,j)=>`<a href="#${l.id}" class="${done[l.id]?'done':''}"${j===i?' aria-current="page"':''}><b>${done[l.id]?'✓':j+1}</b><span>${esc(pick(l,'t'))}</span></a>`).join('');
+  const d=LESSONS.filter(l=>done[l.id]).length;
+  $('prog').textContent=T().prog(d,LESSONS.length);$('progBar').style.width=(d/LESSONS.length*100)+'%';
+  Object.keys(store).forEach(k=>delete store[k]);uid=0;
+  let h=`<div class="num">${T().lesson} ${i+1}</div><h2>${esc(pick(L,'t'))}</h2><div class="idea">${rich(pick(L,'x'))}</div>`;
+  let n=0;
+  (L.blocks||[]).forEach(b=>{if(b.type!=='fig')h+=`<h3>${b.title_en?esc(pick(b,'title')):T().example+' '+(++n)}</h3>`;else h+='<div style="height:20px"></div>';h+=block(b)});
+  if(L.quiz)h+=`<section class="quiz"><h3>${T().quiz}</h3>${L.quiz.map((q,qi)=>`<div class="q" data-q="${qi}"><p>${esc(pick(q,'q'))}</p><div class="opts">${(km()&&q.o_km?q.o_km:q.o_en).map((o,oi)=>`<button type="button" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}</section>`;
+  if(L.task_en)h+=`<section class="task"><h3>${T().practice}</h3><p>${esc(pick(L,'task'))}</p>${L.solution?`<details><summary>${T().showSol}</summary>${block(L.solution)}</details>`:''}</section>`;
+  h+=`<div class="nextrow">${i>0?`<a class="btn" href="#${LESSONS[i-1].id}">${T().prev}</a>`:''}<span class="sp"></span><button class="btn" type="button" id="doneBtn" aria-pressed="${!!done[L.id]}">${done[L.id]?T().isDone:T().done}</button>${i<LESSONS.length-1?`<a class="btn pri" href="#${LESSONS[i+1].id}">${T().next}</a>`:''}</div>`;
+  const art=$('lesson');art.innerHTML=h;art.dataset.i=i;mount(art);art.classList.remove('in');void art.offsetWidth;art.classList.add('in');
+}
+
+/* ---------- Python in the browser, loaded only on first Run ---------- */
+let pyReady=null;
+function loadPy(){
+  if(pyReady)return pyReady;
+  pyReady=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=()=>loadPyodide().then(res,rej);s.onerror=rej;document.head.appendChild(s)}).catch(e=>{pyReady=null;throw e});
+  return pyReady;
+}
+const RUNNER=`
+import builtins, sys, io, traceback
+_buf = io.StringIO()
+_q = list(_inputs)
+def _input(prompt=""):
+    v = _q.pop(0) if _q else ""
+    _buf.write(str(prompt) + v + "\\n")
+    return v
+_old = sys.stdout
+sys.stdout = _buf
+builtins.input = _input
+try:
+    exec(compile(_code, "main.py", "exec"), {"__name__": "__main__"})
+except Exception as e:
+    tb = traceback.extract_tb(e.__traceback__)
+    src = _code.splitlines()
+    where = [f"Line {f.lineno}: {src[f.lineno-1].strip()}" for f in tb if f.filename == "main.py"]
+    _buf.write("\\n".join(["Error!"] + where[-1:] + [f"{type(e).__name__}: {e}"]) + "\\n")
+finally:
+    sys.stdout = _old
+_buf.getvalue()
+`;
+async function runPy(box){
+  const ta=box.querySelector('textarea.ed'),inp=box.querySelector('[data-inputs]'),out=box.querySelector('[data-out]');
+  const inputs=inp?inp.value.split('\n').filter(s=>s.length):[];
+  box.querySelector('[data-rl]').textContent=T().yours;
+  out.textContent=pyReady?T().running:T().loading;
+  try{
+    const py=await loadPy();
+    py.globals.set('_code',ta.value);py.globals.set('_inputs',py.toPy(inputs));
+    const r=String(py.runPython(RUNNER)).replace(/\n+$/,'');
+    out.innerHTML=/^Error!$/m.test(r)?`<span class="err">${esc(r)}</span>`:pyOut(r,inputs);
+  }catch(e){out.innerHTML=`<span class="err">${esc(T().failed)}</span>`}
+}
+function livePaint(box){
+  const g=f=>{const t=box.querySelector(`textarea[data-f=${f}]`);return t?t.value:''};
+  paint(box.querySelector('[data-prev]'),g('html'),g('css'));
+}
+
+const art=$('lesson');
+art.addEventListener('click',async e=>{
+  const qb=e.target.closest('.opts button');
+  if(qb){const qd=qb.closest('.q'),L=LESSONS[+art.dataset.i],q=L.quiz[+qd.dataset.q],ok=+qb.dataset.o===q.a;
+    qb.classList.add(ok?'right':'wrong');qd.querySelector('.fb').textContent=ok?T().right:T().wrong;
+    if(ok)qd.querySelectorAll('.opts button').forEach(x=>x.disabled=true);return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='doneBtn'){const id=LESSONS[+art.dataset.i].id;done[id]=!done[id];saveDone();const y=scrollY;render();scrollTo(0,y);return}
+  const box=b.closest('.ex');if(!box)return;const ex=store[box.dataset.key],act=b.dataset.act;
+  if(act==='copy'){
+    const tas=[...box.querySelectorAll('textarea.ed')];
+    const txt=tas.length?tas.map(t=>t.value).join('\n\n'):ex.type==='py'?ex.code:[ex.html,ex.css].filter(Boolean).join('\n\n');
+    try{await navigator.clipboard.writeText(txt);b.textContent=T().copied;setTimeout(()=>b.textContent=T().copy,1500)}catch(err){}
+  }
+  if(act==='try'){
+    const pane=box.querySelector('.code');
+    if(ex.type==='py'){
+      pane.querySelector('pre').outerHTML=`<textarea class="ed" spellcheck="false" aria-label="${T().code}" rows="${ex.code.split('\n').length+2}">${esc(ex.code)}</textarea>`;
+      if(ex.inputs&&ex.inputs.length)box.querySelector('.out .ph').insertAdjacentHTML('afterend',`<label class="inbox">${T().inputs}<textarea data-inputs>${esc(ex.inputs.join('\n'))}</textarea></label>`);
+      b.textContent=T().run;b.dataset.act='run';b.classList.add('run');
+    }else{
+      pane.querySelectorAll('pre[data-f]').forEach(p=>{const f=p.dataset.f,v=ex[f];p.outerHTML=`<textarea class="ed" data-f="${f}" spellcheck="false" aria-label="${f}" rows="${v.split('\n').length+1}">${esc(v)}</textarea>`});
+      box.querySelector('[data-rl]').textContent=T().editing;b.remove();
+    }
+    pane.querySelector('.ph span').insertAdjacentHTML('afterend',`<button type="button" data-act="reset">${T().reset}</button>`);
+    pane.querySelector('textarea').focus();
+  }
+  if(act==='run')runPy(box);
+  if(act==='reset'){const lab=box.querySelector('.code .ph span').textContent;box.outerHTML=block(ex);const nb=art.querySelector(`[data-key="b${uid-1}"]`);if(nb)mount(nb.parentElement)}
+});
+art.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('textarea.ed[data-f]'))livePaint(t.closest('.ex'))});
+art.addEventListener('keydown',e=>{
+  const ta=e.target;if(!ta.classList||!ta.classList.contains('ed'))return;
+  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ta.setRangeText(ta.dataset.f?'  ':'    ',ta.selectionStart,ta.selectionEnd,'end');if(ta.dataset.f)livePaint(ta.closest('.ex'))}
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!ta.dataset.f){e.preventDefault();runPy(ta.closest('.ex'))}
+});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem(K+'-lang',lang)}catch(err){}render()});
+addEventListener('hashchange',()=>{render();art.scrollIntoView({block:'start'})});
+render();
+}
+</script>
+</body>
+</html>

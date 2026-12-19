@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web design studio</title>
+<meta name="claude:search" content="A drag-and-drop web page builder for learning HTML and CSS. Students drag headings, paragraphs, buttons, images, boxes, links, inputs and lists onto a free-form canvas, move and resize them, and watch the matching HTML and CSS code update live in a split code panel, with changed lines flashing. Similar to a simple visual website editor or WYSIWYG playground for classrooms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#0b1019;--bg:light-dark(#ffffff,#151b27);--ink:light-dark(#0f1422,#eef1f6);--muted:light-dark(#5d6576,#98a2b3);--line:light-dark(#e3e6ec,#232b3a);--panel:light-dark(#f6f7f9,#0e131d);--em:#00a86b;--em-ink:light-dark(#007a4d,#3fd69a);--pink:light-dark(#eef1f5,#1c2433);--code:#0b1019;--code-ink:#dfe5ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.ui button,.ui input,.ui select,.ui textarea{font:inherit;color:inherit}
+.btn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -12px rgba(15,20,34,.4)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:focus-visible,.pal button:focus-visible,.f input:focus-visible,.f textarea:focus-visible,.f select:focus-visible{outline:2px solid #2fd39a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="ui">
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 20px;background:radial-gradient(50% 140% at 80% 0%,rgba(0,168,107,.3),transparent 70%),var(--night);color:#eef1f6}
+.top .home{display:inline-flex;align-items:center;gap:10px;color:#aab3c2;text-decoration:none;font-size:14px;min-height:44px;padding-right:14px;border-right:1px solid rgba(255,255,255,.12)}
+.top .home:hover{color:#fff}
+.top .home i{width:24px;height:24px;border-radius:7px;background:linear-gradient(180deg,#2fd39a,#00a86b);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #00744a}
+.top h1{margin:0 auto 0 4px;font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.top h1 small{display:block;font-size:13px;font-weight:400;color:#8b95a7;letter-spacing:0}
+.top .btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#eef1f6}
+.top .btn:hover{background:rgba(255,255,255,.14)}
+.top #preview{background:#fff;color:#0b1019;border-color:#fff}
+</style>
+<header class="top">
+  <a class="home" href="../"><i></i>Dashboard</a>
+  <h1>Web design studio<small>Drag elements on the left, watch the HTML and CSS change on the right</small></h1>
+  <button class="btn" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+  <button class="btn" id="clear">New page</button>
+  <button class="btn" id="preview">Preview</button>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,42%);height:calc(100vh - 68px);min-height:560px}
+.side{border-right:1px solid var(--line);background:var(--panel);overflow:auto;padding:14px}
+.side h2,.codeh h2{font-size:13px;font-weight:600;margin:0 0 8px;color:var(--muted)}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.pal button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:72px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 1px 2px rgba(15,20,34,.05);transition:transform .2s,box-shadow .2s,border-color .2s;font-weight:500 !important;cursor:grab;touch-action:none;font-weight:600;font-size:13px}
+.pal button:hover{transform:translateY(-2px);border-color:light-dark(#9fe3c6,#1f6b4d);box-shadow:0 12px 24px -14px rgba(15,20,34,.4)}
+.pal b{display:grid;place-items:center;min-width:44px;height:26px;padding:0 8px;border-radius:7px;font:500 11.5px "Geist Mono",monospace;color:#dfe5ee;background:linear-gradient(155deg,#2a3346,#151b27);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #090c13}
+.pal button:hover b{background:linear-gradient(155deg,#3be3a7,#00945d);color:#04130d;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #004d30}
+.tip{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--em);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.tip code{font-family:"Geist Mono",monospace;font-weight:500;background:var(--pink);padding:0 4px;border-radius:4px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.f label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.f .w{grid-column:1/-1}
+.f input,.f textarea,.f select{width:100%;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px}
+.f textarea{min-height:60px;resize:vertical}
+.f input[type=color]{padding:2px;height:36px}
+.f .chk{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+.f .chk input{width:18px;min-height:18px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.row .btn{min-height:36px;font-size:13px;padding:0 10px}
+.btn.del{border-color:light-dark(#f4c5d0,#5a2132);color:#e0335e}
+</style>
+<main class="app">
+  <aside class="side">
+    <h2>Elements: drag or click to add</h2>
+    <div class="pal" id="pal"></div>
+    <div class="tip" id="tip" aria-live="polite"></div>
+    <h2 id="propsTitle">Page settings</h2>
+    <div id="props"></div>
+  </aside>
+
+<style>
+.stage{overflow:auto;background:radial-gradient(light-dark(#d5dae3,#262f40) 1px,transparent 1.2px) 0 0/18px 18px,var(--panel);padding:24px;position:relative}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:13px}
+.bar label{display:flex;gap:6px;align-items:center}
+.page{position:relative;margin:0 auto;border-radius:4px;box-shadow:0 0 0 1px rgba(15,20,34,.08),0 30px 60px -24px rgba(15,20,34,.35);font-family:Arial,sans-serif;color:#000;overflow:hidden;touch-action:none}
+.page [data-id]{cursor:move;user-select:none}
+.page input[data-id],.page button[data-id]{pointer-events:auto}
+.sel{position:absolute;outline:2px solid var(--em);outline-offset:1px;pointer-events:none;z-index:9999}
+.sel span{position:absolute;left:-2px;top:-26px;background:var(--em);color:#fff;font:500 11px "Geist Mono",monospace;padding:4px 8px;border-radius:6px 6px 0 0;white-space:nowrap}
+.sel i{position:absolute;right:-9px;bottom:-9px;width:16px;height:16px;background:#fff;border:2.5px solid var(--em);border-radius:50%;pointer-events:auto;cursor:nwse-resize;touch-action:none}
+.ghost{position:fixed;z-index:10000;pointer-events:none;background:#0b1019;color:#fff;padding:6px 12px;border-radius:999px;font-weight:500;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);font-size:13px;opacity:.9}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:#6b7280;font:15px "Geist",sans-serif;pointer-events:none;text-align:center;padding:20px}
+</style>
+  <section class="stage" id="stage" aria-label="Design canvas">
+    <div class="bar">
+      <label><input type="checkbox" id="snap" checked> Snap to 10px grid</label>
+      <span style="color:var(--muted)">Arrow keys move · Shift+arrows move 10px · Delete removes</span>
+    </div>
+    <div class="page" id="page" tabindex="0"></div>
+  </section>
+
+<style>
+.app>*{min-height:0}
+.code{display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr);overflow:hidden;background:var(--code);color:var(--code-ink);border-left:1px solid var(--line)}
+.codeh{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#0b1019;border-bottom:1px solid #1c2433}
+.codeh h2{margin:0 auto 0 0;color:#aab3c2;font-family:"Geist Mono",monospace;font-size:13px;font-weight:500}
+.codeh h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fd39a;box-shadow:0 0 8px #2fd39a;margin-right:10px;vertical-align:1px}
+.codeh .btn{min-height:30px;font-size:12px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#dfe5ee}
+.codeh .btn:hover{background:rgba(255,255,255,.14)}
+.src{overflow:auto;font:13px/1.7 "Geist Mono",monospace;padding:8px 0;counter-reset:n}
+.ln{display:block;padding:0 12px 0 52px;position:relative;white-space:pre;cursor:pointer;border-left:3px solid transparent}
+.ln::before{counter-increment:n;content:counter(n);position:absolute;left:0;width:38px;text-align:right;color:#4a5568}
+.ln:hover{background:#141b28}
+.ln.on{background:rgba(0,168,107,.14);border-left-color:#2fd39a}
+.ln.chg{animation:flash 1.2s ease-out}
+@keyframes flash{from{background:rgba(47,211,154,.35)}to{background:transparent}}
+.t{color:#ff8fb3}.a{color:#f6d38a}.v{color:#7ee6bd}.s{color:#c6b6ff;font-weight:500}.p{color:#8ec9ff}.c{color:#5f6c80}
+</style>
+  <section class="code" aria-label="Live code">
+    <div class="codeh"><h2>index.html</h2><button class="btn" data-copy="html">Copy</button></div>
+    <div class="src" id="html"></div>
+    <div class="codeh"><h2>style.css</h2><button class="btn" data-copy="css">Copy</button></div>
+    <div class="src" id="css"></div>
+  </section>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(11,16,25,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;place-items:center;z-index:20000;padding:16px}
+.modal.open{display:grid}
+.mbox{background:var(--bg);border-radius:20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);animation:pop .35s cubic-bezier(.2,.9,.2,1);width:min(1000px,100%);height:min(720px,100%);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.mbox header{display:flex;align-items:center;padding:10px 14px;gap:10px;border-bottom:1px solid var(--line)}
+.mbox header b{margin-right:auto}
+.mbox iframe{border:0;width:100%;height:100%;background:#fff}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0b1019;color:#fff;padding:10px 18px;border-radius:999px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);opacity:0;transition:opacity .2s;z-index:30000;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:1000px){.app{grid-template-columns:220px minmax(0,1fr);height:auto}.code{grid-column:1/-1;height:640px}.stage{min-height:520px}}
+@media(max-width:640px){.app{grid-template-columns:1fr}.side{border-right:0}.top h1{font-size:20px}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Page preview">
+  <div class="mbox"><header><b>Preview: how your page looks in a browser</b><button class="btn" id="closePrev">Close</button></header><iframe id="frame" title="Page preview"></iframe></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const TYPES = {
+  heading:{label:'Heading',tag:'h1',text:true,tip:'<code>&lt;h1&gt;</code> is the main title of a page. Use <code>h2</code>–<code>h6</code> for smaller titles.',d:{text:'Welcome to my site',w:420,h:56,fontSize:36,color:'#111827',bold:true}},
+  paragraph:{label:'Paragraph',tag:'p',text:true,tip:'<code>&lt;p&gt;</code> holds a block of normal text. Press Enter in the text box for a new line (<code>&lt;br&gt;</code>).',d:{text:'This is a paragraph. Write something about yourself here.',w:340,h:70,fontSize:16,color:'#374151'}},
+  button:{label:'Button',tag:'button',text:true,tip:'<code>&lt;button&gt;</code> is something the user clicks. CSS gives it colour, size and rounded corners.',d:{text:'Click me',w:140,h:44,fontSize:16,color:'#ffffff',bg:'#00a86b',radius:8,bold:true,align:'center'}},
+  image:{label:'Image',tag:'img',tip:'<code>&lt;img&gt;</code> shows a picture. <code>src</code> is the file or web address, <code>alt</code> describes it for screen readers. It has no closing tag.',d:{src:'photo.jpg',alt:'A photo',w:240,h:160,radius:0}},
+  box:{label:'Box (div)',tag:'div',text:true,tip:'<code>&lt;div&gt;</code> is a box used to group and decorate things. Give it a background, border and rounded corners.',d:{text:'',w:220,h:140,fontSize:16,color:'#111827',bg:'#ffd6e0',radius:12}},
+  link:{label:'Link',tag:'a',text:true,tip:'<code>&lt;a&gt;</code> is a link. <code>href</code> is where it goes when clicked.',d:{text:'Visit my page',href:'https://example.com',w:160,h:28,fontSize:16,color:'#2563eb'}},
+  input:{label:'Text input',tag:'input',tip:'<code>&lt;input&gt;</code> lets the user type. <code>placeholder</code> is the grey hint text. It has no closing tag.',d:{placeholder:'Your name',w:240,h:40,fontSize:16,color:'#111827',bg:'#ffffff',radius:6,padding:8,borderW:1,borderColor:'#9ca3af'}},
+  list:{label:'List',tag:'ul',text:true,tip:'<code>&lt;ul&gt;</code> is a bullet list. Each line becomes an <code>&lt;li&gt;</code> (list item).',d:{text:'HTML\nCSS\nJavaScript',w:200,h:90,fontSize:16,color:'#111827'}}
+};
+const PAGE_TIP='Click an element on the page to select it. Click empty space to edit the <code>.page</code> itself. Click a line of code to find its element.';
+const KEY='wds-v1';
+const $=id=>document.getElementById(id);
+const pageEl=$('page'), propsEl=$('props'), tipEl=$('tip');
+
+let state=load()||fresh();
+let selected=null, history=[], lastCommit={k:'',t:0}, prevLines={html:[],css:[]}, lineMap={html:[],css:[]};
+
+function fresh(){return{page:{w:800,h:560,bg:'#ffffff'},items:[],count:{}}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.page&&Array.isArray(s.items)?s:null}catch(e){return null}}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}},300)}
+
+function commit(k){const now=Date.now();if(k!==lastCommit.k||now-lastCommit.t>800){history.push(JSON.stringify(state));if(history.length>80)history.shift()}lastCommit={k,t:now}}
+function undo(){const s=history.pop();if(!s)return toast('Nothing to undo');state=JSON.parse(s);if(selected&&!find(selected))selected=null;lastCommit={k:'',t:0};renderAll(true)}
+
+const find=id=>state.items.find(i=>i.id===id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escAttr=s=>esc(s).replace(/"/g,'&quot;');
+const snap=v=>$('snap').checked?Math.round(v/10)*10:Math.round(v);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* One style list feeds both the canvas and the CSS code, so they always match */
+function styleOf(it){
+  const p=it.props,t=TYPES[it.type],o=[['position','absolute'],['left',p.x+'px'],['top',p.y+'px'],['width',p.w+'px'],['height',p.h+'px']];
+  if(['h1','p','ul'].includes(t.tag))o.push(['margin','0']);
+  if(p.fontSize)o.push(['font-size',p.fontSize+'px']);
+  if(p.color&&it.type!=='image')o.push(['color',p.color]);
+  if(p.bold)o.push(['font-weight','bold']);
+  if(p.align&&p.align!=='left')o.push(['text-align',p.align]);
+  if(p.bg)o.push(['background-color',p.bg]);
+  if(p.borderW)o.push(['border',p.borderW+'px solid '+(p.borderColor||'#000000')]);
+  else if(it.type==='button'||it.type==='input')o.push(['border','none']);
+  if(p.radius)o.push(['border-radius',p.radius+'px']);
+  if(p.padding)o.push(['padding',p.padding+'px']);
+  if(it.type==='image')o.push(['object-fit','cover']);
+  if(it.type==='button')o.push(['cursor','pointer']);
+  return o;
+}
+
+function genHTML(){
+  const L=[],M=[];const add=(s,id)=>{L.push(s);M.push(id||null)};
+  ['<!DOCTYPE html>','<html lang="en">','<head>','  <meta charset="UTF-8">','  <title>My Web Page</title>','  <link rel="stylesheet" href="style.css">','</head>','<body>'].forEach(s=>add(s));
+  add('  <div class="page">','__page');
+  for(const it of state.items){
+    const p=it.props,id=it.id,txt=esc(p.text||'').replace(/\n/g,'<br>');
+    switch(it.type){
+      case 'image':add(`    <img id="${id}" src="${escAttr(p.src||'')}" alt="${escAttr(p.alt||'')}">`,id);break;
+      case 'input':add(`    <input id="${id}" type="text" placeholder="${escAttr(p.placeholder||'')}">`,id);break;
+      case 'link':add(`    <a id="${id}" href="${escAttr(p.href||'#')}">${txt}</a>`,id);break;
+      case 'list':add(`    <ul id="${id}">`,id);(p.text||'').split('\n').filter(Boolean).forEach(li=>add(`      <li>${esc(li)}</li>`,id));add('    </ul>',id);break;
+      default:{const tg=TYPES[it.type].tag;add(`    <${tg} id="${id}">${txt}</${tg}>`,id)}
+    }
+  }
+  if(!state.items.length)add('    <!-- drag elements here -->','__page');
+  add('  </div>','__page');['</body>','</html>'].forEach(s=>add(s));
+  return{L,M};
+}
+function genCSS(){
+  const L=[],M=[];const add=(s,id)=>{L.push(s);M.push(id||null)};
+  ['* {','  box-sizing: border-box;','}','','body {','  margin: 0;','  font-family: Arial, sans-serif;','}',''].forEach(s=>add(s));
+  const pg=state.page;
+  ['.page {','  position: relative;',`  width: ${pg.w}px;`,`  height: ${pg.h}px;`,`  background-color: ${pg.bg};`,'  margin: 0 auto;','}'].forEach(s=>add(s,'__page'));
+  for(const it of state.items){
+    add('');add(`#${it.id} {`,it.id);
+    styleOf(it).forEach(([k,v])=>add(`  ${k}: ${v};`,it.id));
+    add('}',it.id);
+  }
+  return{L,M};
+}
+
+function hiHTML(s){
+  s=esc(s);
+  if(/^\s*&lt;!--/.test(s))return `<span class="c">${s}</span>`;
+  s=s.replace(/([\w-]+)="([^"]*)"/g,'<span class="a">$1</span>=<span class="v">"$2"</span>');
+  return s.replace(/(&lt;\/?)([a-zA-Z0-9!]+)/g,'$1<span class="t">$2</span>');
+}
+function hiCSS(s){
+  s=esc(s);
+  let m=s.match(/^(\S[^{]*)\{$/);if(m)return `<span class="s">${m[1]}</span>{`;
+  m=s.match(/^(\s+)([\w-]+):(.*);$/);if(m)return `${m[1]}<span class="p">${m[2]}</span>:<span class="v">${m[3]}</span>;`;
+  return s;
+}
+function renderCode(flash){
+  const sel=selected||(selected===null?'__page':null);
+  for(const [key,gen,hi] of [['html',genHTML,hiHTML],['css',genCSS,hiCSS]]){
+    const {L,M}=gen(),old=prevLines[key];
+    lineMap[key]=M;
+    $(key).innerHTML=L.map((s,i)=>`<span class="ln${M[i]&&M[i]===sel?' on':''}${flash&&old.length&&old[i]!==s?' chg':''}" data-i="${i}">${hi(s)||' '}</span>`).join('');
+    prevLines[key]=L;
+    if(sel!==lastScrolled){const box=$(key),on=box.querySelector('.ln.on');if(on&&sel!=='__page')box.scrollTop=on.offsetTop-box.offsetTop-40}
+  }
+  lastScrolled=sel;
+}
+let lastScrolled;
+
+const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#c7eadb"/><circle cx="70" cy="55" r="20" fill="#ffd6e0"/><path d="M0 160 70 90l40 40 50-60 80 90z" fill="#00a86b"/></svg>');
+function renderCanvas(){
+  const pg=state.page;
+  pageEl.style.width=pg.w+'px';pageEl.style.height=pg.h+'px';pageEl.style.background=pg.bg;
+  pageEl.innerHTML='';
+  for(const it of state.items){
+    const t=TYPES[it.type],p=it.props,el=document.createElement(t.tag);
+    el.dataset.id=it.id;
+    if(it.type==='image'){el.alt=p.alt||'';el.src=/^data:image\//.test(p.src||'')?p.src:PH;el.draggable=false}
+    else if(it.type==='input'){el.placeholder=p.placeholder||'';el.readOnly=true;el.tabIndex=-1}
+    else if(it.type==='list'){(p.text||'').split('\n').filter(Boolean).forEach(s=>{const li=document.createElement('li');li.textContent=s;el.appendChild(li)})}
+    else{(p.text||'').split('\n').forEach((s,i)=>{if(i)el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(s))});if(it.type==='link')el.href='#';if(it.type==='button')el.tabIndex=-1}
+    styleOf(it).forEach(([k,v])=>el.style.setProperty(k,v));
+    pageEl.appendChild(el);
+  }
+  if(!state.items.length)pageEl.insertAdjacentHTML('beforeend','<div class="empty">Drag an element from the left and drop it here</div>');
+  const it=selected&&find(selected);
+  if(it){
+    const p=it.props;
+    pageEl.insertAdjacentHTML('beforeend',`<div class="sel" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px"><span>&lt;${TYPES[it.type].tag}&gt; #${it.id}</span><i data-resize="1" title="Drag to resize"></i></div>`);
+  }
+}
+
+const F=(k,label,type='number',extra='')=>({k,label,type,extra});
+function fieldsFor(it){
+  if(!it)return[F('w','Page width'),F('h','Page height'),F('bg','Background','color')];
+  const t=TYPES[it.type],f=[];
+  if(t.text)f.push(F('text',it.type==='list'?'List items (one per line)':'Text','textarea','w'));
+  if(it.type==='link')f.push(F('href','Link address (href)','text','w'));
+  if(it.type==='image')f.push(F('src','Image file (src)','text','w'),F('alt','Description (alt)','text','w'));
+  if(it.type==='input')f.push(F('placeholder','Placeholder','text','w'));
+  f.push(F('x','Left (x)'),F('y','Top (y)'),F('w','Width'),F('h','Height'));
+  if(it.type!=='image')f.push(F('fontSize','Font size'),F('color','Text colour','color'),F('align','Text align','select'),F('bold','Bold','check'));
+  f.push(F('bg','Background','colorx'),F('radius','Rounded corners'),F('padding','Padding'),F('borderW','Border width'),F('borderColor','Border colour','color'));
+  return f;
+}
+function renderProps(){
+  const it=selected&&find(selected);
+  $('propsTitle').textContent=it?`Selected: ${TYPES[it.type].label} (#${it.id})`:'Page settings';
+  tipEl.innerHTML=it?TYPES[it.type].tip:PAGE_TIP;
+  const p=it?it.props:state.page;
+  propsEl.innerHTML='<div class="f">'+fieldsFor(it).map(f=>{
+    const id='pf-'+f.k,v=p[f.k]??'';
+    if(f.type==='textarea')return `<label class="w">${f.label}<textarea id="${id}" data-k="${f.k}">${esc(v)}</textarea></label>`;
+    if(f.type==='select')return `<label>${f.label}<select id="${id}" data-k="${f.k}">${['left','center','right'].map(o=>`<option${(v||'left')===o?' selected':''}>${o}</option>`).join('')}</select></label>`;
+    if(f.type==='check')return `<label class="chk"><input type="checkbox" id="${id}" data-k="${f.k}"${v?' checked':''}> ${f.label}</label>`;
+    if(f.type==='colorx')return `<label>${f.label}<input type="color" id="${id}" data-k="bg" value="${v||'#ffffff'}"></label><label class="chk"><input type="checkbox" id="pf-fill" data-fill="1"${v?' checked':''}> Use background</label>`;
+    if(f.type==='color')return `<label>${f.label}<input type="color" id="${id}" data-k="${f.k}" value="${v||'#000000'}"></label>`;
+    return `<label class="${f.extra}">${f.label}<input type="${f.type}" id="${id}" data-k="${f.k}" value="${escAttr(v)}"${f.type==='number'?' min="0" step="1"':''}></label>`;
+  }).join('')+'</div>'+(it?`<div class="row"><button class="btn" id="front">Bring to front</button><button class="btn" id="back">Send to back</button><button class="btn" id="dup">Duplicate</button><button class="btn del" id="del">Delete</button></div>`:'');
+}
+function syncProps(){
+  const it=selected&&find(selected),p=it?it.props:state.page;
+  propsEl.querySelectorAll('[data-k]').forEach(el=>{if(el===document.activeElement)return;const v=p[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else if(el.type!=='color')el.value=v??''});
+}
+
+let raf=0;
+function renderAll(full){renderCanvas();renderCode(true);if(full)renderProps();else syncProps();save()}
+function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;renderCanvas();renderCode(true);syncProps();save()})}
+
+function addItem(type,x,y){
+  commit('add');
+  const t=TYPES[type],n=(state.count[type]=(state.count[type]||0)+1),id=type+n;
+  const p={...t.d};
+  p.x=snap(clamp(x??(40+(state.items.length%6)*30),0,state.page.w-p.w));
+  p.y=snap(clamp(y??(40+(state.items.length%6)*30),0,state.page.h-p.h));
+  state.items.push({id,type,props:p});selected=id;renderAll(true);toast(`Added <${t.tag}> — look at the new code on the right`);
+}
+
+/* Palette: drag onto page, or click / Enter to add */
+$('pal').innerHTML=Object.entries(TYPES).map(([k,t])=>`<button type="button" data-type="${k}" aria-label="Add ${t.label}"><b>&lt;${t.tag}&gt;</b>${t.label}</button>`).join('');
+let palDrag=null,suppressClick=false;
+$('pal').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-type]');if(!b)return;palDrag={type:b.dataset.type,sx:e.clientX,sy:e.clientY,ghost:null};b.setPointerCapture(e.pointerId)});
+$('pal').addEventListener('pointermove',e=>{
+  if(!palDrag)return;
+  if(!palDrag.ghost&&Math.hypot(e.clientX-palDrag.sx,e.clientY-palDrag.sy)>5){palDrag.ghost=document.createElement('div');palDrag.ghost.className='ghost';palDrag.ghost.textContent='<'+TYPES[palDrag.type].tag+'>';document.body.appendChild(palDrag.ghost)}
+  if(palDrag.ghost){palDrag.ghost.style.left=e.clientX+8+'px';palDrag.ghost.style.top=e.clientY+8+'px'}
+});
+const endPal=e=>{
+  if(!palDrag)return;const d=palDrag;palDrag=null;
+  if(d.ghost){d.ghost.remove();suppressClick=true;const r=pageEl.getBoundingClientRect();
+    if(e.type==='pointerup'&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)addItem(d.type,e.clientX-r.left,e.clientY-r.top);}
+};
+$('pal').addEventListener('pointerup',endPal);$('pal').addEventListener('pointercancel',endPal);
+$('pal').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;if(suppressClick){suppressClick=false;return}addItem(b.dataset.type)});
+
+/* Canvas: select, move, resize */
+let drag=null;
+pageEl.addEventListener('pointerdown',e=>{
+  const pr=pageEl.getBoundingClientRect();
+  if(e.target.dataset.resize){const it=find(selected);commit('resize'+it.id);drag={mode:'r',it,sx:e.clientX,sy:e.clientY,ow:it.props.w,oh:it.props.h}}
+  else{
+    const el=e.target.closest('[data-id]');
+    if(!el){if(selected!==null){selected=null;renderAll(true)}return}
+    e.preventDefault();
+    const it=find(el.dataset.id);
+    if(selected!==it.id){selected=it.id;renderAll(true)}
+    commit('move'+it.id);drag={mode:'m',it,sx:e.clientX,sy:e.clientY,ox:it.props.x,oy:it.props.y};
+  }
+  pageEl.setPointerCapture(e.pointerId);pageEl.focus({preventScroll:true});
+});
+pageEl.addEventListener('pointermove',e=>{
+  if(!drag)return;const p=drag.it.props,dx=e.clientX-drag.sx,dy=e.clientY-drag.sy,pg=state.page;
+  if(drag.mode==='m'){p.x=clamp(snap(drag.ox+dx),0,Math.max(0,pg.w-p.w));p.y=clamp(snap(drag.oy+dy),0,Math.max(0,pg.h-p.h))}
+  else{p.w=clamp(snap(drag.ow+dx),20,pg.w-p.x);p.h=clamp(snap(drag.oh+dy),16,pg.h-p.y)}
+  schedule();
+});
+const endDrag=()=>{drag=null};
+pageEl.addEventListener('pointerup',endDrag);pageEl.addEventListener('pointercancel',endDrag);
+pageEl.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()});
+
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo();return}
+  if(e.key==='Escape'&&$('modal').classList.contains('open')){closePreview();return}
+  if(document.activeElement!==pageEl)return;
+  const it=selected&&find(selected);if(!it)return;
+  const step=e.shiftKey?10:1,mv={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
+  if(mv){e.preventDefault();commit('key'+it.id);it.props.x=clamp(it.props.x+mv[0],0,state.page.w-it.props.w);it.props.y=clamp(it.props.y+mv[1],0,state.page.h-it.props.h);renderAll()}
+  else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();remove(it.id)}
+});
+
+/* Properties panel */
+propsEl.addEventListener('input',e=>{
+  const el=e.target,it=selected&&find(selected),p=it?it.props:state.page;
+  if(el.dataset.fill){commit('fill');if(el.checked)p.bg=$('pf-bg').value;else delete p.bg;return renderAll()}
+  const k=el.dataset.k;if(!k)return;
+  commit('prop'+k+(it?it.id:''));
+  let v=el.type==='checkbox'?el.checked:el.value;
+  if(el.type==='number'){v=Math.max(0,parseInt(v,10)||0);if(!it&&(k==='w'||k==='h'))v=clamp(v,200,2000)}
+  if(k==='bg'&&it){const fill=$('pf-fill');if(fill)fill.checked=true}
+  p[k]=v;renderAll();
+});
+propsEl.addEventListener('click',e=>{
+  const it=selected&&find(selected);if(!it)return;const i=state.items.indexOf(it);
+  if(e.target.id==='del')remove(it.id);
+  if(e.target.id==='front'){commit('order');state.items.splice(i,1);state.items.push(it);renderAll();toast('Moved to the end of the HTML — later elements sit on top')}
+  if(e.target.id==='back'){commit('order');state.items.splice(i,1);state.items.unshift(it);renderAll();toast('Moved to the start of the HTML — earlier elements sit underneath')}
+  if(e.target.id==='dup'){const n=(state.count[it.type]=(state.count[it.type]||0)+1),id=it.type+n;commit('dup');const p={...it.props,x:clamp(it.props.x+20,0,state.page.w-it.props.w),y:clamp(it.props.y+20,0,state.page.h-it.props.h)};state.items.push({id,type:it.type,props:p});selected=id;renderAll(true)}
+});
+function remove(id){commit('del');state.items=state.items.filter(i=>i.id!==id);selected=null;renderAll(true)}
+
+/* Code: click a line to select its element */
+for(const key of ['html','css'])$(key).addEventListener('click',e=>{
+  const ln=e.target.closest('.ln');if(!ln)return;const id=lineMap[key][+ln.dataset.i];if(!id)return;
+  const next=id==='__page'?null:id;if(next!==selected){selected=next;renderCanvas();renderCode(false);renderProps()}
+});
+
+function fullPage(){
+  const h=genHTML().L.join('\n'),c=genCSS().L.map(s=>'    '+s).join('\n');
+  return h.replace('  <link rel="stylesheet" href="style.css">','  <style>\n'+c+'\n  </style>');
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const txt=b.dataset.copy==='html'?genHTML().L.join('\n'):genCSS().L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(`Copied ${b.dataset.copy==='html'?'index.html':'style.css'} — paste it into your editor`)}catch(e){toast('Copy was blocked — select the code and press Ctrl+C')}
+}));
+
+let blobUrl='';
+function openPreview(){
+  if(blobUrl)URL.revokeObjectURL(blobUrl);
+  const html=fullPage().replace(/<img([^>]*?)src="(?!data:)[^"]*"/g,`<img$1src="${PH}"`);
+  blobUrl=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  $('frame').src=blobUrl;$('modal').classList.add('open');$('closePrev').focus();
+}
+function closePreview(){$('modal').classList.remove('open');$('preview').focus()}
+$('preview').addEventListener('click',openPreview);$('closePrev').addEventListener('click',closePreview);
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closePreview()});
+$('undo').addEventListener('click',undo);
+
+/* "New page" needs a confirm built into the page, since confirm() is blocked */
+let clearArmed=0;
+$('clear').addEventListener('click',()=>{
+  if(!state.items.length)return toast('The page is already empty');
+  if(Date.now()-clearArmed>3000){clearArmed=Date.now();$('clear').textContent='Click again to clear';setTimeout(()=>{$('clear').textContent='New page'},3000);return}
+  commit('clear');state=fresh();selected=null;clearArmed=0;$('clear').textContent='New page';renderAll(true);toast('Started a new page (Undo brings it back)');
+});
+
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* Start with a small sample page so students see code straight away */
+if(!state.items.length&&!load()){
+  const sample=[['heading',{x:40,y:40,text:'Hello, I am a web designer'}],['paragraph',{x:40,y:110,w:360,text:'I am learning HTML and CSS. Drag me around and watch my code change!'}],['button',{x:40,y:200}],['box',{x:460,y:60,w:280,h:200}],['image',{x:480,y:80,w:240,h:160,radius:12}],['list',{x:40,y:280}]];
+  for(const [type,o] of sample){const n=(state.count[type]=(state.count[type]||0)+1);state.items.push({id:type+n,type,props:{...TYPES[type].d,...o}})}
+}
+renderAll(true);
+}
+</script>
+</body>
+</html>
